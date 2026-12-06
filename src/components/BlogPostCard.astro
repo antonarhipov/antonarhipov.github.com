@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<a href={`/blog/${post.id}`} class="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+  <Card className="gap-0 overflow-hidden py-0 transition-colors group-hover:border-primary/50">
+    <div class:list={[
+      'grid items-center gap-4 p-5 sm:gap-6 sm:p-6',
+      { 'grid-cols-[minmax(0,1fr)_clamp(5rem,28%,12rem)]': post.data.preview },
+    ]}>
+      <div class="min-w-0">
+        <time class="text-xs font-mono text-muted-foreground" datetime={post.data.date.toISOString()}>
+          {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        </time>
+        <h2 class="mt-2 text-xl font-semibold leading-snug transition-colors group-hover:text-primary">
+          {post.data.title}
+        </h2>
+        <p class="mt-2 line-clamp-4 text-sm text-muted-foreground sm:line-clamp-3">
+          {post.data.description}
+        </p>
+        {post.data.tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-2">
+            {post.data.tags.map(tag => <Badge variant="secondary">{tag}</Badge>)}
+          </div>
+        )}
+      </div>
+      {post.data.preview && (
+        <div class="aspect-square overflow-hidden rounded-lg border border-border/50 bg-muted">
+          <Image
+            src={post.data.preview}
+            alt={post.data.previewAlt}
+            widths={[160, 256, 384]}
+            sizes="(min-width: 768px) 192px, 28vw"
+            format="webp"
+            class="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
+    </div>
+  </Card>
+</a>

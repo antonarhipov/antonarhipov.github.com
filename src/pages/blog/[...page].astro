@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import BlogPostCard from '@/components/BlogPostCard.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths({ paginate }) {
@@ -27,26 +26,7 @@ const { page } = Astro.props;
       </p>
 
       <div class="grid gap-6">
-        {page.data.map((post) => (
-          <a href={`/blog/${post.id}`} class="group block">
-            <Card className="transition-colors group-hover:border-primary/50">
-              <CardHeader>
-                <div class="flex flex-col gap-1">
-                  <time class="text-xs font-mono text-muted-foreground" datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                  </time>
-                  <CardTitle className="group-hover:text-primary transition-colors text-xl">{post.data.title}</CardTitle>
-                </div>
-                <CardDescription>{post.data.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div class="flex flex-wrap gap-2">
-                  {post.data.tags.map(tag => <Badge variant="secondary">{tag}</Badge>)}
-                </div>
-              </CardContent>
-            </Card>
-          </a>
-        ))}
+        {page.data.map(post => <BlogPostCard post={post} />)}
       </div>
 
       {page.lastPage > 1 && (

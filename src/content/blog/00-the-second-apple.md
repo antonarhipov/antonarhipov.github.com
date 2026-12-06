@@ -1,6 +1,8 @@
 ---
 title: "The Second Apple"
 description: "A thought experiment about an apple on a table that shows why gathering more information often reinforces the same answer instead of revealing new ones — and why changing perspective or process is what uncovers the unknown unknowns."
+preview: "../../assets/00-apple-on-the-table-1.png"
+previewAlt: "A red apple on a wooden table"
 date: 2025-05-24
 tags: ["philosophy"]
 ---

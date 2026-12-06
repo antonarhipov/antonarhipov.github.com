@@ -4,7 +4,8 @@ import { Image } from 'astro:assets';
 import antonImg from '@/assets/anton-speaking.webp';
 import { getCollection } from 'astro:content';
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import BlogPostCard from '@/components/BlogPostCard.astro';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { compareTalks } from '@/lib/talks';
@@ -139,26 +140,7 @@ const startHere = {
     <div class="container mx-auto px-6">
       <span class="text-xs font-mono text-muted-foreground tracking-wider">Latest writing</span>
       <div class="grid gap-6 mt-8">
-        {recentPosts.map(post => (
-          <a href={`/blog/${post.id}`} class="group block">
-            <Card className="transition-colors group-hover:border-primary/50">
-              <CardHeader>
-                <div class="flex flex-col gap-1">
-                  <time class="text-xs font-mono text-muted-foreground" datetime={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                  </time>
-                  <CardTitle className="group-hover:text-primary transition-colors">{post.data.title}</CardTitle>
-                </div>
-                <CardDescription>{post.data.description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div class="flex flex-wrap gap-2">
-                  {post.data.tags.map(tag => <Badge variant="secondary">{tag}</Badge>)}
-                </div>
-              </CardContent>
-            </Card>
-          </a>
-        ))}
+        {recentPosts.map(post => <BlogPostCard post={post} />)}
       </div>
     </div>
   </section>
