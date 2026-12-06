@@ -1,5 +1,7 @@
 ---
 title: "Sudo, Make Me a Sandwich! - Live coding with AI tools"
+preview: "../../assets/talks/ai-live-coding.svg"
+previewAlt: "Illustrated AI live coding preview with a terminal prompt and a sandwich"
 order: 2
 summary: "Demonstrating AI tools in IntelliJ IDEA. A fun live coding session, oriented on developer meetups"
 slidesUrl: "https://speakerdeck.com/antonarhipov/levels-of-ai-assisted-programming"

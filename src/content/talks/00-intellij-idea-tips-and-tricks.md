@@ -1,5 +1,7 @@
 ---
 title: "IntelliJ IDEA Tips & Tricks"
+preview: "../../assets/talks/intellij-idea-tips.svg"
+previewAlt: "Illustrated IntelliJ IDEA tips and tricks preview with action search and shortcut keys"
 order: 0
 summary: "A tour of IntelliJ IDEA's productivity features — refactorings, shortcuts, code completion, the debugger, and the latest AI additions."
 videoUrl: "https://www.youtube.com/watch?v=FD8FtyX-nbQ"

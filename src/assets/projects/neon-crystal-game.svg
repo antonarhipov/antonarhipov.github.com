@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+<defs><linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#181524"/><stop offset="1" stop-color="#090d17"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#background)"/>
+<text x="108" y="290" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Neon Crystal</text>
+<text x="108" y="380" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Collector</text>
+<text x="112" y="435" fill="#a1a1b5" font-family="monospace" font-size="20" >First-person WebGL game</text>
+<circle cx="672" cy="209" r="2" fill="#8f84b1" opacity=".4"/>
+<circle cx="760" cy="153" r="1" fill="#8f84b1" opacity=".4"/>
+<circle cx="1004" cy="149" r="1" fill="#8f84b1" opacity=".4"/>
+<circle cx="1104" cy="289" r="2" fill="#8f84b1" opacity=".4"/>
+<circle cx="1078" cy="564" r="1" fill="#8f84b1" opacity=".4"/>
+<circle cx="715" cy="574" r="1" fill="#8f84b1" opacity=".4"/>
+<circle cx="946" cy="111" r="2" fill="#8f84b1" opacity=".4"/>
+<circle cx="1117" cy="405" r="1" fill="#8f84b1" opacity=".4"/>
+<circle cx="628" cy="342" r="1" fill="#8f84b1" opacity=".4"/>
+<circle cx="814" cy="207" r="2" fill="#8f84b1" opacity=".4"/>
+<path d="M636 456L866 334L1106 456L866 580Z" fill="#101820" stroke="#355064" stroke-width="2"/>
+<path d="M636 456L866 580L1106 456V477L866 601L636 477Z" fill="#10121e" stroke="#28304a" stroke-width="2"/>
+<line x1="664.75" y1="440.75" x2="896" y2="564.5" stroke="#253b50" />
+<line x1="896" y1="349.25" x2="664.75" y2="471.5" stroke="#253b50" />
+<line x1="693.5" y1="425.5" x2="926" y2="549" stroke="#253b50" />
+<line x1="926" y1="364.5" x2="693.5" y2="487" stroke="#253b50" />
+<line x1="722.25" y1="410.25" x2="956" y2="533.5" stroke="#253b50" />
+<line x1="956" y1="379.75" x2="722.25" y2="502.5" stroke="#253b50" />
+<line x1="751" y1="395" x2="986" y2="518" stroke="#253b50" />
+<line x1="986" y1="395" x2="751" y2="518" stroke="#253b50" />
+<line x1="779.75" y1="379.75" x2="1016" y2="502.5" stroke="#253b50" />
+<line x1="1016" y1="410.25" x2="779.75" y2="533.5" stroke="#253b50" />
+<line x1="808.5" y1="364.5" x2="1046" y2="487" stroke="#253b50" />
+<line x1="1046" y1="425.5" x2="808.5" y2="549" stroke="#253b50" />
+<line x1="837.25" y1="349.25" x2="1076" y2="471.5" stroke="#253b50" />
+<line x1="1076" y1="440.75" x2="837.25" y2="564.5" stroke="#253b50" />
+<path d="M636 456L866 580L1106 456" stroke="#38bdf8" fill="none" stroke-width="2" opacity=".7"/>
+<path d="M636 477L866 601L1106 477" stroke="#a78bfa" fill="none" stroke-width="2" opacity=".45"/>
+<ellipse cx="867" cy="451" rx="55" ry="14" fill="#a78bfa" opacity=".13"/>
+<ellipse cx="721" cy="438" rx="27" ry="7" fill="#a78bfa" opacity=".13"/>
+<ellipse cx="1015" cy="440" rx="32" ry="8" fill="#a78bfa" opacity=".13"/>
+<g transform="translate(721 400) scale(0.45)">
+    <path d="M0-82L-38-26L0-12Z" fill="#a78bfa"/>
+    <path d="M0-82L38-26L0-12Z" fill="#c4b5fd"/>
+    <path d="M-38-26L0-12L0 66Z" fill="#6d5bd0"/>
+    <path d="M0-12L38-26L0 66Z" fill="#38bdf8"/>
+    <path d="M0-82L-38-26L0 66L38-26ZM-38-26L0-12L38-26M0-82V66" stroke="#d7ceff" stroke-opacity=".35"/>
+  </g>
+<g transform="translate(1015 386) scale(0.6)">
+    <path d="M0-82L-38-26L0-12Z" fill="#a78bfa"/>
+    <path d="M0-82L38-26L0-12Z" fill="#c4b5fd"/>
+    <path d="M-38-26L0-12L0 66Z" fill="#6d5bd0"/>
+    <path d="M0-12L38-26L0 66Z" fill="#38bdf8"/>
+    <path d="M0-82L-38-26L0 66L38-26ZM-38-26L0-12L38-26M0-82V66" stroke="#d7ceff" stroke-opacity=".35"/>
+  </g>
+<g transform="translate(867 327) scale(1.12)">
+    <path d="M0-82L-38-26L0-12Z" fill="#a78bfa"/>
+    <path d="M0-82L38-26L0-12Z" fill="#c4b5fd"/>
+    <path d="M-38-26L0-12L0 66Z" fill="#6d5bd0"/>
+    <path d="M0-12L38-26L0 66Z" fill="#38bdf8"/>
+    <path d="M0-82L-38-26L0 66L38-26ZM-38-26L0-12L38-26M0-82V66" stroke="#d7ceff" stroke-opacity=".35"/>
+  </g>
+<line x1="1017" y1="219" x2="1081" y2="219" stroke="#514662" stroke-width="3"/>
+<rect x="1031" y="209" width="36" height="20" fill="#302539" rx="6" stroke="#716184"/>
+<circle cx="1049" cy="219" r="4" fill="#fb7185" />
+<line x1="1049" y1="238" x2="988" y2="352" stroke="#fb7185" stroke-dasharray="4 9" opacity=".2"/>
+</svg>

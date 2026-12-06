@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+<defs><linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ede0"/><stop offset="1" stop-color="#ece3d1"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#background)"/>
+<text x="108" y="290" fill="#312c26" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Kotlin stdlib</text>
+<text x="108" y="380" fill="#312c26" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">gems</text>
+<text x="112" y="435" fill="#746b5f" font-family="monospace" font-size="20" >Collections, scopes + builders</text>
+<circle cx="860" cy="355" r="167" fill="none" stroke="#d9cdb9" stroke-dasharray="3 13"/>
+<path d="M769 259H951L1001 326L860 484L719 326Z" fill="#945336" stroke="#c39b60" stroke-width="2"/>
+<path d="M769 259L793 326H719ZM769 259H860L793 326Z" fill="#ae5d45"/>
+<path d="M860 259H951L927 326Z" fill="#397b80"/><path d="M951 259L1001 326H927Z" fill="#a1c0b2"/>
+<path d="M860 259L793 326H927Z" fill="#8f5c3b"/><path d="M793 326L860 484L927 326Z" fill="#c89560"/>
+<path d="M719 326H1001M769 259L793 326L860 484L927 326L951 259M793 326L860 259L927 326" stroke="#fff7e7" fill="none" stroke-opacity=".35" stroke-width="2"/>
+<rect x="673" y="170" width="168" height="42" fill="#fffaf1" rx="10" stroke="#d7cdbf"/>
+<text x="757" y="197" fill="#ae5d45" font-family="monospace" font-size="18" text-anchor="middle">windowed()</text>
+<rect x="931" y="205" width="157" height="42" fill="#fffaf1" rx="10" stroke="#d7cdbf"/>
+<text x="1009.5" y="232" fill="#397b80" font-family="monospace" font-size="18" text-anchor="middle">groupBy()</text>
+<rect x="789" y="544" width="190" height="42" fill="#fffaf1" rx="10" stroke="#d7cdbf"/>
+<text x="884" y="571" fill="#9c652e" font-family="monospace" font-size="18" text-anchor="middle">buildList {}</text>
+</svg>

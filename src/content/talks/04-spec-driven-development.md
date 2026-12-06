@@ -1,5 +1,7 @@
 ---
 title: "Spec-Driven Development with AI Agents: From High-Level Requirements to Working Software"
+preview: "../../assets/talks/spec-driven-development.svg"
+previewAlt: "Illustrated spec-driven development preview with connected requirements, plan, and task documents"
 order: 6
 summary: "A practical framework for turning AI coding agents into reliable partners using structured requirements, plans, and task lists."
 slidesUrl: "https://speakerdeck.com/antonarhipov"

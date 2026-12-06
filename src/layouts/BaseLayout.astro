@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
+import ParticleBackground from '@/components/ParticleBackground.astro';
 import '@fontsource/geist-sans';
 import '@fontsource/geist-mono';
 import '@/styles/globals.css';
@@ -62,7 +63,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 	<ClientRouter />
 </head>
 <body class="min-h-screen bg-background font-sans antialiased">
-	<div class="relative flex min-h-screen flex-col">
+	<ParticleBackground />
+	<div class="relative z-10 flex min-h-screen flex-col">
 		<Nav />
 		<main class="flex-1">
 			<slot />

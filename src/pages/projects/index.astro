@@ -4,29 +4,59 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 
-const projects = await getCollection('projects');
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+const categories = [...new Set(projects.map(project => project.data.category))];
 ---
 
-<BaseLayout title="Projects" description="Open source projects, demo apps, video series, and experiments.">
+<BaseLayout title="Projects" description="Web projects, small fun apps, games, mobile apps, and developer tools.">
   <section class="pt-24 pb-16 md:pt-32 md:pb-24">
     <div class="container mx-auto px-6">
       <span class="text-xs font-mono text-muted-foreground tracking-wider">Projects</span>
       <h1 class="text-4xl md:text-5xl font-bold mt-8 mb-4 tracking-tight">Things I've built</h1>
-      <p class="text-lg text-muted-foreground mb-16 max-w-screen-md">
-        A mix of developer tools, demo applications, video series, and side experiments.
+      <p class="text-lg text-muted-foreground mb-8 max-w-screen-md">
+        A mix of web projects, small fun apps, games, mobile apps, and developer tools.
         Check out my <a href="https://github.com/antonarhipov/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">GitHub</a> for even more things I've built.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project) => (
-          <div class="group block h-full">
-            <Card className="h-full transition-colors group-hover:border-primary/50 flex flex-col">
+      <div data-project-filters hidden class="mb-8">
+        <div role="group" aria-label="Filter projects by label" class="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" size="sm" data-project-filter="" aria-pressed="true" aria-controls="projects-grid" className="rounded-full font-mono text-xs aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90">
+            All <span class="opacity-70">{projects.length}</span>
+          </Button>
+          {categories.map(category => (
+            <Button type="button" variant="outline" size="sm" data-project-filter={category} aria-pressed="false" aria-controls="projects-grid" className="rounded-full font-mono text-xs aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90">
+              {category} <span class="opacity-70">{projects.filter(project => project.data.category === category).length}</span>
+            </Button>
+          ))}
+        </div>
+        <p data-project-count role="status" aria-live="polite" aria-atomic="true" class="mt-4 text-xs font-mono text-muted-foreground">
+          {projects.length} projects
+        </p>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((project, index) => (
+          <div data-project-category={project.data.category} class="group h-full">
+            <Card className="h-full overflow-hidden pt-0 transition-colors group-hover:border-primary/50 flex flex-col">
+              <a href={`/projects/${project.id}`} class="block aspect-[16/10] overflow-hidden border-b bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring">
+                <Image
+                  src={project.data.cardPreview?.image ?? project.data.preview}
+                  alt={project.data.cardPreview?.alt ?? project.data.previewAlt}
+                  widths={[400, 720, 1100]}
+                  sizes="(min-width: 1280px) 400px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                  class="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </a>
               <CardHeader>
-                <div class="mb-4">
-                  <Badge variant="outline" className="font-mono text-[10px] tracking-wider uppercase-none">{project.data.category}</Badge>
+                <div class="mb-2">
+                  <Badge variant="outline" className="font-mono text-[10px] tracking-wider">{project.data.category}</Badge>
                 </div>
-                <CardTitle className="transition-colors text-xl">
+                <CardTitle className="transition-colors text-xl leading-snug">
                   <a href={`/projects/${project.id}`} class="group-hover:text-primary transition-colors">
                     {project.data.title}
                   </a>
@@ -42,7 +72,7 @@ const projects = await getCollection('projects');
 
                 <div class="flex flex-wrap gap-2 mt-4">
                   <Button variant="outline" size="sm" asChild>
-                    <a href={`/projects/${project.id}`}>Details →</a>
+                    <a href={`/projects/${project.id}`} aria-label={`Details about ${project.data.title}`}>Details →</a>
                   </Button>
                 </div>
               </CardContent>
@@ -53,3 +83,41 @@ const projects = await getCollection('projects');
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  function initProjectFilters() {
+    const controls = document.querySelector<HTMLElement>('[data-project-filters]');
+    if (!controls || controls.dataset.initialized) return;
+
+    const filters = controls.querySelectorAll<HTMLButtonElement>('[data-project-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-project-category]');
+    const count = controls.querySelector<HTMLElement>('[data-project-count]');
+
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        const category = button.dataset.projectFilter;
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const matches = !category || card.dataset.projectCategory === category;
+          card.hidden = !matches;
+          if (matches) visibleCount++;
+        });
+
+        filters.forEach(filter => {
+          filter.setAttribute('aria-pressed', String(filter === button));
+        });
+
+        if (count) {
+          count.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}${category ? ` in ${category}` : ''}`;
+        }
+      });
+    });
+
+    controls.dataset.initialized = 'true';
+    controls.hidden = false;
+  }
+
+  initProjectFilters();
+  document.addEventListener('astro:page-load', initProjectFilters);
+</script>

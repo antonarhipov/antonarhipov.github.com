@@ -14,9 +14,16 @@ const blog = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: "./src/content/projects" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
+    preview: image(),
+    previewAlt: z.string(),
+    cardPreview: z.object({
+      image: image(),
+      alt: z.string(),
+    }).optional(),
+    order: z.number().int().default(100),
     tags: z.array(z.string()).default([]),
     url: z.string().url().optional(),
     category: z.string().default('code'),
@@ -25,8 +32,10 @@ const projects = defineCollection({
 
 const talks = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: "./src/content/talks" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    preview: image(),
+    previewAlt: z.string(),
     order: z.coerce.number().int().optional(),
     summary: z.string().optional(),
     slidesUrl: z.string().url().optional(),

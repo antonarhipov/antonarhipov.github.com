@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" stroke="#272735" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#181524"/>
+      <stop offset="1" stop-color="#090d17"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#background)"/>
+  <text x="108" y="332" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">Ketris</text>
+  <text x="112" y="382" fill="#a1a1b5" font-family="monospace" font-size="20">Kotlin + Compose Multiplatform</text>
+  <g transform="translate(680 95)">
+    <rect x="-12" y="-12" width="304" height="584" rx="12" fill="#101019" stroke="#373344" stroke-width="2"/>
+    <rect width="280" height="560" fill="url(#grid)"/>
+    <g fill="#a78bfa" stroke="#c4b5fd" stroke-width="2">
+      <rect x="113" y="85" width="26" height="26" rx="3"/>
+      <rect x="85" y="113" width="26" height="26" rx="3"/>
+      <rect x="113" y="113" width="26" height="26" rx="3"/>
+      <rect x="141" y="113" width="26" height="26" rx="3"/>
+    </g>
+    <g fill="#a78bfa" opacity=".15" stroke="#c4b5fd" stroke-width="2">
+      <rect x="113" y="393" width="26" height="26" rx="3"/>
+      <rect x="85" y="421" width="26" height="26" rx="3"/>
+      <rect x="113" y="421" width="26" height="26" rx="3"/>
+      <rect x="141" y="421" width="26" height="26" rx="3"/>
+    </g>
+    <g stroke="#fff" stroke-opacity=".2" stroke-width="2">
+      <g fill="#38bdf8">
+        <rect x="1" y="533" width="26" height="26" rx="3"/><rect x="29" y="533" width="26" height="26" rx="3"/><rect x="57" y="533" width="26" height="26" rx="3"/><rect x="85" y="533" width="26" height="26" rx="3"/>
+      </g>
+      <g fill="#fbbf24">
+        <rect x="113" y="505" width="26" height="26" rx="3"/><rect x="141" y="505" width="26" height="26" rx="3"/><rect x="113" y="533" width="26" height="26" rx="3"/><rect x="141" y="533" width="26" height="26" rx="3"/>
+      </g>
+      <g fill="#fb7185">
+        <rect x="169" y="505" width="26" height="26" rx="3"/><rect x="197" y="505" width="26" height="26" rx="3"/><rect x="197" y="533" width="26" height="26" rx="3"/><rect x="225" y="533" width="26" height="26" rx="3"/>
+      </g>
+      <g fill="#818cf8">
+        <rect x="1" y="449" width="26" height="26" rx="3"/><rect x="1" y="477" width="26" height="26" rx="3"/><rect x="29" y="477" width="26" height="26" rx="3"/><rect x="57" y="477" width="26" height="26" rx="3"/>
+      </g>
+      <g fill="#34d399">
+        <rect x="225" y="449" width="26" height="26" rx="3"/><rect x="253" y="449" width="26" height="26" rx="3"/><rect x="197" y="477" width="26" height="26" rx="3"/><rect x="225" y="477" width="26" height="26" rx="3"/>
+      </g>
+      <g fill="#fb923c">
+        <rect x="57" y="449" width="26" height="26" rx="3"/><rect x="85" y="449" width="26" height="26" rx="3"/><rect x="85" y="477" width="26" height="26" rx="3"/><rect x="85" y="505" width="26" height="26" rx="3"/>
+      </g>
+    </g>
+  </g>
+</svg>

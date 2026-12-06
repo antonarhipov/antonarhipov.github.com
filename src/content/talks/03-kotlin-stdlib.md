@@ -1,5 +1,7 @@
 ---
 title: "Kotlin Standard Library Gems"
+preview: "../../assets/talks/kotlin-stdlib.svg"
+previewAlt: "Illustrated Kotlin standard library preview with a faceted gem and collection functions"
 order: 3
 summary: "Kotlin's standard library has a lot of useful functionality to offer. In this presentation, we will unearth some hidden gems that will come in handy the next time you write Kotlin code."
 slidesUrl: "https://speakerdeck.com/antonarhipov/kotlin-standard-library-gems"

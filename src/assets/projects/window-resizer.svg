@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+<defs><linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#181524"/><stop offset="1" stop-color="#090d17"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#background)"/>
+<text x="108" y="290" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">Window</text>
+<text x="108" y="380" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">Resizer</text>
+<text x="112" y="435" fill="#a1a1b5" font-family="monospace" font-size="20" >Swift + macOS</text>
+<rect x="640" y="262" width="286" height="258" fill="#101019" rx="14" stroke="#373344" stroke-width="2" />
+<line x1="640" y1="298" x2="926" y2="298" stroke="#373344" />
+<rect x="666" y="325" width="128" height="9" fill="#2b2839" rx="4"/>
+<rect x="666" y="351" width="190" height="9" fill="#242232" rx="4"/>
+<rect x="702" y="184" width="364" height="350" fill="#101019" rx="14" stroke="#373344" stroke-width="2" />
+<rect x="702" y="184" width="364" height="350" fill="none" rx="14" stroke="#a78bfa" stroke-width="2"/>
+<line x1="702" y1="224" x2="1066" y2="224" stroke="#373344" />
+<circle cx="724" cy="204" r="5" fill="#fb7185" opacity=".7"/>
+<circle cx="744" cy="204" r="5" fill="#fbbf24" opacity=".7"/>
+<circle cx="764" cy="204" r="5" fill="#34d399" opacity=".7"/>
+<rect x="730" y="259" width="186" height="11" fill="#393045" rx="5"/>
+<rect x="730" y="287" width="274" height="9" fill="#262332" rx="4"/>
+<rect x="730" y="313" width="238" height="9" fill="#262332" rx="4"/>
+<rect x="730" y="358" width="306" height="136" fill="#191622" rx="9" stroke="#30283e"/>
+<line x1="702" y1="148" x2="1066" y2="148" stroke="#73618c" stroke-width="2"/>
+<path d="M713 142L702 148L713 154M1055 142L1066 148L1055 154" stroke="#a78bfa" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="884" y="129" fill="#a1a1b5" font-family="monospace" font-size="18" text-anchor="middle">1280</text>
+<line x1="1102" y1="184" x2="1102" y2="534" stroke="#73618c" stroke-width="2"/>
+<path d="M1096 195L1102 184L1108 195M1096 523L1102 534L1108 523" stroke="#a78bfa" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135" y="365" fill="#a1a1b5" font-family="monospace" font-size="18" text-anchor="middle" transform="rotate(90 1135 365)">720</text>
+<rect x="1060" y="528" width="12" height="12" fill="#a78bfa" rx="2"/>
+<path d="M1036 515L1058 493M1036 499V515H1052M1042 493H1058V509" stroke="#c4b5fd" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+<defs><linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ede0"/><stop offset="1" stop-color="#ece3d1"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#background)"/>
+<text x="108" y="290" fill="#312c26" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Spec-driven</text>
+<text x="108" y="380" fill="#312c26" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">development</text>
+<text x="112" y="435" fill="#746b5f" font-family="monospace" font-size="20" >Requirements to working software</text>
+<path d="M844 239H879V282M978 361H1013V404" stroke="#b6a48a" fill="none" stroke-width="2" stroke-dasharray="5 7"/>
+<path d="M873 275L879 282L885 275M1007 397L1013 404L1019 397" stroke="#ae5d45" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="642" y="170" width="206" height="154" fill="#fffdf7" rx="14" stroke="#d7cdbf" stroke-width="2" />
+<rect x="660" y="190" width="6" height="14" fill="#ae5d45" rx="3"/>
+<text x="676" y="202" fill="#5b4a36" font-family="monospace" font-size="15" >Requirements</text>
+<circle cx="668" cy="229" r="3" fill="#ae5d45" opacity=".6"/>
+<rect x="684" y="226" width="132" height="6" fill="#cec0ae" rx="3"/>
+<circle cx="668" cy="254" r="3" fill="#ae5d45" opacity=".6"/>
+<rect x="684" y="251" width="108" height="6" fill="#cec0ae" rx="3"/>
+<circle cx="668" cy="279" r="3" fill="#ae5d45" opacity=".6"/>
+<rect x="684" y="276" width="120" height="6" fill="#cec0ae" rx="3"/>
+<rect x="776" y="292" width="206" height="154" fill="#fffdf7" rx="14" stroke="#d7cdbf" stroke-width="2" />
+<rect x="794" y="312" width="6" height="14" fill="#397b80" rx="3"/>
+<text x="810" y="324" fill="#5b4a36" font-family="monospace" font-size="15" >Plan</text>
+<circle cx="802" cy="351" r="3" fill="#397b80" opacity=".6"/>
+<rect x="818" y="348" width="132" height="6" fill="#cec0ae" rx="3"/>
+<circle cx="802" cy="376" r="3" fill="#397b80" opacity=".6"/>
+<rect x="818" y="373" width="108" height="6" fill="#cec0ae" rx="3"/>
+<circle cx="802" cy="401" r="3" fill="#397b80" opacity=".6"/>
+<rect x="818" y="398" width="120" height="6" fill="#cec0ae" rx="3"/>
+<rect x="910" y="414" width="206" height="154" fill="#fffdf7" rx="14" stroke="#d7cdbf" stroke-width="2" />
+<rect x="928" y="434" width="6" height="14" fill="#4b7c58" rx="3"/>
+<text x="944" y="446" fill="#5b4a36" font-family="monospace" font-size="15" >Tasks</text>
+<rect x="930" y="467" width="12" height="12" fill="#e0e9d8" rx="3"/>
+<path d="M933 472L936 475L940 470" stroke="#4b7c58" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="952" y="470" width="132" height="6" fill="#cec0ae" rx="3"/>
+<rect x="930" y="492" width="12" height="12" fill="#e0e9d8" rx="3"/>
+<path d="M933 497L936 500L940 495" stroke="#4b7c58" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="952" y="495" width="108" height="6" fill="#cec0ae" rx="3"/>
+<rect x="930" y="517" width="12" height="12" fill="#e0e9d8" rx="3"/>
+<path d="M933 522L936 525L940 520" stroke="#4b7c58" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="952" y="520" width="120" height="6" fill="#cec0ae" rx="3"/>
+</svg>

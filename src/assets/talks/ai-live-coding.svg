@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+<defs><linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ede0"/><stop offset="1" stop-color="#ece3d1"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#background)"/>
+<text x="108" y="290" fill="#312c26" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="-3">Sudo, make me</text>
+<text x="108" y="380" fill="#312c26" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="-3">a sandwich!</text>
+<text x="112" y="435" fill="#746b5f" font-family="monospace" font-size="20" >AI tools + live coding</text>
+<rect x="650" y="164" width="418" height="156" fill="#fffdf7" rx="14" stroke="#d7cdbf" stroke-width="2" />
+<line x1="650" y1="201" x2="1068" y2="201" stroke="#d7cdbf" />
+<circle cx="671" cy="183" r="4" fill="#bf5c4c" opacity=".7"/>
+<circle cx="688" cy="183" r="4" fill="#b08a28" opacity=".7"/>
+<circle cx="705" cy="183" r="4" fill="#4b7c58" opacity=".7"/>
+<text x="674" y="248" fill="#8f5c3b" font-family="monospace" font-size="19" >$ sudo make sandwich</text>
+<rect x="674" y="273" width="182" height="5" fill="#d1c2ad" rx="2.5"/>
+<rect x="674" y="289" width="132" height="5" fill="#e1d5c2" rx="2.5"/>
+<circle cx="1032" cy="281" r="12" fill="#e1eadc" />
+<path d="M1026 281L1030 285L1038 276" stroke="#4b7c58" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M858 332V365M851 357L858 365L865 357" stroke="#a98c65" fill="none" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M720 435C722 352 997 352 1000 435Z" fill="#d99a56" stroke="#fbbf77" stroke-width="2"/>
+<line x1="782" y1="399" x2="789" y2="396" stroke="#ffe1a0" stroke-width="3" stroke-linecap="round"/>
+<line x1="824" y1="382" x2="831" y2="379" stroke="#ffe1a0" stroke-width="3" stroke-linecap="round"/>
+<line x1="861" y1="402" x2="868" y2="399" stroke="#ffe1a0" stroke-width="3" stroke-linecap="round"/>
+<line x1="900" y1="384" x2="907" y2="381" stroke="#ffe1a0" stroke-width="3" stroke-linecap="round"/>
+<line x1="941" y1="402" x2="948" y2="399" stroke="#ffe1a0" stroke-width="3" stroke-linecap="round"/>
+<path d="M712 450Q732 434 752 447T792 447T832 447T872 447T912 447T952 447T1008 447L1001 460H719Z" fill="#5a916d"/>
+<rect x="721" y="465" width="280" height="14" fill="#e17680" rx="7"/>
+<path d="M726 486H996L944 507L918 493L850 511L804 493L766 505Z" fill="#b08a28"/>
+<rect x="726" y="515" width="270" height="14" fill="#714e49" rx="7"/>
+<path d="M720 538H1000C996 577 724 577 720 538Z" fill="#c6874d" stroke="#e9af6b" stroke-width="2"/>
+</svg>

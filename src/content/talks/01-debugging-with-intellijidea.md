@@ -1,5 +1,7 @@
 ---
 title: "Debugging with IntelliJ IDEA"
+preview: "../../assets/talks/debugging-intellij-idea.svg"
+previewAlt: "Illustrated debugging preview with a breakpoint, variables, and a magnifying glass"
 order: 1
 summary: "A live coding tour of advanced debugger features in IntelliJ IDEA, from lambda breakpoints to custom data renderers."
 videoUrl: "https://www.youtube.com/watch?v=uRpWrcoL4Ws"

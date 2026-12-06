@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import antonImg from '@/assets/anton.png';
+import antonImg from '@/assets/anton-speaking.webp';
 import { getCollection } from 'astro:content';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -116,7 +116,15 @@ const startHere = {
       </div>
         </div>
         <div class="w-48 md:w-80 lg:w-96 shrink-0 mt-12 md:mt-0">
-          <Image src={antonImg} alt="Anton Arhipov" class="w-full h-auto rounded-3xl border border-border/50 shadow-xl opacity-90 hover:opacity-100 transition-opacity" />
+          <Image
+            src={antonImg}
+            alt="Anton Arhipov speaking at a conference"
+            widths={[192, 384, 768, 1080]}
+            sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, 192px"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-auto rounded-3xl border border-border/50 shadow-xl opacity-90 hover:opacity-100 transition-opacity"
+          />
         </div>
       </div>
     </div>
