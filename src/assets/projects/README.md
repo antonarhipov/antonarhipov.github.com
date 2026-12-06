@@ -4,7 +4,7 @@ Screenshots are stored locally as resized WebP images. Astro generates responsiv
 
 Each project's `preview` and `previewAlt` supply the detail-page image and the default card preview. Use an optional `cardPreview` object with `image` and `alt` to give the card its own illustration while retaining the original screenshot on the detail page.
 
-The 16:10 illustrations for the IntelliJ IDEA widget, GeoQuest, Airwaves, Neon Crystal Collector, 2048, Solitaire, Minesweeper, Metronome, KaossEffect, LoFi, Stemr, and Window Resizer follow the existing Ketris style: dark gradient, project title, monospace subtitle, and geometric artwork. Regenerate them with:
+The 16:10 illustrations for the IntelliJ IDEA widget, GeoQuest, Airwaves, Neon Crystal Collector, 2048, Solitaire, Minesweeper, Metronome, KaossEffect, LoFi, Frex, Stemr, and Window Resizer follow the existing Ketris style: dark gradient, project title, monospace subtitle, and geometric artwork. Regenerate them with:
 
 ```sh
 node scripts/generate-project-previews.mjs

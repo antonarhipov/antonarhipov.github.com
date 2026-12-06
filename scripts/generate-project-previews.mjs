@@ -249,6 +249,48 @@ patterns.forEach((steps, row) => {
 });
 preview('lofi', 'LoFi', 'React + Tone.js', sequencer);
 
+// Frex: Git-colored files, a tabbed viewer, and a terminal sharing one workspace.
+const frex = [panel(632, 162, 482, 426)];
+frex.push(line(632, 202, 1114, 202, colors.border));
+[colors.red, colors.amber, colors.green].forEach((fill, index) => frex.push(circle(653 + index * 18, 182, 4, fill, 'opacity=".7"')));
+frex.push(text(721, 187, 'Rex', 13, colors.muted), text(1093, 187, 'main', 12, colors.green, 'text-anchor="end"'));
+frex.push(rect(633, 203, 154, 384, '#14131e'), line(787, 202, 787, 588, colors.border));
+frex.push(text(650, 231, 'PROJECT', 11, '#777087'));
+frex.push(line(658, 274, 658, 430, '#30293d'), line(670, 302, 670, 346, '#30293d'));
+frex.push(rect(633, 355, 154, 28, '#292038'), line(633, 355, 633, 383, colors.violet, 'stroke-width="2"'));
+const frexFiles = [
+  [0, 'frex', colors.text, true], [1, 'src', colors.blue, true],
+  [2, 'tree.py', colors.green, false], [2, 'viewer.py', colors.amber, false],
+  [1, 'rules.md', '#c4b5fd', false], [1, 'README.md', colors.muted, false],
+  [1, 'rex.lua', colors.muted, false],
+];
+frexFiles.forEach(([depth, label, fill, folder], index) => {
+  const x = 647 + depth * 12;
+  const y = 262 + index * 28;
+  if (folder) {
+    frex.push(path(`M${x} ${y - 7}L${x + 4} ${y - 3}L${x + 8} ${y - 7}`, fill, 'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"'));
+    frex.push(rect(x + 13, y - 10, 10, 8, fill, 'rx="1.5" opacity=".7"'));
+  } else {
+    frex.push(rect(x + 2, y - 10, 7, 9, fill, 'rx="1.5" opacity=".65"'));
+  }
+  frex.push(text(x + (folder ? 29 : 16), y, label, 12, fill));
+  if (index === 2 || index === 3) frex.push(text(775, y, 'M', 10, fill, 'text-anchor="end"'));
+});
+frex.push(line(787, 244, 1114, 244, colors.border));
+frex.push(rect(800, 211, 117, 26, '#292038', 'rx="5"'), text(814, 229, 'rules.md', 13, '#c4b5fd'));
+frex.push(text(940, 229, 'tree.py', 13, '#777087'), circle(1006, 224, 3, colors.green));
+frex.push(text(807, 278, '# Project notes', 17, colors.text));
+frex.push(rect(807, 296, 232, 5, '#51415f', 'rx="2.5"'), rect(807, 310, 181, 5, '#332d41', 'rx="2.5"'));
+[[338, 205, colors.violet], [366, 170, colors.green], [394, 219, colors.amber]].forEach(([y, width, fill]) => {
+  frex.push(circle(811, y + 2, 2.5, fill), rect(824, y, width, 5, '#494157', 'rx="2.5"'));
+});
+frex.push(rect(807, 419, 286, 19, '#1b1926', 'rx="4"'), text(816, 432, 'Browse / inspect / edit', 11, '#9d8bbd'));
+frex.push(line(787, 454, 1114, 454, colors.border), text(807, 478, 'TERMINAL', 10, '#777087'));
+frex.push(text(807, 507, '$', 16, colors.violet), text(827, 507, 'git status', 14, colors.muted));
+frex.push(text(827, 533, 'M src/tree.py', 12, colors.green), text(827, 555, 'M src/viewer.py', 12, colors.amber));
+frex.push(rect(807, 569, 7, 2, colors.violet, 'rx="1"'));
+preview('frex', 'Frex', 'Project tree + editor for Rex', frex);
+
 // Stemr: six separated audio waveforms and independent mixer controls.
 const mixer = [panel(632, 156, 482, 426)];
 mixer.push(line(632, 210, 1114, 210, colors.border));
