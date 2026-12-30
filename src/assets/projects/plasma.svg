@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+<defs><linearGradient id="background" x2="1200" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#181524"/><stop offset="1" stop-color="#090d17"/></linearGradient></defs>
+<rect width="1200" height="750" fill="url(#background)"/>
+<text x="108" y="332" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">Plasma</text>
+<text x="112" y="382" fill="#a1a1b5" font-family="monospace" font-size="20" >Constraint solver for Blood</text>
+<rect x="636" y="168" width="468" height="392" fill="#101019" rx="14" stroke="#373344" stroke-width="2" />
+<line x1="636" y1="212" x2="1104" y2="212" stroke="#373344" />
+<text x="716" y="195" fill="#a1a1b5" font-family="monospace" font-size="13" >timetable</text>
+<text x="1084" y="195" fill="#34d399" font-family="monospace" font-size="13" text-anchor="end">0hard/0soft</text>
+<text x="709" y="238" fill="#777087" font-family="monospace" font-size="12" text-anchor="middle">Mon</text>
+<text x="817" y="238" fill="#777087" font-family="monospace" font-size="12" text-anchor="middle">Tue</text>
+<text x="925" y="238" fill="#777087" font-family="monospace" font-size="12" text-anchor="middle">Wed</text>
+<text x="1033" y="238" fill="#777087" font-family="monospace" font-size="12" text-anchor="middle">Thu</text>
+<rect x="660" y="252" width="98" height="62" fill="#fbbf24" rx="9" opacity=".14"/>
+<rect x="660" y="252" width="98" height="62" fill="none" rx="9" stroke="#fbbf24" stroke-width="2" opacity=".85"/>
+<text x="709" y="288" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Maths</text>
+<rect x="768" y="252" width="98" height="62" fill="#38bdf8" rx="9" opacity=".14"/>
+<rect x="768" y="252" width="98" height="62" fill="none" rx="9" stroke="#38bdf8" stroke-width="2" opacity=".85"/>
+<text x="817" y="288" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Physics</text>
+<rect x="876" y="252" width="98" height="62" fill="#fb7185" rx="9" opacity=".14"/>
+<rect x="876" y="252" width="98" height="62" fill="none" rx="9" stroke="#fb7185" stroke-width="2" opacity=".85"/>
+<text x="925" y="288" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Art</text>
+<rect x="984" y="252" width="98" height="62" fill="#a78bfa" rx="9" opacity=".14"/>
+<rect x="984" y="252" width="98" height="62" fill="none" rx="9" stroke="#a78bfa" stroke-width="2" opacity=".85"/>
+<text x="1033" y="288" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">English</text>
+<rect x="660" y="324" width="98" height="62" fill="#a78bfa" rx="9" opacity=".14"/>
+<rect x="660" y="324" width="98" height="62" fill="none" rx="9" stroke="#a78bfa" stroke-width="2" opacity=".85"/>
+<text x="709" y="360" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">English</text>
+<rect x="768" y="324" width="98" height="62" fill="#fbbf24" rx="9" opacity=".14"/>
+<rect x="768" y="324" width="98" height="62" fill="none" rx="9" stroke="#fbbf24" stroke-width="2" opacity=".85"/>
+<text x="817" y="360" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Maths</text>
+<rect x="876" y="324" width="98" height="62" fill="#34d399" rx="9" opacity=".14"/>
+<rect x="876" y="324" width="98" height="62" fill="none" rx="9" stroke="#34d399" stroke-width="2" opacity=".85"/>
+<text x="925" y="360" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Biology</text>
+<rect x="984" y="324" width="98" height="62" fill="#38bdf8" rx="9" opacity=".14"/>
+<rect x="984" y="324" width="98" height="62" fill="none" rx="9" stroke="#38bdf8" stroke-width="2" opacity=".85"/>
+<text x="1033" y="360" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Physics</text>
+<rect x="660" y="396" width="98" height="62" fill="#34d399" rx="9" opacity=".14"/>
+<rect x="660" y="396" width="98" height="62" fill="none" rx="9" stroke="#34d399" stroke-width="2" opacity=".85"/>
+<text x="709" y="432" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Biology</text>
+<rect x="768" y="396" width="98" height="62" fill="#fb7185" rx="9" opacity=".14"/>
+<rect x="768" y="396" width="98" height="62" fill="none" rx="9" stroke="#fb7185" stroke-width="2" opacity=".85"/>
+<text x="817" y="432" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Art</text>
+<rect x="876" y="396" width="98" height="62" fill="#fbbf24" rx="9" opacity=".14"/>
+<rect x="876" y="396" width="98" height="62" fill="none" rx="9" stroke="#fbbf24" stroke-width="2" opacity=".85"/>
+<text x="925" y="432" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Maths</text>
+<rect x="984" y="396" width="98" height="62" fill="none" rx="9" stroke="#4a445c" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="1033" y="432" fill="#777087" font-family="monospace" font-size="15" text-anchor="middle">free</text>
+<rect x="660" y="468" width="98" height="62" fill="#fb7185" rx="9" opacity=".14"/>
+<rect x="660" y="468" width="98" height="62" fill="none" rx="9" stroke="#fb7185" stroke-width="2" opacity=".85"/>
+<text x="709" y="504" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Art</text>
+<rect x="768" y="468" width="98" height="62" fill="#34d399" rx="9" opacity=".14"/>
+<rect x="768" y="468" width="98" height="62" fill="none" rx="9" stroke="#34d399" stroke-width="2" opacity=".85"/>
+<text x="817" y="504" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Biology</text>
+<rect x="876" y="468" width="98" height="62" fill="#a78bfa" rx="9" opacity=".14"/>
+<rect x="876" y="468" width="98" height="62" fill="none" rx="9" stroke="#a78bfa" stroke-width="2" opacity=".85"/>
+<text x="925" y="504" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">English</text>
+<rect x="984" y="468" width="98" height="62" fill="#fbbf24" rx="9" opacity=".14"/>
+<rect x="984" y="468" width="98" height="62" fill="none" rx="9" stroke="#fbbf24" stroke-width="2" opacity=".85"/>
+<text x="1033" y="504" fill="#e1d7f0" font-family="monospace" font-size="15" text-anchor="middle">Maths</text>
+<g transform="translate(597.24 125.24) scale(.1983)">
+<circle cx="256" cy="256" r="232" fill="#14131e" stroke="#a78bfa" stroke-width="22"/>
+<path d="M106.9 138.2A149.1 44.7 0 0 1 405.1 138.2M66 256A190 57 0 0 1 446 256M106.9 373.8A149.1 44.7 0 0 1 405.1 373.8" stroke="#a78bfa" fill="none" stroke-width="22" stroke-linecap="round" transform="rotate(-30 256 256)"/>
+<circle cx="256" cy="256" r="82" fill="#14131e" />
+<circle cx="256" cy="256" r="58" fill="#a78bfa" />
+<path d="M106.9 138.2A149.1 44.7 0 0 0 405.1 138.2M66 256A190 57 0 0 0 446 256M106.9 373.8A149.1 44.7 0 0 0 405.1 373.8" stroke="#a78bfa" fill="none" stroke-width="22" stroke-linecap="round" transform="rotate(-30 256 256)"/>
+</g>
+</svg>

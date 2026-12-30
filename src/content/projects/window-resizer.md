@@ -6,7 +6,7 @@ previewAlt: "Window Resizer showing target width and height fields and a list of
 cardPreview:
   image: "../../assets/projects/window-resizer.svg"
   alt: "Illustrated Window Resizer preview with overlapping windows and dimension arrows"
-order: 14
+order: 15
 tags: ["swift", "macos", "productivity"]
 url: "https://github.com/antonarhipov/window-resizer"
 category: "Tools"

@@ -335,3 +335,40 @@ windows.push(text(1135, 365, '720', 18, colors.muted, 'text-anchor="middle" tran
 windows.push(rect(1060, 528, 12, 12, colors.violet, 'rx="2"'));
 windows.push(path('M1036 515L1058 493M1036 499V515H1052M1042 493H1058V509', '#c4b5fd', 'stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'));
 preview('window-resizer', ['Window', 'Resizer'], 'Swift + macOS', windows);
+
+// Plasma: a solved school timetable with its score, and the ringed mark from the project's logo.
+const plan = [panel(636, 168, 468, 392)];
+plan.push(line(636, 212, 1104, 212, colors.border));
+plan.push(text(716, 195, 'timetable', 13, colors.muted), text(1084, 195, '0hard/0soft', 13, colors.green, 'text-anchor="end"'));
+const subjects = { Maths: colors.amber, Physics: colors.blue, Art: colors.red, English: colors.violet, Biology: colors.green };
+const week = [
+  ['Maths', 'Physics', 'Art', 'English'],
+  ['English', 'Maths', 'Biology', 'Physics'],
+  ['Biology', 'Art', 'Maths', null],
+  ['Art', 'Biology', 'English', 'Maths'],
+];
+['Mon', 'Tue', 'Wed', 'Thu'].forEach((day, column) => plan.push(text(709 + column * 108, 238, day, 12, '#777087', 'text-anchor="middle"')));
+week.forEach((lessons, row) => lessons.forEach((lesson, column) => {
+  const x = 660 + column * 108;
+  const y = 252 + row * 72;
+  if (!lesson) {
+    plan.push(rect(x, y, 98, 62, 'none', 'rx="9" stroke="#4a445c" stroke-width="2" stroke-dasharray="5 6"'), text(x + 49, y + 36, 'free', 15, '#777087', 'text-anchor="middle"'));
+    return;
+  }
+  const accent = subjects[lesson];
+  plan.push(rect(x, y, 98, 62, accent, 'rx="9" opacity=".14"'), rect(x, y, 98, 62, 'none', `rx="9" stroke="${accent}" stroke-width="2" opacity=".85"`));
+  plan.push(text(x + 49, y + 36, lesson, 15, '#e1d7f0', 'text-anchor="middle"'));
+}));
+// The mark keeps the logo's own geometry (512-unit canvas, rings tilted 30 degrees), scaled onto the panel's corner.
+const rings = (sweep) => `M106.9 138.2A149.1 44.7 0 0 ${sweep} 405.1 138.2M66 256A190 57 0 0 ${sweep} 446 256M106.9 373.8A149.1 44.7 0 0 ${sweep} 405.1 373.8`;
+const ringStyle = 'stroke-width="22" stroke-linecap="round" transform="rotate(-30 256 256)"';
+plan.push(
+  '<g transform="translate(597.24 125.24) scale(.1983)">',
+  circle(256, 256, 232, '#14131e', `stroke="${colors.violet}" stroke-width="22"`),
+  path(rings(1), colors.violet, ringStyle),
+  circle(256, 256, 82, '#14131e'),
+  circle(256, 256, 58, colors.violet),
+  path(rings(0), colors.violet, ringStyle),
+  '</g>',
+);
+preview('plasma', 'Plasma', 'Constraint solver for Blood', plan);

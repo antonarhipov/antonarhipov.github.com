@@ -6,7 +6,7 @@ previewAlt: "Stemr mixer with six separated audio waveforms and individual stem 
 cardPreview:
   image: "../../assets/projects/stemr.svg"
   alt: "Illustrated Stemr preview with six colored audio waveforms and mixer controls"
-order: 15
+order: 16
 tags: ["python", "audio", "stem-separation"]
 url: "https://github.com/antonarhipov/stemr"
 category: "Web projects"

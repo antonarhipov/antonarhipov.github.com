@@ -6,7 +6,7 @@ previewAlt: "Frex in Rex with a project tree, tabbed Markdown viewer, and termin
 cardPreview:
   image: "../../assets/projects/frex.svg"
   alt: "Illustrated Frex preview with Git-colored files, a tabbed viewer, and a terminal"
-order: 12
+order: 13
 tags: ["python", "terminal", "developer-tools"]
 url: "https://github.com/antonarhipov/frex"
 category: "Tools"

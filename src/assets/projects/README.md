@@ -4,7 +4,7 @@ Screenshots are stored locally as resized WebP images. Astro generates responsiv
 
 Each project's `preview` and `previewAlt` supply the detail-page image and the default card preview. Use an optional `cardPreview` object with `image` and `alt` to give the card its own illustration while retaining the original screenshot on the detail page.
 
-The 16:10 illustrations for the IntelliJ IDEA widget, GeoQuest, Airwaves, Neon Crystal Collector, 2048, Solitaire, Minesweeper, Metronome, KaossEffect, LoFi, Frex, Stemr, and Window Resizer follow the existing Ketris style: dark gradient, project title, monospace subtitle, and geometric artwork. Regenerate them with:
+The 16:10 illustrations for the IntelliJ IDEA widget, GeoQuest, Airwaves, Neon Crystal Collector, 2048, Solitaire, Minesweeper, Metronome, KaossEffect, LoFi, Frex, Stemr, Window Resizer, and Plasma follow the existing Ketris style: dark gradient, project title, monospace subtitle, and geometric artwork. Regenerate them with:
 
 ```sh
 node scripts/generate-project-previews.mjs
@@ -27,5 +27,6 @@ The project and talk generators share their canvas, typography, and colors throu
 | `frex.webp` | [Frex screenshot](https://github.com/antonarhipov/frex/blob/main/docs/screenshot.png) |
 | `window-resizer.webp` | [Window Resizer screenshot](https://github.com/antonarhipov/window-resizer/blob/main/window-resizer.png) |
 | `stemr.webp` | [Stemr mixer screenshot](https://github.com/antonarhipov/stemr/blob/main/docs/screenshots/mixer.png) |
+| `plasma.webp` | [Plasma website](https://antonarhipov.com/plasma/), screenshot of the home page |
 
 All SVG previews are illustrations rather than application screenshots. `ketris.svg` is the original game-board illustration. `minispec.svg` is a wordmark illustration based on [minispec.dev](https://minispec.dev/).
