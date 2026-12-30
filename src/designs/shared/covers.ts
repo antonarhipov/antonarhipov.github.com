@@ -159,6 +159,8 @@ let serial = 0;
 const ART_FRAME = { wide: '442 105 832 520', square: '578 85 560 560' };
 const ART_FRAME_FOR: Record<string, typeof ART_FRAME> = {
   ketris: { wide: '310 62 1024 640', square: '502 62 640 640' },
+  // Centred on the timetable grid, so a round crop leaves the corner mark out instead of clipping it.
+  plasma: { wide: ART_FRAME.wide, square: '611 131 520 520' },
 };
 /** Covers without the generator's layout keep their own composition; a square frame takes the middle. */
 const PLAIN_FRAME = { wide: '0 0 1200 750', square: '225 0 750 750' };

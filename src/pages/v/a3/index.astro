@@ -327,6 +327,8 @@ const topicDiscs = ['yellow', 'blue', 'red'];
     object-fit: cover;
     border-radius: 50%;
     background: var(--a3-ink);
+    /* A rim in the page colour, so the cover keeps its edge when the disc behind it is ink too. */
+    box-shadow: 0 0 0 4px var(--a3-ground);
   }
   .a3-pcard-art .a3-disc {
     width: 132px;

@@ -122,6 +122,8 @@ const disc = discFor(categories, project.data.category);
     max-height: 640px;
     background: transparent;
     object-position: left top;
+    /* No rim here: a tall screenshot does not fill its box, and the rim would outline the empty part. */
+    box-shadow: none;
   }
   .a3-backrow {
     margin-top: clamp(40px, 5vw, 64px);

@@ -745,6 +745,8 @@ a.a3-pill:hover,
   aspect-ratio: 16 / 10;
   object-fit: cover;
   background: var(--a3-ink);
+  /* A rim in the page colour, so a dark picture keeps its corner when the disc behind it is ink too. */
+  box-shadow: 0 0 0 4px var(--a3-ground);
 }
 .a3-art--contain > img {
   object-fit: contain;
@@ -876,14 +878,19 @@ a.a3-pill:hover,
   .a3-post > blockquote {
     padding-top: calc(var(--a3-step) + 14px);
   }
+  /* Stacked: the caption is a yellow label fixed to the bottom edge of its picture, so it
+     reads as part of the figure and not as the start of the next paragraph. */
   .a3-post > figure > img {
     grid-row: 1;
+    width: 100%;
   }
   .a3-post > figure > figcaption {
     grid-row: 2;
-    margin-top: 10px;
     border-top: 0;
-    padding-top: 0;
+    border-radius: 0 0 10px 10px;
+    padding: 12px 16px 14px;
+    background: var(--a3-yellow);
+    color: var(--a3-ink);
   }
 }
 
