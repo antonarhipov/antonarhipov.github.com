@@ -1,0 +1,20 @@
+---
+import Layout from '@/designs/b4/Layout.astro';
+import Hero from '@/designs/b4/Hero.astro';
+import Code from '@/designs/b4/Code.astro';
+import Vars from '@/designs/b4/Vars.astro';
+import { SITE_LABEL } from '@/designs/b4/config';
+import { artProgram } from '@/designs/b4/programs';
+import { art, sections } from '@/designs/shared/site';
+
+const { lines, vars } = artProgram();
+---
+<Layout title={sections.art.label} description={sections.art.lede.slice(0, 155)} file="Art.kt" crumbs={[SITE_LABEL, 'Art.kt', 'main()']} stateful>
+  <Hero title={sections.art.title} lede={sections.art.lede}>
+    <div class="b4-hero-links">
+      <a href={art.instagramUrl} target="_blank" rel="noopener noreferrer">{art.instagramHandle} ↗</a>
+    </div>
+  </Hero>
+  <Code file="Art.kt" lines={lines} />
+  <Vars slot="vars" vars={vars} />
+</Layout>

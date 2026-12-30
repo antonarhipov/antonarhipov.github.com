@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import { previewIsCover } from '@/designs/shared/covers';
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Prose from '@/designs/d1/components/Prose.astro';
+import Pager from '@/designs/d1/components/Pager.astro';
+import { link } from '@/designs/d1/config';
+import { sections, getProjects, type Project } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+
+const { project, prev, next } = Astro.props as { project: Project; prev?: Project; next?: Project };
+const { Content } = await render(project);
+const section = sections.projects;
+const hasBody = Boolean(project.body?.trim());
+const toItem = (p?: Project) => (p ? { href: link(`/projects/${p.id}/`), title: p.data.title } : undefined);
+const shortUrl = project.data.url
+  ? project.data.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  : undefined;
+---
+
+<Layout title={project.data.title} description={project.data.description}>
+  <article style="display: contents">
+    <PageHead
+      crumbs={[{ label: section.label, href: link(section.path) }, { label: project.data.category }]}
+      title={project.data.title}
+    >
+      <p slot="lede" class="d1-lede">{project.data.description}</p>
+      {project.data.url && (
+        <a slot="actions" class="d1-btn d1-btn--hl" href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>
+      )}
+    </PageHead>
+
+    <div class="d1-detail">
+      <dl class="d1-facts">
+        <div>
+          <dt>Category</dt>
+          <dd>{project.data.category}</dd>
+        </div>
+        {project.data.tags.length > 0 && (
+          <div>
+            <dt>Built with</dt>
+            <dd>{project.data.tags.join(', ')}</dd>
+          </div>
+        )}
+        {project.data.url && (
+          <div>
+            <dt>Link</dt>
+            <dd><a href={project.data.url} target="_blank" rel="noopener noreferrer">{shortUrl}</a></dd>
+          </div>
+        )}
+      </dl>
+      <div class="d1-detail__body">
+        {previewIsCover(project) ? (
+          <ProjectCover class="d1-shot" project={project} theme="d1" alt={project.data.previewAlt} />
+        ) : (
+          <Image
+            class="d1-shot"
+            src={project.data.preview}
+            alt={project.data.previewAlt}
+            widths={[640, 860, 1280, 1720]}
+            sizes="(min-width: 1200px) 852px, (min-width: 761px) calc(100vw - 272px), calc(100vw - 40px)"
+            loading="eager"
+          />
+        )}
+        {hasBody && <Prose><Content /></Prose>}
+      </div>
+    </div>
+  </article>
+
+  <Pager label="More projects" prev={toItem(prev)} next={toItem(next)} />
+</Layout>

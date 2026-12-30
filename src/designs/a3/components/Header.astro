@@ -1,0 +1,23 @@
+---
+import { nav, person } from '@/designs/shared/site';
+import { link } from '../config';
+
+interface Props {
+  section?: string;
+  home?: boolean;
+}
+const { section, home = false } = Astro.props;
+---
+<header class="a3-wrap a3-header">
+  <a class="a3-logo" href={link('/')} aria-label={`${person.name}, home`} aria-current={home ? 'page' : undefined}>
+    <span class="a3-logo-discs" aria-hidden="true">
+      <i style="background: var(--a3-yellow)"></i><i style="background: var(--a3-blue)"></i><i style="background: var(--a3-red)"></i>
+    </span>
+    {!home && <span>{person.name}</span>}
+  </a>
+  <nav class="a3-nav" aria-label="Main">
+    {nav.map((item) => (
+      <a href={link(item.path)} aria-current={item.path === `/${section}/` ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+</header>

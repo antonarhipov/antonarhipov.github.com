@@ -1,0 +1,68 @@
+---
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Row from '@/designs/d1/components/Row.astro';
+import { sections, art, youtubeEmbed } from '@/designs/shared/site';
+
+const section = sections.art;
+const postPath = new URL(art.instagramPost).pathname.replace(/\/$/, '');
+---
+
+<Layout title={section.label} description={section.lede}>
+  <PageHead crumbs={[{ label: section.label }]} title={section.title}>
+    <p slot="lede" class="d1-lede" style="max-width: 68ch">
+      {section.lede} You can follow my work on <a href={art.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>.
+    </p>
+  </PageHead>
+
+  <div class="d1-sections">
+    <section class="d1-split" aria-labelledby="d1-ig">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-ig">Instagram</h2></div>
+      <div class="d1-split__body">
+        <ul class="d1-rows">
+          <Row href={art.instagramUrl} title={art.instagramHandle} external>
+            <p class="d1-row__meta">The full feed</p>
+          </Row>
+          <Row href={art.instagramPost} title="One piece from the feed" external>
+            <p class="d1-row__meta">instagram.com{postPath}</p>
+          </Row>
+        </ul>
+      </div>
+    </section>
+
+    <section class="d1-split" aria-labelledby="d1-how">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-how">How it’s made</h2></div>
+      <div class="d1-split__body">
+        <ol class="d1-steps">
+          {art.howItsMade.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="d1-split" aria-labelledby="d1-video">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-video">Video</h2></div>
+      <div class="d1-split__body">
+        <iframe
+          class="d1-embed"
+          src={youtubeEmbed(art.videoId)}
+          title={`${section.title}: video on YouTube`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="d1-split" aria-labelledby="d1-tools">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-tools">Tools · {art.tools.length}</h2></div>
+      <div class="d1-split__body">
+        <ul class="d1-rows d1-rows--cols">
+          {art.tools.map((tool) => (
+            <li class="d1-row d1-row--sm"><p class="d1-row__title">{tool}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Layout>

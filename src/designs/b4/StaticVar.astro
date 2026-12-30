@@ -1,0 +1,21 @@
+---
+/** A variable on a document page: no stepping, just the facts and links. */
+import Kids from './Kids.astro';
+import type { Kid } from './program';
+
+interface Props {
+  name: string;
+  summary: string;
+  kids: Kid[];
+  open?: boolean;
+}
+const { name, summary, kids, open = true } = Astro.props;
+---
+<details class="b4-var" open={open}>
+  <summary>
+    <svg class="b4-chev" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 5 7 7-7 7"/></svg>
+    <span class="b4-var-name">{name}</span>
+    <span class="b4-var-sum">{summary}</span>
+  </summary>
+  <Kids kids={kids} />
+</details>

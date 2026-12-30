@@ -1,0 +1,27 @@
+---
+import Layout from '@/designs/b4/Layout.astro';
+import Hero from '@/designs/b4/Hero.astro';
+import Code from '@/designs/b4/Code.astro';
+import Vars from '@/designs/b4/Vars.astro';
+import { SITE_LABEL } from '@/designs/b4/config';
+import { projectsProgram } from '@/designs/b4/programs';
+import { sections } from '@/designs/shared/site';
+
+const { lines, vars, projects, groups } = await projectsProgram();
+---
+<Layout title={sections.projects.label} description={sections.projects.lede} file="Projects.kt" crumbs={[SITE_LABEL, 'Projects.kt', 'main()']} stateful>
+  <Hero title={sections.projects.title} lede={sections.projects.lede}>
+    <div class="b4-hero-links">
+      <a href={sections.projects.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <div class="b4-filters" role="group" aria-label="Filter projects by category" data-js-only>
+      <button type="button" class="b4-filter" data-b4-filter="" aria-pressed="true">All {projects.length}</button>
+      {groups.map((g) => (
+        <button type="button" class="b4-filter" data-b4-filter={g.name} aria-pressed="false">{g.name} {g.projects.length}</button>
+      ))}
+    </div>
+    <p class="b4-count" data-b4-count role="status" data-js-only>{projects.length} projects</p>
+  </Hero>
+  <Code file="Projects.kt" lines={lines} />
+  <Vars slot="vars" vars={vars} />
+</Layout>

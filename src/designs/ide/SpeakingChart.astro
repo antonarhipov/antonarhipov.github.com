@@ -1,0 +1,13 @@
+---
+// Appearances per year as bars. Decorative next to the numbers it sits with, so it carries a text label.
+import { speaking } from '@/designs/shared/site';
+const peak = speaking.busiest.count;
+---
+<div
+  class="ide-doc-chart"
+  role="img"
+  aria-label={`Appearances per year, ${speaking.firstYear} to ${speaking.lastYear}. Busiest year: ${speaking.busiest.year} with ${speaking.busiest.count}.`}
+>
+  {speaking.byYear.map((y) => <span class:list={[y.count === peak && 'is-peak']} style={`height:${Math.max(4, Math.round((y.count / peak) * 100))}%`} title={`${y.year}: ${y.count}`} />)}
+</div>
+<div class="ide-doc-axis" aria-hidden="true"><span>{speaking.firstYear}</span><span>{speaking.busiest.year}: {speaking.busiest.count}</span><span>{speaking.lastYear}</span></div>

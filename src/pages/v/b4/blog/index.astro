@@ -1,0 +1,16 @@
+---
+import Layout from '@/designs/b4/Layout.astro';
+import Hero from '@/designs/b4/Hero.astro';
+import Code from '@/designs/b4/Code.astro';
+import Vars from '@/designs/b4/Vars.astro';
+import { SITE_LABEL } from '@/designs/b4/config';
+import { blogProgram } from '@/designs/b4/programs';
+import { sections } from '@/designs/shared/site';
+
+const { lines, vars } = await blogProgram();
+---
+<Layout title={sections.blog.label} description={sections.blog.lede} file="Blog.kt" crumbs={[SITE_LABEL, 'Blog.kt', 'main()']} stateful>
+  <Hero title={sections.blog.title} lede={sections.blog.lede} />
+  <Code file="Blog.kt" lines={lines} />
+  <Vars slot="vars" vars={vars} />
+</Layout>

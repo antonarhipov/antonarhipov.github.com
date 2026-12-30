@@ -1,0 +1,48 @@
+---
+// Project tree. Folders are <details>, so they fold without JavaScript; files are plain links.
+import FileIcon from './FileIcon.astro';
+import Icon from './Icon.astro';
+import type { SiteFile, TreeNode } from './model';
+
+interface Props {
+  nodes: TreeNode[];
+  current: SiteFile;
+  depth?: number;
+}
+const { nodes, current, depth = 0 } = Astro.props;
+const isCurrent = (f: SiteFile) => f.href === current.href;
+---
+{
+  nodes.map((node) =>
+    node.type === 'dir' ? (
+      <details class="ide-dir" open={node.open} data-fold={node.key} style={`--d:${depth}`}>
+        <summary class="ide-tree-row">
+          <Icon name="chevronRight" size={12} class="ide-tree-chev" />
+          <Icon name="folder" size={16} class:list={['ide-tree-folder', node.root && 'is-root']} />
+          <span class:list={['ide-tree-label', node.root && 'is-root']}>{node.label}</span>
+          {node.note && <span class="ide-tree-note">{node.note}</span>}
+        </summary>
+        <Astro.self nodes={node.children} current={current} depth={depth + 1} />
+      </details>
+    ) : node.type === 'file' ? (
+      <a
+        class="ide-tree-row ide-tree-file"
+        href={node.file.href}
+        style={`--d:${depth}`}
+        data-file-link={node.file.name}
+        aria-current={isCurrent(node.file) ? 'page' : undefined}
+      >
+        <span class="ide-tree-chev" aria-hidden="true" />
+        <FileIcon kind={node.file.kind} />
+        <span class="ide-tree-label">{node.file.name}</span>
+      </a>
+    ) : (
+      <a class="ide-tree-row ide-tree-file" href={node.href} style={`--d:${depth}`} target="_blank" rel="noopener noreferrer">
+        <span class="ide-tree-chev" aria-hidden="true" />
+        <Icon name="file" size={16} class="ide-tree-ext" />
+        <span class="ide-tree-label">{node.label}</span>
+        <span class="ide-tree-note">↗</span>
+      </a>
+    ),
+  )
+}

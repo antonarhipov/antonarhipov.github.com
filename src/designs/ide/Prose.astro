@@ -1,0 +1,25 @@
+---
+// Rendered markdown, restructured at build time: images become numbered figures with their alt
+// text as caption, and sections get a running number, so the layout needs no script.
+interface Props {
+  /** Number the h2 sections ("01 / 04"). */
+  numbered?: boolean;
+  /** 1-based figure numbers that break out to the full width. */
+  wide?: number[];
+}
+const { numbered = false, wide = [] } = Astro.props;
+const raw = await Astro.slots.render('default');
+let fig = 0;
+let html = raw.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (_m: string, img: string) => {
+  fig += 1;
+  const alt = /\salt="([^"]*)"/.exec(img)?.[1] ?? '';
+  return `<figure class="ide-fig${wide.includes(fig) ? ' is-wide' : ''}">${img}<figcaption><span class="ide-fig-n">Fig. ${fig}</span>${alt}</figcaption></figure>`;
+});
+if (numbered) {
+  const total = (html.match(/<h2\b/g) ?? []).length;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  let sec = 0;
+  html = html.replace(/<h2\b/g, () => `<h2 data-sec="${pad(++sec)} / ${pad(total)}"`);
+}
+---
+<div class="ide-prose" set:html={html} />

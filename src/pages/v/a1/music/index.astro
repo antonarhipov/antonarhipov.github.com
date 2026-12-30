@@ -1,0 +1,62 @@
+---
+import Layout from '@/designs/a1/Layout.astro';
+import PageHead from '@/designs/a1/PageHead.astro';
+import Figure from '@/designs/a1/Figure.astro';
+import { music, sections, soundcloudEmbed, youtubeEmbed } from '@/designs/shared/site';
+
+const two = (n: number) => String(n).padStart(2, '0');
+---
+<Layout title={sections.music.label} description={sections.music.lede}>
+  <PageHead label={sections.music.label} title={sections.music.title} lede={sections.music.lede}>
+    <Figure slot="figure" variant="wave" caption="Fig. 04 · A wave drawn from half circles" />
+  </PageHead>
+
+  <section class="a1-sec" aria-labelledby="music-video">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">01</span><h2 class="a1-h2" id="music-video">Video</h2></div>
+    </div>
+    <iframe
+      class="a1-video"
+      src={youtubeEmbed(music.videoId)}
+      title="Electronic synth music video on YouTube"
+      loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </section>
+
+  <section class="a1-sec" aria-labelledby="music-tracks">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">02</span><h2 class="a1-h2" id="music-tracks">Tracks</h2></div>
+      <a class="a1-more" href={music.soundcloudProfile} target="_blank" rel="noopener noreferrer">SoundCloud <span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="tracks">
+      {music.tracks.map((track, i) => (
+        <li>
+          <h3><span>{two(i + 1)}</span><a href={track.url} target="_blank" rel="noopener noreferrer">{track.title}</a></h3>
+          <iframe src={soundcloudEmbed(track.id)} title={`${track.title} on SoundCloud`} loading="lazy" allow="autoplay" height="166"></iframe>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="a1-sec" aria-labelledby="music-gear">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">03</span><h2 class="a1-h2" id="music-gear">Gear</h2></div>
+    </div>
+    <ul class="a1-list">
+      {music.gear.map((item, i) => <li><span>{two(i + 1)}</span><span>{item}</span></li>)}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .tracks { display: flex; flex-direction: column; }
+  .tracks li { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 12px 56px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--a1-rule); }
+  .tracks li:first-child { padding-top: 0; }
+  .tracks h3 { display: flex; align-items: baseline; gap: 14px; font-family: var(--a1-display); font-weight: 500; font-size: 24px; line-height: 1.18; letter-spacing: -0.02em; }
+  .tracks h3 span { font-size: 13px; letter-spacing: 0.04em; color: var(--a1-muted); font-variant-numeric: tabular-nums; }
+  .tracks iframe { width: 100%; height: 166px; border: 0; background: var(--a1-tint); }
+  @media (max-width: 899px) { .tracks li { grid-template-columns: minmax(0, 1fr); } }
+</style>

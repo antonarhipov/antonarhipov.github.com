@@ -1,0 +1,33 @@
+---
+/** The rendered doc comment that opens a file: name or section title, lede, links. */
+import { Image } from 'astro:assets';
+import { person, photo } from '@/designs/shared/site';
+
+interface Props {
+  title: string;
+  role?: string;
+  lede?: string;
+  withPhoto?: boolean;
+}
+const { title, role, lede, withPhoto = false } = Astro.props;
+---
+<section class="b4-hero" aria-label="About this file">
+  {withPhoto && (
+    <div class="b4-photo">
+      <Image
+        src={photo}
+        alt={person.photoAlt}
+        widths={[240, 480, 720]}
+        sizes="(max-width: 899px) 172px, 234px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  )}
+  <div class="b4-hero-text">
+    <h1>{title}</h1>
+    {role && <p class="b4-role">{role}</p>}
+    {lede && <p class="b4-lede">{lede}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+/** Previous / next within a collection, in the row language. */
+interface Item {
+  href: string;
+  title: string;
+}
+interface Props {
+  label: string;
+  prev?: Item;
+  next?: Item;
+}
+const { label, prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="d1-pager" aria-label={label}>
+    {prev && (
+      <a href={prev.href} data-dir="prev">
+        <span class="d1-label">← Previous</span>
+        <span class="d1-pager__title">{prev.title}</span>
+      </a>
+    )}
+    {next && (
+      <a href={next.href} data-dir="next">
+        <span class="d1-label">Next →</span>
+        <span class="d1-pager__title">{next.title}</span>
+      </a>
+    )}
+  </nav>
+)}

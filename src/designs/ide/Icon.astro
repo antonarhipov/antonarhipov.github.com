@@ -1,0 +1,49 @@
+---
+// Neutral line icons, 24px grid, drawn for this design. No product marks.
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+  class?: string;
+}
+const paths = {
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  chevronRight: '<path d="m9 5 7 7-7 7"/>',
+  branch: '<circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/>',
+  file: '<path d="M5 3h9l5 5v13H5zM14 3v6h5"/>',
+  doc: '<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6"/>',
+  resume: '<path d="M5 4v16M10 4l11 8-11 8z"/>',
+  bug: '<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M9 7V4m6 3V4M3 9h4m10 0h4M3 14h4m10 0h4M4 20l4-3m8 0 4 3M12 9v9"/>',
+  stop: '<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>',
+  stopOutline: '<rect x="5" y="5" width="14" height="14" rx="2" fill="var(--ide-stop-fill)" stroke="var(--ide-stop-line)"/>',
+  search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>',
+  project: '<path d="M3 5.5h6l2 2H20a1 1 0 0 1 1 1V20H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3z"/>',
+  rerun: '<path d="M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13A9 9 0 0 1 6 19l-3-3m0 5v-5h5"/>',
+  pause: '<path d="M8 4v16M16 4v16"/>',
+  stepOver: '<path d="M4 21h16M3 14a9 9 0 0 1 17-2m1-6v6h-6"/>',
+  stepInto: '<path d="M4 21h16M12 3v12m-6-6 6 6 6-6"/>',
+  stepOut: '<path d="M4 21h16M12 15V3m-6 6 6-6 6 6"/>',
+  mute: '<circle cx="12" cy="12" r="7.5"/><path d="M4 20 20 4"/>',
+  minimize: '<path d="M5 12h14"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  moon: '<path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.6 6.6 0 0 0 10 10z"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  external: '<path d="M8 6h10v10M18 6 6 18"/>',
+} as const;
+const { name, size = 16, class: className } = Astro.props;
+---
+<svg
+  class={className}
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.55"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={paths[name]}
+/>

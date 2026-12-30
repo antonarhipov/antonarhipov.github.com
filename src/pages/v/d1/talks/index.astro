@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Row from '@/designs/d1/components/Row.astro';
+import YearChart from '@/designs/d1/components/YearChart.astro';
+import { link } from '@/designs/d1/config';
+import { person, sections, speaking, getTalks } from '@/designs/shared/site';
+
+const talks = await getTalks();
+const section = sections.talks;
+---
+
+<Layout title={section.label} description={section.lede}>
+  <PageHead crumbs={[{ label: section.label }]} title={section.title}>
+    <p slot="lede" class="d1-lede">{section.lede}</p>
+    <a slot="actions" class="d1-btn d1-btn--hl" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+  </PageHead>
+
+  <section class="d1-index" aria-label="Talks">
+    <div class="d1-group">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Talks · {talks.length}</h2>
+      </div>
+      <ul class="d1-rows">
+        {talks.map((talk, i) => (
+          <Row href={link(`/talks/${talk.id}/`)} title={talk.data.title} size="lg">
+            {talk.data.summary && <p class="d1-row__sum">{talk.data.summary}</p>}
+            <p class="d1-row__meta">{[talk.event, talk.data.tags.join(', ')].filter(Boolean).join(' · ')}</p>
+            {(talk.data.videoUrl || talk.data.slidesUrl) && (
+              <p class="d1-row__links">
+                {talk.data.videoUrl && <a href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${talk.shortTitle}`}>Watch ↗</a>}
+                {talk.data.slidesUrl && <a href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${talk.shortTitle}`}>Slides ↗</a>}
+              </p>
+            )}
+            <Image
+              slot="thumb"
+              class="d1-row__thumb"
+              src={talk.data.preview}
+              alt=""
+              widths={[208, 384, 768]}
+              sizes="(min-width: 761px) 192px, 104px"
+              loading={i < 4 ? 'eager' : 'lazy'}
+            />
+          </Row>
+        ))}
+      </ul>
+    </div>
+
+    <div class="d1-group" id="history">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Speaking history</h2>
+        <span class="d1-meta">{speaking.firstYear} to {speaking.lastYear}</span>
+      </div>
+      <p class="d1-stat">{speaking.appearances} appearances at {speaking.conferenceCount} conferences.</p>
+      <YearChart />
+    </div>
+
+    <div class="d1-group">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Conferences · {speaking.conferenceCount}</h2>
+      </div>
+      <ul class="d1-conf">
+        {speaking.conferences.map((conference) => (
+          <li>
+            <span class="d1-conf__name">{conference.name}</span>
+            <span class="d1-conf__years">{conference.years.join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

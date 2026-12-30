@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/designs/a3/Layout.astro';
+import { link } from '@/designs/a3/config';
+import { sections, getPosts, isoDate, formatDate } from '@/designs/shared/site';
+
+const posts = await getPosts();
+---
+<Layout title={sections.blog.title} description={sections.blog.lede} section="blog">
+  <section class="a3-band a3-band--yellow">
+    <div class="a3-wrap a3-rel a3-has-bleed">
+      <div class="a3-pagehead">
+        <p class="a3-eyebrow">{sections.blog.label}</p>
+        <h1 class="a3-display a3-title">{sections.blog.title}</h1>
+        <p class="a3-lede">{sections.blog.lede}</p>
+      </div>
+      <div class="a3-bleed" aria-hidden="true">
+        <span class="a3-disc a3-disc--red a3-multiply"></span>
+        <span class="a3-disc a3-disc--red a3-multiply"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="a3-wrap a3-section" aria-label="Posts">
+    <ol class="a3-posts">
+      {posts.map((post) => (
+        <li class="a3-postrow">
+          <a class="a3-postrow-art" href={link(`/blog/${post.id}`)} tabindex="-1" aria-hidden="true">
+            {post.data.preview && (
+              <Image src={post.data.preview} alt="" widths={[320, 480, 640]} sizes="(max-width: 700px) 150px, 220px" loading="eager" />
+            )}
+            <span class="a3-disc a3-disc--red"></span>
+          </a>
+          <div class="a3-stack" style="gap: 14px">
+            <p class="a3-eyebrow">
+              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              {post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}
+            </p>
+            <h2 class="a3-display a3-title a3-postrow-title"><a href={link(`/blog/${post.id}`)}>{post.data.title}</a></h2>
+            <p class="a3-lede">{post.data.description}</p>
+            <p><a class="a3-action" href={link(`/blog/${post.id}`)}>Read the post →</a></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+
+<style>
+  .a3-posts {
+    display: grid;
+    gap: clamp(40px, 5vw, 64px);
+  }
+  .a3-postrow {
+    display: grid;
+    grid-template-columns: var(--a3-margin) minmax(0, 1fr);
+    column-gap: var(--a3-gap);
+    row-gap: 24px;
+    align-items: start;
+  }
+  .a3-postrow + .a3-postrow {
+    padding-top: clamp(40px, 5vw, 64px);
+    border-top: 2px solid var(--a3-ink);
+  }
+  .a3-postrow-art {
+    display: flex;
+    width: 100%;
+    max-width: 240px;
+  }
+  .a3-postrow-art :global(img) {
+    position: relative;
+    width: 66.6%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--a3-ink);
+  }
+  .a3-postrow-art .a3-disc {
+    width: 66.6%;
+    margin-left: -33.3%;
+  }
+  .a3-postrow-title {
+    font-size: clamp(34px, 5vw, 64px);
+  }
+  @media (max-width: 1000px) {
+    .a3-postrow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .a3-postrow-art {
+      max-width: 210px;
+    }
+  }
+</style>

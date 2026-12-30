@@ -1,0 +1,51 @@
+---
+/** The expanded contents of one variable. */
+import { Image } from 'astro:assets';
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import { speaking } from '@/designs/shared/site';
+import type { Kid } from './program';
+
+interface Props {
+  kids: (Kid & { after?: number })[];
+}
+const { kids } = Astro.props;
+const top = speaking.busiest.year;
+---
+<div class="b4-kids">
+  {kids.map((kid) => (
+    <div class="b4-kid" data-after={kid.after}>
+      {kid.k && <span class="b4-k">{kid.k}</span>}
+      {kid.v && <span class="b4-v">{kid.v}</span>}
+      {kid.items && (
+        <span class="b4-v">
+          {kid.items.map((it, i) => (
+            <>
+              <a href={it.href} target={it.ext ? '_blank' : undefined} rel={it.ext ? 'noopener noreferrer' : undefined} aria-current={it.current ? 'page' : undefined}>{it.t}</a>{i < kid.items!.length - 1 ? ', ' : ''}
+            </>
+          ))}
+        </span>
+      )}
+      {kid.cover && <ProjectCover class="b4-kid-img b4-kid-cover" project={kid.cover} theme="b4" />}
+      {kid.img && <Image class="b4-kid-img" src={kid.img.src} alt={kid.img.alt} widths={[380, 760]} sizes="380px" loading="lazy" />}
+      {kid.embed && (
+        <iframe
+          class:list={['b4-kid-embed', kid.embed.kind === 'video' ? 'is-video' : 'is-audio']}
+          src={kid.embed.src}
+          title={kid.embed.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen={kid.embed.kind === 'video'}
+        ></iframe>
+      )}
+      {kid.bars && (
+        <div class="b4-bars-wrap">
+          <div class="b4-bars" role="img" aria-label={`Bar chart of appearances per year, ${speaking.firstYear} to ${speaking.lastYear}`}>
+            {speaking.byYear.map((y) => <span class={y.year === top ? 'is-top' : undefined} style={`height:${y.count * 3}px`}></span>)}
+          </div>
+          <div class="b4-bars-axis"><span>{speaking.firstYear}</span><span>{speaking.lastYear}</span></div>
+        </div>
+      )}
+    </div>
+  ))}
+</div>

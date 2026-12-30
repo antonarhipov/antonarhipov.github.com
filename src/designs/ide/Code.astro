@@ -1,0 +1,17 @@
+---
+// A source file in the editor. `view` marks the file as the page's main or alternate view.
+import { codeHtml, type CodeOptions } from './code';
+import type { Source } from './model';
+
+interface Props extends Omit<CodeOptions, 'file' | 'lines' | 'links' | 'attrs'> {
+  source: Source;
+  view?: 'main' | 'alt';
+  id?: string;
+}
+const { source, view = 'main', id, ...rest } = Astro.props;
+const html = codeHtml({ file: source.file.name, lines: source.lines, links: source.links, attrs: source.attrs, ...rest });
+---
+<div class="ide-fileview" data-view={view} id={id}>
+  <div class="ide-fileview-name">{[...source.file.dir, source.file.name].join('/')}</div>
+  <div class="ide-code" data-ide-code data-file={source.file.name} set:html={html} />
+</div>

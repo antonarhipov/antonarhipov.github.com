@@ -1,0 +1,22 @@
+---
+// A markdown file opened in the editor: rendered preview, not source.
+interface Props {
+  meta?: (string | undefined)[];
+  title: string;
+  lede?: string;
+  tags?: string[];
+}
+const { title, lede, tags = [] } = Astro.props;
+const meta = (Astro.props.meta ?? []).filter(Boolean);
+---
+<article class="ide-md">
+  <header class="ide-md-head">
+    {meta.length > 0 && <p class="ide-md-meta">{meta.map((m) => <span>{m}</span>)}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="ide-md-lede">{lede}</p>}
+    {Astro.slots.has('actions') && <div class="ide-md-actions"><slot name="actions" /></div>}
+    {tags.length > 0 && <ul class="ide-md-tags" aria-label="Tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+    <hr class="ide-md-rule" />
+  </header>
+  <slot />
+</article>

@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/designs/a3/Layout.astro';
+import Arrow from '@/designs/a3/components/Arrow.astro';
+import YearDiscs from '@/designs/a3/components/YearDiscs.astro';
+import { link } from '@/designs/a3/config';
+import { person, sections, speaking, getTalks } from '@/designs/shared/site';
+
+const talks = await getTalks();
+---
+<Layout title={sections.talks.title} description={sections.talks.lede} section="talks">
+  <section class="a3-band a3-band--blue">
+    <div class="a3-wrap a3-stack" style="gap: clamp(36px, 5vw, 64px)">
+      <div class="a3-pagehead">
+        <p class="a3-eyebrow">{sections.talks.label}</p>
+        <h1 class="a3-display a3-title">{sections.talks.title}</h1>
+        <p class="a3-lede">{sections.talks.lede}</p>
+        <p>
+          <a class="a3-action" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} on LinkedIn <Arrow /></a>
+        </p>
+      </div>
+      <YearDiscs large />
+    </div>
+  </section>
+
+  <section class="a3-wrap a3-section" aria-label="Talks">
+    <ol class="a3-talks">
+      {talks.map((talk, i) => (
+        <li class="a3-talk">
+          <a class="a3-art a3-art--contain" href={link(`/talks/${talk.id}`)} tabindex="-1" aria-hidden="true">
+            <span class="a3-disc a3-disc--blue"></span>
+            <Image src={talk.data.preview} alt="" widths={[400, 720]} sizes="(max-width: 760px) 90vw, 360px" loading={i < 2 ? 'eager' : 'lazy'} />
+          </a>
+          <div class="a3-stack a3-talk-body">
+            <p class="a3-eyebrow a3-talk-n">
+              <span class="a3-num">{String(i + 1).padStart(2, '0')}</span>
+              {talk.event && <span> · {talk.event}</span>}
+            </p>
+            <h2 class="a3-display a3-sub"><a href={link(`/talks/${talk.id}`)}>{talk.data.title}</a></h2>
+            {talk.data.summary && <p>{talk.data.summary}</p>}
+            <ul class="a3-tags" aria-label="Topics">
+              {talk.data.tags.map((tag) => <li>#{tag}</li>)}
+            </ul>
+            <p class="a3-talk-links">
+              <a class="a3-action" href={link(`/talks/${talk.id}`)}>About the talk →</a>
+              {talk.data.videoUrl && (
+                <a class="a3-action" href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${talk.shortTitle}`}>Watch <Arrow /></a>
+              )}
+              {talk.data.slidesUrl && (
+                <a class="a3-action" href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer" aria-label={`Slides for ${talk.shortTitle}`}>Slides <Arrow /></a>
+              )}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="a3-wrap a3-section a3-section--tight" aria-labelledby="a3-history">
+    <div class="a3-two">
+      <div class="a3-stack" style="gap: 12px">
+        <h2 id="a3-history" class="a3-display a3-sub">Speaking history</h2>
+        <p class="a3-muted">{speaking.conferenceCount} conferences, {speaking.firstYear} to {speaking.lastYear}.</p>
+      </div>
+      <ul class="a3-confs">
+        {speaking.conferences.map((conference) => (
+          <li>
+            <span>{conference.name}</span>
+            <span class="a3-muted a3-num">{conference.years.join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .a3-talks {
+    display: grid;
+  }
+  .a3-talk {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    column-gap: var(--a3-gap);
+    row-gap: 20px;
+    align-items: start;
+    padding: clamp(28px, 3.4vw, 44px) 0;
+    border-top: 2px solid var(--a3-ink);
+  }
+  .a3-talk:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .a3-talk:last-child {
+    padding-bottom: 0;
+  }
+  .a3-talk-body {
+    gap: 12px;
+    max-width: 660px;
+  }
+  .a3-talk-n {
+    color: var(--a3-blue);
+  }
+  .a3-talk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+  }
+  .a3-confs {
+    columns: 2 280px;
+    column-gap: var(--a3-gap);
+    font-size: 16px;
+  }
+  .a3-confs li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.22);
+    break-inside: avoid;
+  }
+  .a3-confs li span:first-child {
+    font-weight: 600;
+  }
+  .a3-confs li span:last-child {
+    text-align: right;
+    font-size: 15px;
+  }
+  @media (max-width: 760px) {
+    .a3-talk {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

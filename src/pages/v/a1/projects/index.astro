@@ -1,0 +1,97 @@
+---
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import Layout from '@/designs/a1/Layout.astro';
+import PageHead from '@/designs/a1/PageHead.astro';
+import Figure from '@/designs/a1/Figure.astro';
+import { link } from '@/designs/a1/config';
+import { getProjects, groupProjects, sections } from '@/designs/shared/site';
+
+const projects = await getProjects();
+const groups = groupProjects(projects);
+---
+<Layout title={sections.projects.label} description={sections.projects.lede}>
+  <PageHead label={sections.projects.label} title={sections.projects.title}>
+    <p class="a1-lede">
+      {sections.projects.lede} Check out my <a href={sections.projects.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a> for even more things I’ve built.
+    </p>
+    <Figure slot="figure" variant="flower" caption="Fig. 03 · Six petals inside the first circle" />
+  </PageHead>
+
+  <section class="a1-sec" aria-labelledby="projects-list">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">01</span><h2 class="a1-h2" id="projects-list">Projects</h2></div>
+      <p class="count" data-a1-count role="status" aria-live="polite">{projects.length} projects</p>
+    </div>
+
+    <div class="filters" data-a1-filters hidden role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter" data-a1-filter="" aria-pressed="true">All <span>{projects.length}</span></button>
+      {groups.map((group) => (
+        <button type="button" class="filter" data-a1-filter={group.name} aria-pressed="false">{group.name} <span>{group.projects.length}</span></button>
+      ))}
+    </div>
+
+    <ul class="grid" id="a1-projects">
+      {projects.map((project) => (
+        <li data-a1-category={project.data.category}>
+          <a class="thumb a1-frame" href={link(`/projects/${project.id}/`)} tabindex="-1" aria-hidden="true">
+            <ProjectCover project={project} theme="a1" />
+          </a>
+          <p class="a1-label">{project.data.category}</p>
+          <h3 class="name"><a href={link(`/projects/${project.id}/`)}>{project.data.title}</a></h3>
+          <p class="desc">{project.data.description}</p>
+          <p class="a1-tags">{project.data.tags.map((tag) => <span>#{tag}</span>)}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<script>
+  function initFilters() {
+    const controls = document.querySelector<HTMLElement>('[data-a1-filters]');
+    if (!controls || controls.dataset.ready) return;
+    const buttons = controls.querySelectorAll<HTMLButtonElement>('[data-a1-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-a1-category]');
+    const count = document.querySelector<HTMLElement>('[data-a1-count]');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const category = button.dataset.a1Filter ?? '';
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = !category || card.dataset.a1Category === category;
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        if (count) count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}${category ? ` in ${category}` : ''}`;
+      });
+    });
+    controls.dataset.ready = 'true';
+    controls.hidden = false;
+  }
+  initFilters();
+  document.addEventListener('astro:page-load', initFilters);
+</script>
+
+<style>
+  .count { font-size: 15px; color: var(--a1-muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters[hidden] { display: none; }
+  .filter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--a1-line); border-radius: 0; background: var(--a1-bg); color: var(--a1-ink); font-family: var(--a1-display); font-weight: 500; font-size: 16px; cursor: pointer; }
+  .filter span { font-size: 13px; color: var(--a1-muted); font-variant-numeric: tabular-nums; }
+  .filter:hover { border-color: var(--a1-ink); }
+  .filter[aria-pressed='true'] { border-color: var(--a1-ink); background: var(--a1-hl); }
+  .filter[aria-pressed='true'] span { color: var(--a1-ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 40px; }
+  .grid li { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .grid li[hidden] { display: none; }
+  .thumb { display: block; aspect-ratio: 16 / 10; margin-bottom: 8px; overflow: hidden; }
+  .thumb :global(img), .thumb :global(svg) { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .name { font-family: var(--a1-display); font-weight: 500; font-size: 24px; line-height: 1.18; letter-spacing: -0.02em; }
+  .desc { color: var(--a1-muted); text-wrap: pretty; }
+
+  @media (max-width: 899px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; } }
+  @media (max-width: 599px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

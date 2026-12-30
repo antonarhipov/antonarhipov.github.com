@@ -1,0 +1,44 @@
+---
+/** A file's source: numbered lines, a gutter for breakpoints, inline values. */
+import type { BuiltLine } from './program';
+
+interface Props {
+  file: string;
+  lines: BuiltLine[];
+}
+const { file, lines } = Astro.props;
+---
+<div class="b4-code" role="group" aria-label={`${file} source`} data-b4-program data-file={file}>
+  <div class="b4-lines">
+    {lines.map((l) => (
+      <div
+        class="b4-line"
+        data-n={l.n}
+        data-x={l.x >= 0 ? l.x : undefined}
+        data-bp={l.bp ? '1' : undefined}
+        data-into={l.into?.href}
+        data-into-at={l.into?.at}
+        data-label={l.label}
+        data-var={l.varId}
+        data-cat={l.cat}
+        data-fold-head={l.foldHead ? '' : undefined}
+      >
+        {l.x >= 0 ? (
+          <button type="button" class="b4-gutter" aria-label={`Add breakpoint at line ${l.n}`} aria-pressed="false">
+            <span class="b4-num-cell"><span class="b4-dot"></span><span class="b4-num">{l.n}</span></span>
+            <svg class="b4-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        ) : (
+          <span class="b4-gutter" aria-hidden="true">
+            <span class="b4-num-cell"><span class="b4-num">{l.n}</span></span>
+            <svg class="b4-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </span>
+        )}
+        <span class="b4-src">{l.toks.map((tk) => tk.href
+          ? <a class={tk.cls || undefined} href={tk.href} target={tk.ext ? '_blank' : undefined} rel={tk.ext ? 'noopener noreferrer' : undefined}>{tk.t}</a>
+          : <span class={tk.cls || undefined}>{tk.t}</span>)}{l.foldHead && <span class="b4-fold-tail">...{'}'}</span>}</span>
+        {l.inline && <button type="button" class="b4-inl" data-focus={l.varId} title="Show in Variables">{l.inline}</button>}
+      </div>
+    ))}
+  </div>
+</div>

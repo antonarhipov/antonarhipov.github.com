@@ -1,0 +1,35 @@
+---
+/** Eyebrow (breadcrumb), big title, then an optional lede on the left and actions on the right. */
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  crumbs: Crumb[];
+  title: string;
+  /** Long titles (talks, projects) use a smaller size. */
+  long?: boolean;
+}
+const { crumbs, title, long = false } = Astro.props;
+const hasRow = Astro.slots.has('lede') || Astro.slots.has('actions');
+---
+
+<header class="d1-head">
+  <div class="d1-head__title">
+    <nav class="d1-label d1-crumbs" aria-label="Breadcrumb">
+      {crumbs.map((crumb, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+        </>
+      ))}
+    </nav>
+    <h1 class:list={['d1-h1', long && 'd1-h1--long']}>{title}</h1>
+  </div>
+  {hasRow && (
+    <div class="d1-head__row">
+      <div><slot name="lede" /></div>
+      {Astro.slots.has('actions') && <div class="d1-actions"><slot name="actions" /></div>}
+    </div>
+  )}
+</header>

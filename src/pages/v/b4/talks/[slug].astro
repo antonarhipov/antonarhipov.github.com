@@ -1,0 +1,77 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/designs/b4/Layout.astro';
+import StaticVar from '@/designs/b4/StaticVar.astro';
+import { SITE_LABEL, link } from '@/designs/b4/config';
+import { talkDoc } from '@/designs/b4/programs';
+import { getTalks, person } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const talks = await getTalks();
+  return talks.map((talk, i) => ({ params: { slug: talk.id }, props: { talk, talks, i } }));
+}
+
+const { talk, talks, i } = Astro.props;
+const { Content, headings } = await render(talk);
+const parts = headings.filter((h) => h.depth === 2);
+const fileName = `${talk.id}.md`;
+const next = talks[(i + 1) % talks.length];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Layout title={talk.shortTitle} description={talk.data.summary ?? talk.data.title} file="Talks.kt" doc={fileName} crumbs={[SITE_LABEL, 'talks', fileName]} out={{ href: link('/talks/'), file: 'Talks.kt' }}>
+  <article class="b4-doc" data-b4-doc>
+    <header class="b4-doc-head">
+      <div class="b4-doc-meta">
+        <strong>Talk</strong>
+        {talk.event && <span>{talk.event}</span>}
+        {talk.data.tags.length > 0 && <span>{talk.data.tags.join(', ')}</span>}
+      </div>
+      <div class="b4-doc-title">
+        <h1>{talk.data.title}</h1>
+        {talk.data.summary && <p class="b4-doc-lede">{talk.data.summary}</p>}
+        <div class="b4-doc-links">
+          {talk.data.videoUrl && <a href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch ↗</a>}
+          {talk.data.slidesUrl && <a href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides ↗</a>}
+        </div>
+      </div>
+    </header>
+
+    <div class:list={['b4-prose', { 'is-numbered': parts.length > 1 }]} style={`--sec-total: '${pad(parts.length)}'`}>
+      <Content />
+    </div>
+
+    <footer class="b4-doc-end">
+      <span>Next</span>
+      <div>
+        <a href={talkDoc(next.id)}>{next.shortTitle}</a>
+        <a href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+      </div>
+    </footer>
+  </article>
+
+  <Fragment slot="frame">{fileName}</Fragment>
+  <Fragment slot="vars">
+    <StaticVar
+      name="talk"
+      summary="{Talk}"
+      kids={[
+        { img: { src: talk.data.preview, alt: talk.data.previewAlt } },
+        ...(talk.event ? [{ k: 'at', v: talk.event }] : []),
+        ...(talk.data.tags.length ? [{ k: 'tags', v: talk.data.tags.join(', ') }] : []),
+        {
+          k: 'links',
+          items: [
+            ...(talk.data.videoUrl ? [{ t: 'Watch ↗', href: talk.data.videoUrl, ext: true }] : []),
+            ...(talk.data.slidesUrl ? [{ t: 'Slides ↗', href: talk.data.slidesUrl, ext: true }] : []),
+            { t: `${person.inviteLabel} ↗`, href: person.inviteUrl, ext: true },
+          ],
+        },
+      ]}
+    />
+    <StaticVar
+      name="talks"
+      summary={`size = ${talks.length}`}
+      kids={talks.map((t) => ({ k: t.event, items: [{ t: t.shortTitle, href: talkDoc(t.id), current: t.id === talk.id }] }))}
+    />
+  </Fragment>
+</Layout>

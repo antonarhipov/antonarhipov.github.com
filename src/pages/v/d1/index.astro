@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import Layout from '@/designs/d1/Layout.astro';
+import Row from '@/designs/d1/components/Row.astro';
+import { link } from '@/designs/d1/config';
+import {
+  person,
+  photo,
+  sections,
+  music,
+  art,
+  getPosts,
+  getTalks,
+  getProjects,
+  isoDate,
+} from '@/designs/shared/site';
+
+const posts = await getPosts();
+const talks = await getTalks();
+const projects = await getProjects();
+
+/** The home index shows the first projects; the Projects filter reveals the rest. */
+const SHOWN = 8;
+const rest = projects.slice(SHOWN);
+
+const filters = [
+  { id: 'all', label: 'Everything' },
+  { id: 'talks', label: 'Talks' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'writing', label: 'Writing' },
+  { id: 'play', label: 'Off duty' },
+];
+---
+
+<Layout>
+  <section class="d1-hero">
+    <div class="d1-hero__top">
+      <div class="d1-hero__text">
+        <p class="d1-label">{person.role}</p>
+        <h1 class="d1-h1"><span class="d1-vh">{person.name}. </span>{person.tagline}</h1>
+      </div>
+      <div class="d1-hero__photo">
+        <Image
+          src={photo}
+          alt={person.photoAlt}
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 761px) 320px, calc(100vw - 40px)"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    <div class="d1-head__row">
+      <div>
+        <p class="d1-lede">{person.intro}</p>
+        <p class="d1-meta">{person.topics.join(' · ')}</p>
+      </div>
+      <div class="d1-actions">
+        <a class="d1-btn" href={link(sections.blog.path)}>Read the blog</a>
+        <a class="d1-btn" href={link(sections.talks.path)}>Watch talks</a>
+        <a class="d1-btn d1-btn--hl" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="d1-index" id="index" aria-label="Index">
+    <div class="d1-chips" role="group" aria-label="Filter the index" data-d1-filters hidden>
+      {filters.map((f) => (
+        <button type="button" class="d1-chip" data-d1-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+
+    <div class="d1-group" data-d1-group="talks">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Talks</h2>
+        <a class="d1-more" href={link(sections.talks.path)}>All talks and speaking history →</a>
+      </div>
+      <ul class="d1-rows">
+        {talks.map((talk) => (
+          <Row href={link(`/talks/${talk.id}/`)} title={talk.shortTitle}>
+            <p class="d1-row__meta">{[talk.event, talk.data.tags.join(', ')].filter(Boolean).join(' · ')}</p>
+            <Image slot="thumb" class="d1-row__thumb" src={talk.data.preview} alt="" widths={[224, 448]} sizes="112px" loading="lazy" />
+          </Row>
+        ))}
+      </ul>
+    </div>
+
+    <div class="d1-group" data-d1-group="projects">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Projects</h2>
+        <a class="d1-more" href={link(sections.projects.path)}>All {projects.length} projects →</a>
+      </div>
+      <ul class="d1-rows">
+        {projects.map((project, i) => (
+          <Row
+            href={link(`/projects/${project.id}/`)}
+            title={project.data.title}
+            data-d1-extra={i >= SHOWN ? '' : undefined}
+            hidden={i >= SHOWN}
+          >
+            <p class="d1-row__meta">{project.data.category} · {project.data.description}</p>
+            <ProjectCover slot="thumb" class="d1-row__thumb" project={project} theme="d1" variant="art" />
+          </Row>
+        ))}
+        {rest.length > 0 && (
+          <li class="d1-row d1-row--more" data-d1-more>
+            <a href={link(sections.projects.path)}>+ {rest.length} more: {rest.map((p) => p.data.title).join(', ')} →</a>
+          </li>
+        )}
+      </ul>
+    </div>
+
+    <div class="d1-group" data-d1-group="writing">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Writing</h2>
+        <a class="d1-more" href={link(sections.blog.path)}>Blog →</a>
+      </div>
+      <ul class="d1-rows">
+        {posts.map((post) => (
+          <Row href={link(`/blog/${post.id}/`)} title={post.data.title}>
+            <p class="d1-row__meta"><time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time> · {post.data.description}</p>
+          </Row>
+        ))}
+      </ul>
+    </div>
+
+    <div class="d1-group" data-d1-group="play">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Off duty</h2>
+      </div>
+      <ul class="d1-rows">
+        <Row href={link(sections.music.path)} title={sections.music.title}>
+          <p class="d1-row__meta">{music.gear.slice(0, 4).join(', ')} · {music.tracks.length} tracks</p>
+        </Row>
+        <Row href={link(sections.art.path)} title={sections.art.title}>
+          <p class="d1-row__meta">{art.tools.join(', ')} · {art.instagramHandle}</p>
+        </Row>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Filter chips: one group at a time. "Projects" also reveals the rows the full index folds away.
+  const bar = document.querySelector<HTMLElement>('[data-d1-filters]');
+  if (bar) {
+    const chips = bar.querySelectorAll<HTMLButtonElement>('[data-d1-filter]');
+    const groups = document.querySelectorAll<HTMLElement>('[data-d1-group]');
+    const extras = document.querySelectorAll<HTMLElement>('[data-d1-extra]');
+    const more = document.querySelectorAll<HTMLElement>('[data-d1-more]');
+
+    const apply = (id: string) => {
+      chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.d1Filter === id)));
+      groups.forEach((group) => {
+        group.hidden = id !== 'all' && group.dataset.d1Group !== id;
+      });
+      extras.forEach((row) => {
+        row.hidden = id !== 'projects';
+      });
+      more.forEach((row) => {
+        row.hidden = id === 'projects';
+      });
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', () => apply(chip.dataset.d1Filter ?? 'all')));
+    bar.hidden = false;
+  }
+</script>

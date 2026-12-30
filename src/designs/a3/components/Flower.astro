@@ -1,0 +1,45 @@
+---
+// The petal flower from the home page: lens petals on a compass grid of 19 centres,
+// grouped by how far they sit from the middle. Pure geometry, computed at build time.
+interface Props {
+  label?: string;
+  class?: string;
+  core?: string;
+  hexa?: string;
+  rays?: string;
+  rim?: string;
+}
+const {
+  label = 'A flower of petals built on a compass grid: a six-petal core, a light hexagon, dark rays and a rim',
+  class: className,
+  core = 'var(--a3-yellow)',
+  hexa = 'var(--a3-ground)',
+  rays = 'var(--a3-ink)',
+  rim = 'var(--a3-yellow)',
+} = Astro.props;
+
+const R = 100;
+const H = Math.sqrt(3) / 2;
+const f = (n: number) => Number(n.toFixed(1));
+const pt = (q: number, s: number): [number, number] => [R * (q + s / 2), R * s * H];
+const dist = (q: number, s: number) => Math.max(Math.abs(q), Math.abs(s), Math.abs(q + s));
+const petal = (a: [number, number], b: [number, number]) =>
+  `M${f(a[0])} ${f(a[1])}A${R} ${R} 0 0 1 ${f(b[0])} ${f(b[1])}A${R} ${R} 0 0 1 ${f(a[0])} ${f(a[1])}Z`;
+const groups: Record<number, string[]> = { 1: [], 2: [], 3: [], 4: [] };
+for (let q = -2; q <= 2; q++) {
+  for (let s = -2; s <= 2; s++) {
+    if (dist(q, s) > 2) continue;
+    for (const [dq, ds] of [[1, 0], [0, 1], [-1, 1]]) {
+      const q2 = q + dq;
+      const s2 = s + ds;
+      if (dist(q2, s2) <= 2) groups[dist(q, s) + dist(q2, s2)].push(petal(pt(q, s), pt(q2, s2)));
+    }
+  }
+}
+---
+<svg class={className} viewBox="-212 -212 424 424" role="img" aria-label={label}>
+  <path d={groups[3].join('')} fill={rays} />
+  <path d={groups[4].join('')} fill={rim} />
+  <path d={groups[2].join('')} fill={hexa} />
+  <path d={groups[1].join('')} fill={core} />
+</svg>

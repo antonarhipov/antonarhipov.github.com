@@ -1,0 +1,28 @@
+---
+// One disc per year, area proportional to conference appearances that year.
+import { speaking } from '@/designs/shared/site';
+
+interface Props {
+  /** Larger discs for the talks page. Diameter is k * sqrt(appearances); k lives in styles.css. */
+  large?: boolean;
+  fill?: string;
+  latest?: string;
+}
+const { large = false, fill = 'var(--a3-yellow)', latest = 'var(--a3-white)' } = Astro.props;
+const years = speaking.byYear;
+const least = years.reduce((a, b) => (b.count < a.count ? b : a), years[0]);
+const label = `${years.length} discs, one per year from ${speaking.firstYear} to ${speaking.lastYear}. Disc area is the number of conference appearances that year, from ${least.count} in ${least.year} to ${speaking.busiest.count} in ${speaking.busiest.year}.`;
+---
+<figure class="a3-stack" style="gap: 16px">
+  <div class:list={['a3-years', large && 'a3-years--large']} role="img" aria-label={label}>
+    {years.map((y, i) => (
+      <span class="a3-year">
+        <span style={`--s:${Math.sqrt(y.count).toFixed(3)};background:${i === years.length - 1 ? latest : fill}`}>{y.count >= 5 ? y.count : ''}</span>
+        {String(y.year).slice(2)}
+      </span>
+    ))}
+  </div>
+  <figcaption class="a3-muted" style="font-size: 16px">
+    {speaking.appearances} appearances at {speaking.conferenceCount} conferences since {speaking.firstYear}. One disc per year, sized by appearances.
+  </figcaption>
+</figure>

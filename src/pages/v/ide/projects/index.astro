@@ -1,0 +1,46 @@
+---
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import { sections } from '@/designs/shared/site';
+import Code from '@/designs/ide/Code.astro';
+import DocsBanner from '@/designs/ide/DocsBanner.astro';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import { getModel } from '@/designs/ide/model';
+
+const model = await getModel();
+const { files, projects, groups, sources } = model;
+---
+<IdeLayout title={sections.projects.label} description={sections.projects.lede} file={files.projects} signature="Projects.all()">
+  <DocsBanner />
+  <Code source={sources.projects} />
+
+  <Fragment slot="docs">
+    <h1 class="ide-doc-h1 ide-doc-pad">{sections.projects.title}</h1>
+    <p class="ide-doc-lede">{sections.projects.lede}</p>
+    <div class="ide-doc-filter" role="group" aria-label="Filter by category">
+      <button type="button" data-ide-filter="" aria-pressed="true">All</button>
+      {groups.map((g) => <button type="button" data-ide-filter={g.name} aria-pressed="false">{g.name}</button>)}
+    </div>
+    <p class="ide-doc-count" data-ide-filter-count aria-live="polite">{projects.length} projects</p>
+    {
+      groups.map((g) => (
+        <section data-doc-cat={g.name}>
+          <h2 class="ide-doc-h2">{g.name}</h2>
+          <ul class="ide-doc-entries">
+            {
+              g.projects.map((p) => (
+                <li data-doc-project class="has-cover">
+                  <ProjectCover project={p} theme="ide" variant="art" class="ide-doc-entry-cover" />
+                  <a class="ide-doc-entry-title" href={model.projectFile(p.id, p.data.category).href}>{p.data.title}</a>
+                  <span class="ide-doc-desc">{p.data.description}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      ))
+    }
+    <div class="ide-doc-actions">
+      <a class="ide-btn-ghost" href={sections.projects.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </Fragment>
+</IdeLayout>

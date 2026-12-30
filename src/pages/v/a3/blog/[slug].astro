@@ -1,0 +1,115 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '@/designs/a3/Layout.astro';
+import { link } from '@/designs/a3/config';
+import { sections, isoDate, formatDate } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const parts = headings.filter((h) => h.depth === 2);
+---
+<Layout title={post.data.title} description={post.data.description} section="blog">
+  <article>
+    <header class="a3-band a3-band--yellow">
+      <div class="a3-wrap a3-posthead">
+        <div class="a3-pagehead a3-pagehead--wide">
+          <p class="a3-eyebrow">
+            <a href={link(sections.blog.path)}>{sections.blog.title}</a> ·
+            <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+            {post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}
+          </p>
+          <h1 class="a3-display a3-title">{post.data.title}</h1>
+          <p class="a3-lede">{post.data.description}</p>
+        </div>
+        {parts.length > 1 && (
+          <nav class="a3-toc" aria-label="In this piece">
+            <p class="a3-eyebrow">In this piece</p>
+            <ol>
+              {parts.map((h, i) => (
+                <li>
+                  <a href={`#${h.slug}`}>
+                    <span class="a3-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+      </div>
+    </header>
+
+    <div class="a3-wrap a3-section">
+      <div class="a3-prose a3-post" data-a3-post>
+        <Content />
+      </div>
+      <p class="a3-postend">
+        <a class="a3-action" href={link(sections.blog.path)}>← All writing</a>
+      </p>
+    </div>
+  </article>
+</Layout>
+
+<script is:inline>
+  /* Turns "p > img" into "figure > figcaption" using the alt text, so captions can sit in the margin. */
+  (function () {
+    var n = 0;
+    document.querySelectorAll('[data-a3-post] > p').forEach(function (p) {
+      var img = p.children.length === 1 && p.firstElementChild.tagName === 'IMG' ? p.firstElementChild : null;
+      if (!img || p.textContent.trim()) return;
+      n += 1;
+      var figure = document.createElement('figure');
+      var caption = document.createElement('figcaption');
+      var label = document.createElement('b');
+      label.textContent = 'Fig. ' + n;
+      caption.appendChild(label);
+      if (img.alt) caption.appendChild(document.createTextNode(img.alt));
+      figure.appendChild(img);
+      figure.appendChild(caption);
+      p.replaceWith(figure);
+    });
+  })();
+</script>
+
+<style>
+  .a3-posthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    align-items: end;
+    gap: 32px clamp(32px, 5vw, 72px);
+  }
+  .a3-toc ol {
+    margin-top: 10px;
+    border-top: 2px solid var(--a3-ink);
+  }
+  .a3-toc li {
+    border-bottom: 2px solid var(--a3-ink);
+  }
+  .a3-toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-height: 48px;
+    padding: 12px 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .a3-toc a span {
+    font-weight: 400;
+  }
+  .a3-postend {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 8px;
+    border-top: 2px solid var(--a3-ink);
+  }
+  @media (max-width: 900px) {
+    .a3-posthead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

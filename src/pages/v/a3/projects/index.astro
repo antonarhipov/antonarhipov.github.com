@@ -1,0 +1,163 @@
+---
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import Layout from '@/designs/a3/Layout.astro';
+import { link, discFor } from '@/designs/a3/config';
+import { sections, getProjects, groupProjects } from '@/designs/shared/site';
+
+const projects = await getProjects();
+const groups = groupProjects(projects);
+const categories = groups.map((g) => g.name);
+---
+<Layout title={sections.projects.label} description={sections.projects.lede} section="projects">
+  <section class="a3-wrap a3-section a3-projhead">
+    <div class="a3-pagehead a3-pagehead--wide">
+      <p class="a3-eyebrow">{sections.projects.label}</p>
+      <h1 class="a3-display a3-title">{sections.projects.title}</h1>
+      <p class="a3-lede">
+        {sections.projects.lede} Check out my
+        <a class="a3-inline" href={sections.projects.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+        for even more things I’ve built.
+      </p>
+    </div>
+    <div class="a3-cluster" aria-hidden="true">
+      {categories.map((name) => <span class={`a3-disc a3-disc--${discFor(categories, name)} a3-multiply`}></span>)}
+    </div>
+  </section>
+
+  <section class="a3-wrap a3-section a3-section--tight" aria-label="All projects">
+    <div class="a3-filters" data-a3-filters hidden>
+      <div role="group" aria-label="Filter projects by category" class="a3-filter-row">
+        <button type="button" class="a3-pill" data-a3-filter="" aria-pressed="true" aria-controls="a3-project-grid">
+          All <span class="a3-count">{projects.length}</span>
+        </button>
+        {groups.map((group) => (
+          <button type="button" class="a3-pill" data-a3-filter={group.name} aria-pressed="false" aria-controls="a3-project-grid">
+            <span class={`a3-dot a3-disc--${discFor(categories, group.name)}`} aria-hidden="true"></span>
+            {group.name} <span class="a3-count">{group.projects.length}</span>
+          </button>
+        ))}
+      </div>
+      <p class="a3-small a3-muted" data-a3-count role="status" aria-live="polite" aria-atomic="true">{projects.length} projects</p>
+    </div>
+
+    <ul id="a3-project-grid" class="a3-cards">
+      {projects.map((project) => {
+        const disc = discFor(categories, project.data.category);
+        return (
+          <li class="a3-card" data-a3-category={project.data.category}>
+            <a class="a3-art" href={link(`/projects/${project.id}`)} tabindex="-1" aria-hidden="true">
+              <span class={`a3-disc a3-disc--${disc}`}></span>
+              <ProjectCover project={project} theme="a3" />
+            </a>
+            <p class="a3-small a3-card-cat">
+              <span class={`a3-dot a3-disc--${disc}`} aria-hidden="true"></span>{project.data.category}
+            </p>
+            <h2 class="a3-display a3-head"><a href={link(`/projects/${project.id}`)}>{project.data.title}</a></h2>
+            <p>{project.data.description}</p>
+            <ul class="a3-tags" aria-label="Tags">
+              {project.data.tags.map((tag) => <li>#{tag}</li>)}
+            </ul>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var controls = document.querySelector('[data-a3-filters]');
+    if (!controls) return;
+    var buttons = controls.querySelectorAll('[data-a3-filter]');
+    var cards = document.querySelectorAll('[data-a3-category]');
+    var count = controls.querySelector('[data-a3-count]');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var category = button.getAttribute('data-a3-filter');
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = !category || card.getAttribute('data-a3-category') === category;
+          card.hidden = !match;
+          if (match) shown += 1;
+        });
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+        if (count) count.textContent = shown + (shown === 1 ? ' project' : ' projects') + (category ? ' in ' + category : '');
+      });
+    });
+    controls.hidden = false;
+  })();
+</script>
+
+<style>
+  .a3-projhead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 32px 48px;
+    padding-bottom: clamp(36px, 4.5vw, 56px);
+  }
+  .a3-inline {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .a3-cluster {
+    display: flex;
+    padding-right: 8px;
+  }
+  .a3-cluster .a3-disc {
+    width: clamp(64px, 8vw, 104px);
+  }
+  .a3-cluster .a3-disc + .a3-disc {
+    margin-left: clamp(-34px, -2.6vw, -20px);
+  }
+  .a3-cluster .a3-disc--ring {
+    box-shadow: inset 0 0 0 5px var(--a3-ink);
+  }
+  .a3-filters {
+    display: grid;
+    gap: 14px;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  .a3-filters[hidden] {
+    display: none;
+  }
+  .a3-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .a3-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+    gap: clamp(40px, 5vw, 56px) 40px;
+  }
+  .a3-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .a3-card[hidden] {
+    display: none;
+  }
+  .a3-card .a3-art {
+    margin-bottom: 8px;
+  }
+  .a3-card-cat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .a3-card .a3-tags {
+    margin-top: auto;
+    padding-top: 4px;
+  }
+  @media (max-width: 760px) {
+    .a3-projhead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

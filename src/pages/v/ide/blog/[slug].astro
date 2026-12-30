@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import { formatDate, getPosts, sections, type Post } from '@/designs/shared/site';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import Preview from '@/designs/ide/Preview.astro';
+import Prose from '@/designs/ide/Prose.astro';
+import { getModel } from '@/designs/ide/model';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const model = await getModel();
+const file = model.postFile(post.id);
+const { Content, headings } = await render(post);
+const outline = headings.filter((h) => h.depth === 2);
+const others = model.posts.filter((p) => p.id !== post.id);
+---
+<IdeLayout title={post.data.title} description={post.data.description} file={file} signature={`blog/${file.name}`}>
+  <Preview meta={[formatDate(post.data.date), ...post.data.tags]} title={post.data.title} lede={post.data.description}>
+    <Prose numbered wide={[1]}><Content /></Prose>
+  </Preview>
+
+  <Fragment slot="docs">
+    <p class="ide-doc-title">{post.data.title}</p>
+    <p class="ide-doc-p">{post.data.description}</p>
+    <div class="ide-doc-rows">
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">date</span>
+        <span>{formatDate(post.data.date)}</span>
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">tags</span>
+            <span>{post.data.tags.join(', ')}</span>
+          </div>
+        )
+      }
+      {
+        outline.length > 0 && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">outline</span>
+            <ol class="ide-doc-list">
+              {outline.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            </ol>
+          </div>
+        )
+      }
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">in</span>
+        <span><a href={model.files.blog.href}>{sections.blog.title}</a></span>
+      </div>
+      {
+        others.length > 0 && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">more</span>
+            <ul class="ide-doc-list">
+              {others.map((p) => <li><a href={model.postFile(p.id).href}>{p.data.title}</a></li>)}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </Fragment>
+</IdeLayout>

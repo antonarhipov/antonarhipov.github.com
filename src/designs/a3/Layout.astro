@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+/* Review aid only (see components/FontReview.astro): the two alternate display faces. */
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/geist-sans/600.css';
+import './styles.css';
+import Header from './components/Header.astro';
+import Footer from './components/Footer.astro';
+import FontReview from './components/FontReview.astro';
+import { person } from '@/designs/shared/site';
+import VersionBar from '@/designs/shared/VersionBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: 'blog' | 'talks' | 'projects' | 'music' | 'art';
+  home?: boolean;
+}
+const { title, description = person.tagline, section, home = false } = Astro.props;
+const pageTitle = home || !title ? `${person.name} · Developer Advocate` : `${title} · ${person.name}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      /* Review aid: remembers ?font= for this tab. */
+      (function () {
+        try {
+          var key = 'a3-font';
+          var face = new URLSearchParams(location.search).get('font');
+          if (face) sessionStorage.setItem(key, face);
+          else face = sessionStorage.getItem(key);
+          if (face === 'archivo' || face === 'geist') document.documentElement.dataset.a3Font = face;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="a3-body">
+    <a class="a3-skip" href="#main">Skip to content</a>
+    <VersionBar current="a3" />
+    <div class="a3-page">
+      <Header section={section} home={home} />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer large={home} />
+    </div>
+    <FontReview />
+  </body>
+</html>

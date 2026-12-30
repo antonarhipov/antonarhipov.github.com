@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import './styles.css';
+import { nav, person, socials } from '@/designs/shared/site';
+import { link } from './config';
+import Figure from './Figure.astro';
+import VersionBar from '@/designs/shared/VersionBar.astro';
+
+interface Props {
+  /** Page name. Omit on the home page. */
+  title?: string;
+  description?: string;
+}
+const { title, description = `${person.role}. ${person.tagline}` } = Astro.props;
+const pageTitle = title ? `${title} · ${person.name}` : `${person.name} · Developer Advocate`;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const home = link('/');
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" class="a1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <a class="a1-skip" href="#main">Skip to content</a>
+  <VersionBar current="a1" />
+  <div class="a1-page">
+    <header class="a1-header">
+      <a class="a1-brand" href={home} aria-current={path === home ? 'page' : undefined}>
+        <Figure variant="mark" />
+        <span>{person.name}</span>
+      </a>
+      <nav class="a1-nav" aria-label="Sections">
+        {nav.map((item) => {
+          const href = link(item.path);
+          const current = path === href ? 'page' : path.startsWith(href) ? 'true' : undefined;
+          return <a href={href} aria-current={current}>{item.label}</a>;
+        })}
+      </nav>
+    </header>
+
+    <main id="main" class="a1-main">
+      <slot />
+    </main>
+
+    <footer class="a1-footer">
+      <p>© {year} {person.name} · {person.footerNote}</p>
+      <ul>
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>

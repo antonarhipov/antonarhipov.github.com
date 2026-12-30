@@ -1,0 +1,33 @@
+---
+import Layout from '@/designs/b4/Layout.astro';
+import Hero from '@/designs/b4/Hero.astro';
+import Code from '@/designs/b4/Code.astro';
+import Vars from '@/designs/b4/Vars.astro';
+import { SITE_LABEL } from '@/designs/b4/config';
+import { talksProgram } from '@/designs/b4/programs';
+import { person, sections, speaking } from '@/designs/shared/site';
+
+const { lines, vars } = await talksProgram();
+---
+<Layout title={sections.talks.label} description={sections.talks.lede} file="Talks.kt" crumbs={[SITE_LABEL, 'Talks.kt', 'main()']} stateful>
+  <Hero title={sections.talks.title} lede={sections.talks.lede}>
+    <div class="b4-hero-links">
+      <a class="b4-invite" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+    </div>
+  </Hero>
+  <Code file="Talks.kt" lines={lines} />
+
+  <section class="b4-out" id="history" aria-labelledby="history-title">
+    <div class="b4-out-head">
+      <h2 id="history-title">Speaking history</h2>
+      <span>{speaking.conferenceCount} conferences, {speaking.appearances} appearances, {speaking.firstYear} to {speaking.lastYear}</span>
+    </div>
+    <ul class="b4-history">
+      {speaking.conferences.map((c) => (
+        <li><span>{c.name}</span><span class="yrs">{c.years.join(', ')}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <Vars slot="vars" vars={vars} />
+</Layout>

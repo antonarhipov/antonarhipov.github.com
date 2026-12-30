@@ -1,0 +1,157 @@
+---
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/jetbrains-mono/wght-italic.css';
+import './styles.css';
+import { files, link, SITE_LABEL } from './config';
+import { person, socials } from '@/designs/shared/site';
+import VersionBar from '@/designs/shared/VersionBar.astro';
+
+interface Props {
+  /** page title without the site name; omit on the home page */
+  title?: string;
+  description: string;
+  /** the file this page is, or belongs to: 'Talks.kt' */
+  file: string;
+  /** a document opened from that file: '04-spec-driven-development.md' */
+  doc?: string;
+  crumbs: string[];
+  /** the Variables panel is driven by the debugger (file pages) */
+  stateful?: boolean;
+  /** document pages: where Step out goes */
+  out?: { href: string; file: string };
+}
+
+const { title, description, file, doc, crumbs, stateful = false, out } = Astro.props;
+const pageTitle = title ? `${title} · ${person.name}` : `${person.name} · Developer Advocate`;
+const active = doc ?? file;
+---
+<!doctype html>
+<html lang="en" class="b4">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f3f1ea" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script is:inline>
+    document.documentElement.classList.add('b4-js');
+    setTimeout(function () { document.documentElement.setAttribute('data-b4-ready', ''); }, 2500);
+  </script>
+</head>
+<body>
+  <a class="b4-skip" href="#b4-main">Skip to content</a>
+  <VersionBar current="b4" />
+
+  <header class="b4-header">
+    <nav class="b4-tabs" aria-label="Files">
+      {files.map((f) => (
+        <a class="b4-tab" href={link(f.path)} aria-current={f.name === active ? 'page' : undefined}>{f.name}</a>
+      ))}
+      {doc && <a class="b4-tab" href={Astro.url.pathname} aria-current="page">{doc}</a>}
+    </nav>
+    <div class="b4-header-fill"></div>
+    <span class="b4-header-site">{SITE_LABEL}</span>
+    <span class="b4-header-sep" aria-hidden="true">/</span>
+    <span class="b4-header-mode">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v4m-5 0h10"/></svg>
+      Presentation mode
+    </span>
+  </header>
+
+  <div class="b4-shell">
+    <main class="b4-main" id="b4-main">
+      <div class="b4-content">
+        <slot />
+      </div>
+
+      <div class="b4-dock">
+        {out ? (
+          <div class="b4-toolbar" data-b4-toolbar role="toolbar" aria-label="Debugger">
+            <div class="b4-tool-group">
+              <span class="b4-tool-status" data-status>Reading {doc}</span>
+              <a class="b4-tool-primary has-icon" href={out.href} data-act="out" aria-keyshortcuts="Shift+F8" title="Step Out (Shift+F8)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M12 15V3m-6 6 6-6 6 6"/></svg>
+                Step out <small data-out-label>to {out.file}</small>
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div class="b4-toolbar" data-b4-toolbar role="toolbar" aria-label="Debugger">
+            <div class="b4-tool-group" data-run>
+              <span class="b4-tool-status" data-status role="status">Paused</span>
+              <button type="button" class="b4-tool-primary" data-act="over" aria-keyshortcuts="F8" title="Step Over (F8)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M3 14a9 9 0 0 1 17-2m1-6v6h-6"/></svg>
+                Step over
+              </button>
+              <button type="button" class="b4-tool-btn" data-act="into" aria-label="Step Into" aria-keyshortcuts="F7" title="Step Into (F7)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M12 3v12m-6-6 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="b4-tool-btn" data-act="out" aria-label="Step Out" aria-keyshortcuts="Shift+F8" title="Step Out (Shift+F8)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M12 15V3m-6 6 6-6 6 6"/></svg>
+              </button>
+              <span class="b4-tool-sep" aria-hidden="true"></span>
+              <button type="button" class="b4-tool-btn" data-act="resume" aria-label="Resume Program" aria-keyshortcuts="F9" title="Resume to the next breakpoint (F9)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4v16M10 4l11 8-11 8z"/></svg>
+              </button>
+              <button type="button" class="b4-tool-btn" data-act="stop" aria-label="Stop" title="Stop">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#e5584c"/></svg>
+              </button>
+            </div>
+            <div class="b4-tool-group" data-done>
+              <span class="b4-tool-status" data-exit>Process finished with exit code 0</span>
+              <a class="b4-tool-primary" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+              <button type="button" class="b4-tool-text" data-act="rerun" data-js-only>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13A9 9 0 0 1 6 19l-3-3m0 5v-5h5"/></svg>
+                Rerun
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <footer class="b4-footer">
+        {crumbs.map((c, i) => (
+          <>
+            <span>{c}</span>
+            {i < crumbs.length - 1 && <span class="b4-footer-sep" aria-hidden="true">/</span>}
+          </>
+        ))}
+        <div class="b4-footer-fill"></div>
+        {!out && (
+          <span class="b4-keys" aria-label="Keyboard shortcuts">
+            <span><kbd>F8</kbd> step over</span>
+            <span><kbd>F7</kbd> into</span>
+            <span><kbd>⇧F8</kbd> out</span>
+            <span><kbd>F9</kbd> resume</span>
+          </span>
+        )}
+        {out && (
+          <span class="b4-keys" aria-label="Keyboard shortcuts"><span><kbd>⇧F8</kbd> step out</span></span>
+        )}
+        <nav class="b4-footer-social" aria-label="Elsewhere">
+          {socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+        </nav>
+        <span class="b4-footer-note">{person.footerNote}</span>
+      </footer>
+    </main>
+
+    <aside class="b4-aside" aria-label="Variables" data-b4-vars data-stateful={stateful ? '' : undefined}>
+      <div class="b4-vars-head">
+        <h2>Variables</h2>
+        <span class="b4-frame" data-frame><slot name="frame" /></span>
+        <button type="button" class="b4-sheet-toggle" data-b4-sheet data-js-only aria-expanded="false" aria-label="Show variables">
+          <span class="b4-peek" data-peek></span>
+          <svg class="b4-chev" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="b4-vars-body" data-vars-body>
+        <slot name="vars" />
+      </div>
+    </aside>
+  </div>
+
+  <script src="./debugger.ts"></script>
+</body>
+</html>

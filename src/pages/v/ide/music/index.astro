@@ -1,0 +1,61 @@
+---
+import { music, sections, soundcloudEmbed, youtubeEmbed } from '@/designs/shared/site';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import Preview from '@/designs/ide/Preview.astro';
+import { getModel } from '@/designs/ide/model';
+
+const model = await getModel();
+const s = sections.music;
+---
+<IdeLayout title={s.label} description={s.title} file={model.files.music} signature="music/README.md">
+  <Preview meta={[s.label]} title={s.title} lede={s.lede}>
+    <div class="ide-prose">
+      <div class="ide-md-embed">
+        <iframe
+          src={youtubeEmbed(music.videoId)}
+          title={`${s.title}: video`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <h2 id="tracks">Tracks</h2>
+      {
+        music.tracks.map((t) => (
+          <div class="ide-md-embed is-audio">
+            <iframe src={soundcloudEmbed(t.id)} title={t.title} loading="lazy" allow="autoplay" />
+          </div>
+        ))
+      }
+      <h2 id="gear">Gear</h2>
+      <ul class="ide-md-list">{music.gear.map((g) => <li>{g}</li>)}</ul>
+    </div>
+  </Preview>
+
+  <Fragment slot="docs">
+    <p class="ide-doc-title">{s.title}</p>
+    <div class="ide-doc-rows">
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">tracks</span>
+        <ul class="ide-doc-list">
+          {music.tracks.map((t) => <li><a href={t.url} target="_blank" rel="noopener noreferrer">{t.title} ↗</a></li>)}
+        </ul>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">gear</span>
+        <ul class="ide-doc-list">{music.gear.map((g) => <li>{g}</li>)}</ul>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">links</span>
+        <span class="ide-doc-links">
+          <a href={music.soundcloudProfile} target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+          <a href={`https://www.youtube.com/watch?v=${music.videoId}`} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </span>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">see also</span>
+        <span><a href={model.files.art.href}>{sections.art.title}</a></span>
+      </div>
+    </div>
+  </Fragment>
+</IdeLayout>

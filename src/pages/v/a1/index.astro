@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/designs/a1/Layout.astro';
+import Figure from '@/designs/a1/Figure.astro';
+import { link } from '@/designs/a1/config';
+import { getPosts, getProjects, getTalks, isoDate, person, photo, sections, art } from '@/designs/shared/site';
+
+const posts = await getPosts();
+const talks = (await getTalks()).slice(0, 5);
+const projects = await getProjects();
+const featured = projects.slice(0, 6);
+const [lead, ...olderPosts] = posts;
+
+/** The first n sentences of a paragraph of his copy. */
+const sentences = (text: string, n: number) => text.split(/(?<=[.!?])\s+/).slice(0, n).join(' ');
+---
+<Layout>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="a1-label">{person.role}</p>
+      <h1 class="hero-title">{person.tagline}</h1>
+      <p class="hero-intro">{person.intro}</p>
+      <ul class="hero-topics a1-label" aria-label="Topics">
+        {person.topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+      <div class="a1-actions">
+        <a class="a1-btn a1-btn--solid" href={link(sections.blog.path)}>Read the blog</a>
+        <a class="a1-btn" href={link(sections.talks.path)}>Watch talks</a>
+        <a class="a1-btn a1-btn--hl" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <Figure variant="seed" />
+      <Image
+        class="hero-photo"
+        src={photo}
+        alt={person.photoAlt}
+        widths={[160, 320, 480]}
+        sizes="(min-width: 900px) 150px, 30vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  {lead && (
+    <section class="a1-sec" aria-labelledby="home-writing">
+      <div class="a1-sec-head">
+        <div><span class="a1-num">01</span><h2 class="a1-h2" id="home-writing">{sections.blog.title}</h2></div>
+        <a class="a1-more" href={link(sections.blog.path)}>All posts <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="lead">
+        <div class="lead-text">
+          <p class="a1-label"><time datetime={isoDate(lead.data.date)}>{isoDate(lead.data.date)}</time>{lead.data.tags.map((tag) => ` · ${tag}`)}</p>
+          <h3 class="lead-title"><a href={link(`/blog/${lead.id}/`)}>{lead.data.title}</a></h3>
+          <p class="lead-desc">{lead.data.description}</p>
+        </div>
+        <Figure variant="second" class="lead-figure" />
+      </div>
+      {olderPosts.length > 0 && (
+        <div class="a1-rows">
+          {olderPosts.slice(0, 2).map((post) => (
+            <a class="a1-row" href={link(`/blog/${post.id}/`)}>
+              <span class="a1-row-title">{post.data.title}</span>
+              <span class="a1-row-meta"><time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time></span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+  )}
+
+  <section class="a1-sec" aria-labelledby="home-talks">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">02</span><h2 class="a1-h2" id="home-talks">{sections.talks.label}</h2></div>
+      <a class="a1-more" href={link(sections.talks.path)}>All talks <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="a1-rows">
+      {talks.map((talk) => (
+        <a class="a1-row" href={link(`/talks/${talk.id}/`)}>
+          <span class="a1-row-title">{talk.shortTitle}</span>
+          {talk.event && <span class="a1-row-meta">{talk.event}</span>}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="a1-sec" aria-labelledby="home-projects">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">03</span><h2 class="a1-h2" id="home-projects">{sections.projects.label}</h2></div>
+      <a class="a1-more" href={link(sections.projects.path)}>All {projects.length} projects <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="cards">
+      {featured.map((project) => (
+        <li>
+          <a href={link(`/projects/${project.id}/`)}>
+            <span class="a1-label">{project.data.category}</span>
+            <span class="card-title a1-title-link">{project.data.title}</span>
+            <span class="card-desc">{project.data.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="a1-sec" aria-labelledby="home-beyond">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">04</span><h2 class="a1-h2" id="home-beyond">Beyond code</h2></div>
+    </div>
+    <div class="beyond">
+      <a href={link(sections.music.path)}>
+        <span class="beyond-title a1-title-link">{sections.music.label}</span>
+        <span class="beyond-desc">{sentences(sections.music.lede, 1)}</span>
+        <span class="a1-more">Listen <span aria-hidden="true">→</span></span>
+      </a>
+      <a href={link(sections.art.path)}>
+        <span class="beyond-title a1-title-link">{sections.art.label}</span>
+        <span class="beyond-desc">{sentences(sections.art.lede, 2)}</span>
+        <span class="a1-more">{art.instagramHandle} <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 38vw, 440px); align-items: center; gap: 48px clamp(32px, 5vw, 72px); }
+  .hero-text { min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+  .hero-title { font-family: var(--a1-display); font-weight: 500; font-size: clamp(36px, 4.8vw, 62px); line-height: 1.03; letter-spacing: -0.035em; text-wrap: balance; }
+  .hero-intro { max-width: 54ch; font-size: 18px; color: var(--a1-muted); text-wrap: pretty; }
+  .hero-topics { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .hero-topics li:not(:last-child)::after { content: '·'; margin-left: 10px; }
+  .hero-figure { position: relative; aspect-ratio: 1 / 1; }
+  .hero-photo { position: absolute; right: 3.5%; bottom: 3.5%; width: 34%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; border: 6px solid var(--a1-bg); }
+
+  .lead { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 72px; }
+  .lead-text { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .lead-title { font-family: var(--a1-display); font-weight: 500; font-size: clamp(36px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -0.035em; }
+  .lead-desc { max-width: 56ch; color: var(--a1-muted); text-wrap: pretty; }
+  .lead :global(.lead-figure) { flex: 0 1 360px; min-width: 240px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 36px 48px; }
+  .cards a { display: flex; flex-direction: column; gap: 8px; }
+  .cards a:hover { text-decoration: none; }
+  .card-title { font-family: var(--a1-display); font-weight: 500; font-size: 24px; line-height: 1.18; letter-spacing: -0.02em; }
+  .card-desc { color: var(--a1-muted); text-wrap: pretty; }
+
+  .beyond { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 40px 72px; }
+  .beyond a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .beyond a:hover { text-decoration: none; }
+  .beyond-title { font-family: var(--a1-display); font-weight: 500; font-size: clamp(32px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -0.03em; }
+  .beyond-desc { color: var(--a1-muted); text-wrap: pretty; }
+
+  @media (max-width: 719px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-figure { width: 100%; max-width: 400px; }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+// A project's illustrated cover, inlined and recoloured for one design (see covers.ts).
+// Falls back to the project's preview image when it has no illustrated cover.
+import { Image } from 'astro:assets';
+import { renderCover, type CoverOptions } from './covers';
+import { coverThemes, type CoverThemeName } from './cover-themes';
+import type { Project } from './site';
+
+interface Props extends CoverOptions {
+  project: Project;
+  theme: CoverThemeName;
+}
+const { project, theme, variant = 'full', frame = 'wide', alt = '', class: className } = Astro.props;
+const svg = renderCover(project, coverThemes[theme], { variant, frame, alt, class: className });
+---
+{svg ? <Fragment set:html={svg} /> : <Image src={project.data.preview} alt={alt} widths={[400, 800]} sizes="400px" class={className} loading="lazy" />}

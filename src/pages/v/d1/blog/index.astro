@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Row from '@/designs/d1/components/Row.astro';
+import { link } from '@/designs/d1/config';
+import { sections, getPosts, isoDate } from '@/designs/shared/site';
+
+const posts = await getPosts();
+const section = sections.blog;
+---
+
+<Layout title={section.label} description={section.lede}>
+  <PageHead crumbs={[{ label: section.label }]} title={section.title}>
+    <p slot="lede" class="d1-lede">{section.lede}</p>
+    <a slot="actions" class="d1-btn" href="/rss.xml">RSS feed</a>
+  </PageHead>
+
+  <section class="d1-index" aria-label="Posts">
+    <div class="d1-group">
+      <div class="d1-group__head">
+        <h2 class="d1-label">Posts · {posts.length}</h2>
+      </div>
+      <ul class="d1-rows">
+        {posts.map((post, i) => (
+          <Row href={link(`/blog/${post.id}/`)} title={post.data.title} size="lg">
+            <p class="d1-row__sum">{post.data.description}</p>
+            <p class="d1-row__meta">
+              <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>
+              {post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}
+            </p>
+            {post.data.preview && (
+              <Image
+                slot="thumb"
+                class="d1-row__thumb"
+                src={post.data.preview}
+                alt=""
+                widths={[208, 384, 768]}
+                sizes="(min-width: 761px) 192px, 104px"
+                loading={i < 4 ? 'eager' : 'lazy'}
+              />
+            )}
+          </Row>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

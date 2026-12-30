@@ -1,0 +1,300 @@
+---
+// The IDE window. Every page of the site is a file opened in this chrome.
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/jetbrains-mono/wght-italic.css';
+import './styles.css';
+import { person, socials } from '@/designs/shared/site';
+import { PROJECT_NAME, RUN_CONFIG } from './config';
+import { consoleHtml, framesHtml, initialState, rowsHtml, view } from './debugger';
+import FileIcon from './FileIcon.astro';
+import Icon from './Icon.astro';
+import Tree from './Tree.astro';
+import { getModel, type SiteFile } from './model';
+import VersionBar from '@/designs/shared/VersionBar.astro';
+
+interface Props {
+  /** Page title without the site suffix; omit on the home page. */
+  title?: string;
+  description: string;
+  /** The file this page opens in the editor. */
+  file: SiteFile;
+  /** A second file living on the same page (Stage.kt on the talks page). */
+  altFile?: SiteFile;
+  /** Signature shown in the Documentation header, e.g. "fun main()". */
+  signature?: string;
+  /** Signature while the second file is shown. */
+  altSignature?: string;
+}
+const { title, description, file, altFile, signature, altSignature } = Astro.props;
+const model = await getModel();
+const { files, debug } = model;
+
+const pageTitle = title ? `${title} · ${person.name}` : `${person.name} · Developer Advocate`;
+const isHome = file.href === files.home.href;
+const baseTabs = [files.home, files.blog, files.talks, files.projects];
+const tabs = [...baseTabs];
+for (const f of [file, altFile]) if (f && !tabs.some((t) => t.href === f.href)) tabs.push(f);
+
+const state = initialState(debug);
+const v = view(state, debug, file.name);
+const github = socials.find((s) => s.label === 'GitHub')?.href ?? '#';
+const dirHref = (dir: string) => ({ blog: files.blog.href, talks: files.talks.href, projects: files.projects.href, music: files.music.href, art: files.art.href })[dir];
+const crumbs = [
+  { label: PROJECT_NAME, href: files.home.href },
+  ...file.dir.map((d) => ({ label: d, href: dirHref(d) ?? files.projects.href })),
+  { label: file.name, href: file.href },
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('ide-js');
+        var t = null;
+        try { t = localStorage.getItem('ide.theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+        d.setAttribute('data-hash', location.hash);
+        try { if (sessionStorage.getItem('ide.debug') || sessionStorage.getItem('ide.ui')) d.classList.add('ide-restoring'); } catch (e) {}
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <VersionBar current="ide" />
+    <div
+      class="ide"
+      data-ide
+      data-file={file.name}
+      data-alt-file={altFile?.name}
+      data-kind={file.kind}
+      data-project="open"
+      data-debug={isHome ? 'open' : 'closed'}
+      data-docs="auto"
+      data-quick="open"
+      data-panel="editor"
+      data-run="live"
+    >
+      <header class="ide-top">
+        <div class="ide-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+        <a class="ide-top-btn ide-top-proj" href={files.home.href} aria-label={`${PROJECT_NAME}, home`}>
+          <span class="ide-badge" aria-hidden="true">AA</span>
+          <span>{PROJECT_NAME}</span>
+        </a>
+        <a class="ide-top-btn ide-top-branch" href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub, branch main">
+          <Icon name="branch" />
+          <span>main</span>
+        </a>
+        <div class="ide-grow"></div>
+        <div class="ide-top-run" aria-hidden="true">
+          <span class="ide-top-runicon"><FileIcon kind="kt" /><span class="ide-live" data-ide-live></span></span>
+          <span>{RUN_CONFIG}</span>
+        </div>
+        <button type="button" class="ide-ibtn ide-top-resume" data-act="resume" data-run-only aria-label="Resume Program" title="Resume Program (F9)">
+          <Icon name="resume" size={20} />
+        </button>
+        <button type="button" class="ide-ibtn ide-top-debug" data-act="rerun" aria-label={`Rerun ${RUN_CONFIG} in debug mode`} title={`Rerun '${RUN_CONFIG}'`}>
+          <Icon name="bug" size={20} />
+        </button>
+        <button type="button" class="ide-ibtn ide-top-stop" data-act="stop" data-run-only aria-label="Stop" title={`Stop '${RUN_CONFIG}'`}>
+          <Icon name="stop" size={16} />
+        </button>
+        <span class="ide-top-gap"></span>
+        <button type="button" class="ide-ibtn" data-ide-search aria-label="Search Everywhere" title="Search Everywhere (Shift twice)">
+          <Icon name="search" size={20} />
+        </button>
+        <button type="button" class="ide-ibtn ide-theme" data-ide-theme aria-label="Switch theme" title="Switch theme">
+          <Icon name="sun" size={20} class="ide-theme-sun" />
+          <Icon name="moon" size={20} class="ide-theme-moon" />
+        </button>
+      </header>
+
+      <div class="ide-main">
+        <nav class="ide-stripe ide-stripe-l" aria-label="Tool windows">
+          <button type="button" class="ide-ibtn" data-toggle="project" aria-pressed="true" aria-label="Project" title="Project">
+            <Icon name="project" size={20} />
+          </button>
+          <div class="ide-grow"></div>
+          <button type="button" class="ide-ibtn" data-toggle="debug" aria-pressed={isHome ? 'true' : 'false'} aria-label="Debug" title="Debug">
+            <Icon name="bug" size={20} />
+            <span class="ide-live" data-ide-live></span>
+          </button>
+        </nav>
+
+        <section class="ide-pane ide-project" aria-label="Project" data-pane="project">
+          <div class="ide-pane-head">
+            <span class="ide-pane-title">Project</span>
+            <div class="ide-grow"></div>
+          </div>
+          <nav class="ide-tree" aria-label="Files" data-ide-tree>
+            <Tree nodes={model.tree(file)} current={file} />
+          </nav>
+        </section>
+
+        <div class="ide-center">
+          <section class="ide-pane ide-editor" aria-label="Editor" data-pane="editor">
+            <nav class="ide-tabs" aria-label="Open files">
+              {
+                tabs.map((t) => (
+                  <a class="ide-tab" href={t.href} data-file-link={t.name} aria-current={t.href === file.href ? 'page' : undefined}>
+                    <FileIcon kind={t.kind} />
+                    <span>{t.dir.length && t.name === 'README.md' ? `${t.dir[0]}/${t.name}` : t.name}</span>
+                  </a>
+                ))
+              }
+            </nav>
+            <main class="ide-editor-body" data-ide-editor>
+              <slot />
+            </main>
+          </section>
+
+          <section class="ide-pane ide-debug" aria-label="Debug" data-pane="debug">
+            <div class="ide-debug-head">
+              <span class="ide-pane-title">Debug</span>
+              <span class="ide-chip"><Icon name="bug" class="ide-green" />{RUN_CONFIG}</span>
+              <div class="ide-grow"></div>
+              <span class="ide-debug-note" data-ide-session data-stateful>{v.sessionNote}</span>
+              <button type="button" class="ide-ibtn ide-ibtn-s ide-debug-hide" data-toggle="debug" aria-label="Hide Debug" title="Hide">
+                <Icon name="minimize" />
+              </button>
+            </div>
+            <div class="ide-debug-bar">
+              <div class="ide-debug-actions" role="toolbar" aria-label="Debugger">
+                <button type="button" class="ide-ibtn ide-ibtn-s ide-green" data-act="rerun" aria-label="Rerun" title={`Rerun '${RUN_CONFIG}'`}><Icon name="rerun" size={18} /></button>
+                <button type="button" class="ide-ibtn ide-ibtn-s" data-act="stop" data-run-only aria-label="Stop" title={`Stop '${RUN_CONFIG}' (Ctrl+F2)`}><Icon name="stopOutline" size={18} /></button>
+                <span class="ide-sep" aria-hidden="true"></span>
+                <button type="button" class="ide-ibtn ide-ibtn-s ide-green" data-act="resume" data-run-only aria-label="Resume Program" title="Resume Program (F9)"><Icon name="resume" size={18} /></button>
+                <button type="button" class="ide-ibtn ide-ibtn-s" disabled aria-label="Pause Program" title="Pause Program"><Icon name="pause" size={18} /></button>
+                <span class="ide-sep" aria-hidden="true"></span>
+                <button type="button" class="ide-ibtn ide-ibtn-s" data-act="stepOver" data-run-only aria-label="Step Over" title="Step Over (F8)"><Icon name="stepOver" size={18} /></button>
+                <button type="button" class="ide-ibtn ide-ibtn-s" data-act="stepInto" data-run-only aria-label="Step Into" title="Step Into (F7)"><Icon name="stepInto" size={18} /></button>
+                <button type="button" class="ide-ibtn ide-ibtn-s" data-act="stepOut" data-run-only aria-label="Step Out" title="Step Out (Shift+F8)"><Icon name="stepOut" size={18} /></button>
+                <span class="ide-sep" aria-hidden="true"></span>
+                <button type="button" class="ide-ibtn ide-ibtn-s ide-mute" data-act="mute" aria-pressed="false" aria-label="Mute Breakpoints" title="Mute Breakpoints"><Icon name="mute" size={18} /></button>
+              </div>
+              <div class="ide-debug-tabs" role="group" aria-label="Debug views">
+                <button type="button" class="ide-ptab" data-act="panel" data-panel-name="vars" aria-pressed="true">Threads &amp; Variables</button>
+                <button type="button" class="ide-ptab" data-act="panel" data-panel-name="console" aria-pressed="false">Console</button>
+              </div>
+            </div>
+            <div class="ide-debug-at" data-stateful>
+              <span class="ide-dim" data-ide-at>{v.at}</span>
+              <code data-ide-at-source>{v.atSource}</code>
+            </div>
+            <div class="ide-debug-body">
+              <div class="ide-frames">
+                <div class="ide-frames-head"><span class="ide-chip ide-chip-s">Frames</span></div>
+                <div class="ide-thread">
+                  <Icon name="check" size={12} class="ide-thread-check" />
+                  <span>"main": <span data-ide-thread data-stateful>{v.thread}</span></span>
+                </div>
+                <div class="ide-frames-list" data-ide-frames data-stateful set:html={framesHtml(v)} />
+                <div class="ide-hint" data-ide-hint data-stateful>{v.hint}</div>
+              </div>
+              <div class="ide-vars" data-ide-panel="vars">
+                <div class="ide-eval">
+                  <label class="ide-sr" for="ide-eval">Evaluate expression</label>
+                  <input id="ide-eval" type="text" data-ide-eval placeholder="Evaluate expression, e.g. talks.size" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" />
+                  <span class="ide-dim">Kotlin</span>
+                </div>
+                <div class="ide-vars-list" data-ide-vars data-stateful set:html={rowsHtml(v, RUN_CONFIG)} />
+              </div>
+              <div class="ide-console" data-ide-panel="console" data-ide-console data-stateful hidden set:html={consoleHtml(v)} />
+            </div>
+          </section>
+        </div>
+
+        <aside class="ide-pane ide-docs" id="ide-docs" aria-label="Documentation" data-pane="docs">
+          <div class="ide-pane-head ide-docs-head">
+            <span class="ide-pane-title">Documentation</span>
+            {signature && <code class="ide-docs-sig" data-view={altSignature ? 'main' : undefined}>{signature}</code>}
+            {altSignature && <code class="ide-docs-sig" data-view="alt">{altSignature}</code>}
+            <div class="ide-grow"></div>
+            <button type="button" class="ide-ibtn ide-ibtn-s ide-docs-hide" data-toggle="docs" aria-label="Hide Documentation" title="Hide">
+              <Icon name="minimize" />
+            </button>
+          </div>
+          <div class="ide-docs-body" tabindex="-1">
+            <slot name="docs" />
+          </div>
+          <div class="ide-docs-foot">
+            <span>© {year} {person.name}</span>
+            <div class="ide-grow"></div>
+            <span>{person.footerNote}</span>
+          </div>
+        </aside>
+
+        <nav class="ide-stripe ide-stripe-r" aria-label="Right tool windows">
+          <button type="button" class="ide-ibtn" data-toggle="docs" aria-pressed="false" aria-label="Documentation" title="Documentation">
+            <Icon name="doc" size={18} />
+          </button>
+        </nav>
+      </div>
+
+      <footer class="ide-status">
+        <nav class="ide-crumbs" aria-label="Breadcrumb">
+          {
+            crumbs.map((c, i) => (
+              <>
+                {i > 0 && <Icon name="chevronRight" size={10} class="ide-crumb-sep" />}
+                <a href={c.href} aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.label}</a>
+              </>
+            ))
+          }
+        </nav>
+        <span data-ide-caret data-stateful>{v.caret}</span>
+        <span>LF</span>
+        <span>UTF-8</span>
+        <span>4 spaces</span>
+        <a class="ide-status-branch" href={github} target="_blank" rel="noopener noreferrer"><Icon name="branch" size={14} />main</a>
+      </footer>
+
+      <nav class="ide-bottombar" aria-label="Panels">
+        <button type="button" data-panel-btn="project" aria-pressed="false"><Icon name="project" size={20} /><span>Project</span></button>
+        <button type="button" data-panel-btn="editor" aria-pressed="true"><Icon name="code" size={20} /><span>Editor</span></button>
+        <button type="button" data-panel-btn="debug" aria-pressed="false"><Icon name="bug" size={20} /><span>Debug</span></button>
+        <button type="button" data-panel-btn="docs" aria-pressed="false"><Icon name="doc" size={20} /><span>Docs</span></button>
+      </nav>
+
+      <dialog class="ide-search" data-ide-search-dialog aria-label="Search Everywhere">
+        <div class="ide-search-head">
+          <Icon name="search" size={18} />
+          <label class="ide-sr" for="ide-search-input">Search files</label>
+          <input id="ide-search-input" type="text" data-ide-search-input placeholder="Search files by name or title" autocomplete="off" spellcheck="false" />
+          <button type="button" class="ide-ibtn ide-ibtn-s" data-ide-search-close aria-label="Close search"><Icon name="close" /></button>
+        </div>
+        <ul class="ide-search-list" data-ide-search-list>
+          {
+            model.index.map((f) => (
+              <li data-search={`${f.path} ${f.title}`.toLowerCase()}>
+                <a href={f.href}>
+                  <FileIcon kind={f.kind} />
+                  <span class="ide-search-name">{f.title || f.name}</span>
+                  <span class="ide-dim">{f.path}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="ide-search-empty ide-dim" data-ide-search-empty hidden>No files found</p>
+      </dialog>
+
+      <script type="application/json" id="ide-data" set:html={JSON.stringify(debug).replace(/</g, '\\u003c')} />
+    </div>
+    <script>
+      import '@/designs/ide/client';
+    </script>
+  </body>
+</html>

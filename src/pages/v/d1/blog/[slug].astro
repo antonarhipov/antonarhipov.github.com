@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Prose from '@/designs/d1/components/Prose.astro';
+import Pager from '@/designs/d1/components/Pager.astro';
+import { link, pad2 } from '@/designs/d1/config';
+import { person, sections, getPosts, formatDate, isoDate } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    // Newest first: "next" is the newer post, "previous" the older one.
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const parts = headings.filter((h) => h.depth === 2);
+const figures = (post.body?.match(/^!\[/gm) ?? []).length;
+const counts = [
+  parts.length > 0 && `${parts.length} ${parts.length === 1 ? 'part' : 'parts'}`,
+  figures > 0 && `${figures} ${figures === 1 ? 'figure' : 'figures'}`,
+].filter(Boolean);
+const section = sections.blog;
+const toItem = (p?: typeof post) => (p ? { href: link(`/blog/${p.id}/`), title: p.data.title } : undefined);
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <article style="display: contents">
+    <PageHead
+      crumbs={[{ label: section.label, href: link(section.path) }, { label: isoDate(post.data.date) }, ...post.data.tags.map((tag) => ({ label: tag }))]}
+      title={post.data.title}
+    />
+
+    <div class="d1-article-top">
+      <p class="d1-standfirst">{post.data.description}</p>
+      {parts.length > 1 && (
+        <nav class="d1-toc" aria-label="In this piece">
+          <p class="d1-label">In this piece</p>
+          <ol>
+            {parts.map((h, i) => (
+              <li>
+                <a href={`#${h.slug}`}>
+                  <span class="d1-toc__n">{pad2(i + 1)}</span>
+                  <span>{h.text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 40px">
+      <p class="d1-byline">
+        <span>By <strong>{person.name}</strong></span>
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        {counts.length > 0 && <span>{counts.join(' · ')}</span>}
+      </p>
+      <Prose numbered><Content /></Prose>
+    </div>
+  </article>
+
+  <Pager label="More posts" prev={toItem(older)} next={toItem(newer)} />
+  {!older && !newer && (
+    <nav class="d1-pager" aria-label="More posts">
+      <a href={link(section.path)} data-dir="prev">
+        <span class="d1-label">← {section.label}</span>
+        <span class="d1-pager__title">All posts</span>
+      </a>
+    </nav>
+  )}
+</Layout>

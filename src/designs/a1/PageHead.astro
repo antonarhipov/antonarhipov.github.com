@@ -1,0 +1,16 @@
+---
+/** The top of a section page: label, title, lede on the left; that section's compass figure on the right. */
+interface Props { label: string; title: string; lede?: string }
+const { label, title, lede } = Astro.props;
+---
+<section class="a1-pagehead">
+  <div class="a1-pagehead-text">
+    <p class="a1-label">{label}</p>
+    <h1 class="a1-h1">{title}</h1>
+    {lede && <p class="a1-lede">{lede}</p>}
+    <slot />
+  </div>
+  <div class="a1-pagehead-fig">
+    <slot name="figure" />
+  </div>
+</section>

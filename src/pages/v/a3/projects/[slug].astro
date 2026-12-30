@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import { previewIsCover } from '@/designs/shared/covers';
+import { render } from 'astro:content';
+import Layout from '@/designs/a3/Layout.astro';
+import Arrow from '@/designs/a3/components/Arrow.astro';
+import { link, discFor } from '@/designs/a3/config';
+import { sections, getProjects, groupProjects } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  const categories = groupProjects(projects).map((g) => g.name);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project, categories } }));
+}
+
+const { project, categories } = Astro.props;
+const { Content } = await render(project);
+const disc = discFor(categories, project.data.category);
+---
+<Layout title={project.data.title} description={project.data.description} section="projects">
+  <article>
+    <header class="a3-wrap a3-section a3-prjhead">
+      <div class="a3-pagehead a3-pagehead--wide">
+        <p class="a3-eyebrow a3-prjcrumb">
+          <a href={link(sections.projects.path)}>{sections.projects.label}</a>
+          <span aria-hidden="true">·</span>
+          <span class={`a3-dot a3-disc--${disc}`} aria-hidden="true"></span>
+          {project.data.category}
+        </p>
+        <h1 class="a3-display a3-title">{project.data.title}</h1>
+        <p class="a3-lede">{project.data.description}</p>
+        {project.data.url && (
+          <p style="margin-top: 8px">
+            <a class="a3-pill" href={project.data.url} target="_blank" rel="noopener noreferrer">View project <Arrow /></a>
+          </p>
+        )}
+      </div>
+    </header>
+
+    <div class="a3-wrap a3-section a3-section--tight">
+      <div class="a3-two">
+        <dl class="a3-meta">
+          <div>
+            <dt>Category</dt>
+            <dd>{project.data.category}</dd>
+          </div>
+          {project.data.tags.length > 0 && (
+            <div>
+              <dt>Tags</dt>
+              <dd>
+                <ul class="a3-tags" style="display: grid; gap: 2px; font-size: 16px">
+                  {project.data.tags.map((tag) => <li>#{tag}</li>)}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+        <div class="a3-prjbody">
+          <div class="a3-art a3-art--contain a3-prjart">
+            <span class={`a3-disc a3-disc--${disc}`} aria-hidden="true"></span>
+            {previewIsCover(project) ? (
+              <ProjectCover project={project} theme="a3" alt={project.data.previewAlt} />
+            ) : (
+              <Image
+                src={project.data.preview}
+                alt={project.data.previewAlt}
+                widths={[640, 900, 1400]}
+                sizes="(max-width: 1000px) 92vw, 820px"
+                loading="eager"
+              />
+            )}
+          </div>
+          <div class="a3-prose a3-measure">
+            <Content />
+          </div>
+        </div>
+      </div>
+      <p class="a3-backrow">
+        <a class="a3-action" href={link(sections.projects.path)}>← All projects</a>
+      </p>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .a3-prjhead {
+    padding-bottom: clamp(36px, 4.5vw, 56px);
+  }
+  .a3-prjcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .a3-prjbody {
+    display: grid;
+    gap: clamp(28px, 3.4vw, 44px);
+  }
+  .a3-prjart {
+    padding: 5% 5% 0 0;
+  }
+  .a3-prjart :global(.a3-disc) {
+    width: 26%;
+  }
+  .a3-prjart :global(img) {
+    aspect-ratio: auto;
+    max-height: 640px;
+    background: transparent;
+    object-position: left top;
+  }
+  .a3-backrow {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 8px;
+    border-top: 2px solid var(--a3-ink);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { getTalks, person, sections, type Talk } from '@/designs/shared/site';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import Preview from '@/designs/ide/Preview.astro';
+import Prose from '@/designs/ide/Prose.astro';
+import { getModel } from '@/designs/ide/model';
+
+export async function getStaticPaths() {
+  return (await getTalks()).map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
+}
+interface Props {
+  talk: Talk;
+}
+const { talk } = Astro.props;
+const model = await getModel();
+const file = model.talkFile(talk.id);
+const { Content } = await render(talk);
+const others = model.talks.filter((t) => t.id !== talk.id);
+const description = talk.data.summary ?? sections.talks.lede;
+---
+<IdeLayout title={talk.shortTitle} description={description} file={file} signature={`talks/${file.name}`}>
+  <Preview meta={[talk.event]} title={talk.data.title} lede={talk.data.summary} tags={talk.data.tags}>
+    <Fragment slot="actions">
+      {talk.data.videoUrl && <a class="ide-btn" href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch ↗</a>}
+      {talk.data.slidesUrl && <a class="ide-btn-ghost" href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides ↗</a>}
+    </Fragment>
+    <Prose><Content /></Prose>
+  </Preview>
+
+  <Fragment slot="docs">
+    <Image src={talk.data.preview} alt={talk.data.previewAlt} widths={[400, 800]} sizes="384px" class="ide-doc-img" />
+    <p class="ide-doc-title">{talk.data.title}</p>
+    {talk.data.summary && <p class="ide-doc-p">{talk.data.summary}</p>}
+    <div class="ide-doc-actions">
+      <a class="ide-btn" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel}</a>
+    </div>
+    <div class="ide-doc-rows">
+      {
+        talk.event && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">event</span>
+            <span>{talk.event}</span>
+          </div>
+        )
+      }
+      {
+        (talk.data.videoUrl || talk.data.slidesUrl) && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">links</span>
+            <span class="ide-doc-links">
+              {talk.data.videoUrl && <a href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch ↗</a>}
+              {talk.data.slidesUrl && <a href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides ↗</a>}
+            </span>
+          </div>
+        )
+      }
+      {
+        talk.data.tags.length > 0 && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">tags</span>
+            <span>{talk.data.tags.join(', ')}</span>
+          </div>
+        )
+      }
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">in</span>
+        <span><a href={model.files.talks.href}>{sections.talks.title}</a></span>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">more</span>
+        <ul class="ide-doc-list">
+          {
+            others.map((t) => (
+              <li>
+                <a href={model.talkFile(t.id).href}>{t.shortTitle}</a>
+                {t.event && <span class="ide-doc-sub">{t.event}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Fragment>
+</IdeLayout>

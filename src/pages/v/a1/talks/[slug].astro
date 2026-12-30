@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/designs/a1/Layout.astro';
+import { link } from '@/designs/a1/config';
+import { getTalks, person, sections } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const talks = await getTalks();
+  return talks.map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
+}
+
+const { talk } = Astro.props;
+const { Content } = await render(talk);
+---
+<Layout title={talk.shortTitle} description={talk.data.summary}>
+  <article class="a1-main">
+    <header class="head">
+      <p class="a1-label"><a href={link(sections.talks.path)}>{sections.talks.label}</a>{talk.event && ` · ${talk.event}`}</p>
+      <h1 class="title">{talk.data.title}</h1>
+      {talk.data.summary && <p class="a1-lede">{talk.data.summary}</p>}
+    </header>
+
+    <div class="a1-detail">
+      <aside class="a1-detail-meta" aria-label="About this talk">
+        <dl>
+          {talk.event && <div><dt>Recorded at</dt><dd>{talk.event}</dd></div>}
+          {talk.data.tags.length > 0 && <div><dt>Tags</dt><dd class="a1-tags">{talk.data.tags.map((tag) => <span>#{tag}</span>)}</dd></div>}
+        </dl>
+        <div class="links">
+          {talk.data.videoUrl && <a class="a1-btn a1-btn--solid" href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch <span aria-hidden="true">↗</span></a>}
+          {talk.data.slidesUrl && <a class="a1-btn" href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides <span aria-hidden="true">↗</span></a>}
+        </div>
+      </aside>
+      <div class="a1-detail-body a1-flow">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="foot" aria-label="More">
+      <a class="a1-more" href={link(sections.talks.path)}><span aria-hidden="true">←</span> All talks</a>
+      <a class="a1-more" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} <span aria-hidden="true">↗</span></a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .head { display: flex; flex-direction: column; gap: 22px; }
+  .head .a1-label a { color: var(--a1-ink); }
+  .title { max-width: 22ch; font-family: var(--a1-display); font-weight: 500; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-top: 8px; border-top: 2px solid var(--a1-ink); }
+</style>

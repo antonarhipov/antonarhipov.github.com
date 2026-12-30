@@ -1,0 +1,951 @@
+/* A3 · Colour field. Everything is prefixed a3- so it cannot meet another design's CSS. */
+
+.a3-body {
+  --a3-ground: #f4f3ef;
+  --a3-ink: #111111;
+  --a3-yellow: #ffc61a;
+  --a3-blue: #2747f5;
+  --a3-red: #ff4a24;
+  --a3-white: #ffffff;
+  --a3-soft-on-blue: #dde3ff;
+  --a3-muted: #55534d;
+  --a3-rule: #111111;
+
+  --a3-display: 'Space Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --a3-display-weight: 600;
+  --a3-display-tracking: -0.04em;
+  --a3-display-stretch: 100%;
+  --a3-text: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --a3-pad: clamp(20px, 3.2vw, 40px);
+  --a3-max: 1200px;
+  --a3-band-y: clamp(48px, 6vw, 80px);
+  --a3-gap: clamp(24px, 4vw, 56px);
+  --a3-margin: 240px;
+
+  /* Display type comes in five sizes (name, title, sub, head, plus the big invite), text in three. */
+  --a3-size-name: clamp(46px, 11.6vw, 148px);
+  --a3-size-title: clamp(40px, 6.6vw, 88px);
+  --a3-size-sub: clamp(26px, 2.8vw, 38px);
+  --a3-size-head: clamp(22px, 2.3vw, 30px);
+  --a3-size-lede: clamp(18px, 1.55vw, 21px);
+  --a3-size-text: 17px;
+  --a3-size-small: 14px;
+
+  margin: 0;
+  background: var(--a3-ground);
+  color: var(--a3-ink);
+  font-family: var(--a3-text);
+  font-size: var(--a3-size-text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Discs bleed past the right edge on purpose; the page wrapper clips them. */
+.a3-page {
+  overflow-x: clip;
+}
+
+.a3-body *,
+.a3-body *::before,
+.a3-body *::after {
+  box-sizing: border-box;
+}
+
+/* Base element rules sit in :where() so any class in a component wins over them. */
+:where(.a3-body) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.a3-body) a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.a3-body :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+:where(.a3-body) img {
+  max-width: 100%;
+}
+:where(.a3-body) :where(h1, h2, h3, p, ul, ol, figure) {
+  margin: 0;
+}
+:where(.a3-body) :where(h1, h2, h3) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(.a3-body) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a3-body *,
+  .a3-body *::before,
+  .a3-body *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.a3-skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: var(--a3-ink);
+  color: var(--a3-white) !important;
+  font-weight: 600;
+}
+.a3-skip:focus {
+  top: 12px;
+}
+
+/* ---------- layout ---------- */
+
+.a3-wrap {
+  max-width: var(--a3-max);
+  margin: 0 auto;
+  padding-left: var(--a3-pad);
+  padding-right: var(--a3-pad);
+}
+
+.a3-band {
+  position: relative;
+  overflow: clip;
+}
+.a3-band > .a3-wrap {
+  padding-top: var(--a3-band-y);
+  padding-bottom: var(--a3-band-y);
+}
+.a3-band--yellow {
+  background: var(--a3-yellow);
+}
+.a3-band--blue {
+  background: var(--a3-blue);
+  color: var(--a3-white);
+  --a3-muted: var(--a3-soft-on-blue);
+  --a3-rule: var(--a3-white);
+}
+.a3-band--red {
+  background: var(--a3-red);
+}
+.a3-band--yellow,
+.a3-band--red {
+  --a3-muted: var(--a3-ink);
+}
+
+.a3-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- type ---------- */
+
+.a3-display {
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-stretch: var(--a3-display-stretch);
+  letter-spacing: var(--a3-display-tracking);
+  line-height: 0.98;
+}
+.a3-name {
+  font-size: var(--a3-size-name);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.a3-title {
+  font-size: var(--a3-size-title);
+  text-wrap: balance;
+}
+.a3-sub {
+  font-size: var(--a3-size-sub);
+  line-height: 1.06;
+  letter-spacing: calc(var(--a3-display-tracking) * 0.75);
+  text-wrap: balance;
+}
+.a3-head {
+  font-size: var(--a3-size-head);
+  line-height: 1.12;
+  letter-spacing: calc(var(--a3-display-tracking) * 0.6);
+  text-wrap: balance;
+}
+.a3-lede {
+  font-size: var(--a3-size-lede);
+  line-height: 1.45;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.a3-eyebrow {
+  font-size: var(--a3-size-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.a3-small {
+  font-size: var(--a3-size-small);
+}
+.a3-muted {
+  color: var(--a3-muted);
+}
+.a3-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Underlined action link, the one link style besides plain text links. */
+.a3-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 48px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+a.a3-action:hover {
+  text-decoration-thickness: 5px;
+}
+.a3-arrow {
+  width: 0.62em;
+  height: 0.62em;
+  flex: none;
+}
+
+/* The way back in an eyebrow line: same idea, 44px to tap, no change in rhythm. */
+.a3-body .a3-eyebrow > a {
+  display: inline-block;
+  padding-block: 14px;
+  margin-block: -14px;
+}
+/* A heading that is a link gets a 44px tap target without changing the rhythm. */
+.a3-body :is(h2, h3).a3-display > a:only-child {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+
+/* ---------- discs ---------- */
+
+.a3-disc {
+  display: block;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+.a3-disc--yellow {
+  background: var(--a3-yellow);
+}
+.a3-disc--blue {
+  background: var(--a3-blue);
+}
+.a3-disc--red {
+  background: var(--a3-red);
+}
+.a3-disc--ink {
+  background: var(--a3-ink);
+}
+.a3-disc--white {
+  background: var(--a3-white);
+}
+.a3-disc--ring {
+  background: transparent;
+  box-shadow: inset 0 0 0 0.18em var(--a3-ink);
+}
+.a3-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Small disc used as a bullet or a category marker. Sized in em. */
+.a3-dot {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  flex: none;
+}
+.a3-dot.a3-disc--ring {
+  box-shadow: inset 0 0 0 2px var(--a3-ink);
+}
+
+/* ---------- header ---------- */
+
+.a3-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.a3-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-family: var(--a3-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+.a3-logo-discs {
+  display: flex;
+}
+.a3-logo-discs i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.a3-logo-discs i + i {
+  margin-left: -8px;
+}
+.a3-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.2vw, 28px);
+  font-weight: 600;
+  font-size: 16px;
+}
+.a3-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.a3-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- section page header (inside a band or on the ground) ---------- */
+
+.a3-pagehead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  position: relative;
+  z-index: 1;
+}
+.a3-pagehead .a3-title {
+  max-width: 14ch;
+}
+.a3-pagehead--wide .a3-title {
+  max-width: 20ch;
+}
+.a3-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+/* A pair or trio of discs that bleeds off the right edge of a band. Decorative. */
+.a3-bleed {
+  position: absolute;
+  z-index: 0;
+  right: calc(var(--a3-pad) * -1);
+  top: 50%;
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  transform: translate(32%, -50%);
+  pointer-events: none;
+}
+.a3-bleed > * {
+  width: clamp(150px, 19vw, 240px);
+}
+.a3-rel {
+  position: relative;
+}
+/* Variant that hangs from the top edge of the band instead of sitting mid-height. */
+.a3-bleed--top {
+  top: 0;
+  transform: translate(32%, -34%);
+}
+/* Keep copy clear of the discs while they sit beside it. */
+@media (min-width: 901px) {
+  .a3-has-bleed > :not(.a3-bleed) {
+    max-width: calc(100% - min(26vw, 320px));
+  }
+}
+@media (max-width: 900px) {
+  .a3-bleed,
+  .a3-bleed--top {
+    top: auto;
+    bottom: -8%;
+    transform: translate(38%, 0);
+  }
+  .a3-bleed > * {
+    width: 132px;
+  }
+  .a3-has-bleed {
+    padding-bottom: calc(var(--a3-band-y) + 84px) !important;
+  }
+}
+
+/* ---------- rows (talks, posts, conferences) ---------- */
+
+.a3-rows > li {
+  border-top: 2px solid var(--a3-rule);
+}
+.a3-rows > li:last-child {
+  border-bottom: 2px solid var(--a3-rule);
+}
+.a3-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: 18px 0;
+}
+.a3-row-n {
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-size: var(--a3-size-head);
+  line-height: 1.12;
+  font-variant-numeric: tabular-nums;
+}
+.a3-band--blue .a3-row-n {
+  color: var(--a3-yellow);
+}
+.a3-row-meta {
+  font-size: 16px;
+  color: var(--a3-muted);
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .a3-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .a3-row-meta {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* ---------- year discs ---------- */
+
+.a3-years {
+  /* Diameter = k * sqrt(appearances), so area tracks the count. k follows the viewport. */
+  --a3-year-k: clamp(13px, 1.5vw, 19px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px clamp(4px, 1vw, 14px);
+}
+.a3-years--large {
+  --a3-year-k: clamp(13px, 1.85vw, 23px);
+}
+.a3-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--a3-muted);
+  font-variant-numeric: tabular-nums;
+}
+.a3-year > span:first-child {
+  width: calc(var(--s) * var(--a3-year-k));
+  height: calc(var(--s) * var(--a3-year-k));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--a3-ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ---------- media ---------- */
+
+.a3-embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  background: var(--a3-ink);
+}
+.a3-embed--audio {
+  aspect-ratio: auto;
+  height: 166px;
+  /* A quiet slot while the player loads, so the page never shows an unexplained gap. */
+  background: rgba(17, 17, 17, 0.06);
+}
+
+/* ---------- tags ---------- */
+
+.a3-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: var(--a3-size-small);
+  color: var(--a3-muted);
+}
+
+/* ---------- prose (rendered markdown) ---------- */
+
+.a3-prose {
+  font-size: clamp(18px, 1.45vw, 19.5px);
+  line-height: 1.62;
+}
+.a3-prose > * + * {
+  margin-top: 1.1em;
+}
+.a3-prose h2 {
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-stretch: var(--a3-display-stretch);
+  font-size: var(--a3-size-sub);
+  line-height: 1.06;
+  letter-spacing: calc(var(--a3-display-tracking) * 0.75);
+  margin-top: 2.2em;
+  text-wrap: balance;
+}
+.a3-prose h3 {
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-size: var(--a3-size-head);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 1.8em;
+}
+.a3-prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.a3-prose a:hover {
+  text-decoration-thickness: 3px;
+}
+.a3-prose strong {
+  font-weight: 650;
+}
+.a3-prose ul,
+.a3-prose ol {
+  display: grid;
+  gap: 0.45em;
+}
+.a3-prose ul > li {
+  position: relative;
+  padding-left: 1.5em;
+}
+.a3-prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0.1em;
+  top: 0.52em;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--a3-ink);
+}
+.a3-prose ol {
+  counter-reset: a3-ol;
+}
+.a3-prose ol > li {
+  counter-increment: a3-ol;
+  position: relative;
+  padding-left: 2em;
+}
+.a3-prose ol > li::before {
+  content: counter(a3-ol) '.';
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.a3-prose li > p + p {
+  margin-top: 0.6em;
+}
+.a3-prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.a3-prose iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--a3-ink);
+}
+.a3-prose code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  background: rgba(17, 17, 17, 0.08);
+}
+.a3-prose pre {
+  overflow-x: auto;
+  padding: 18px 20px;
+  background: var(--a3-ink);
+  color: var(--a3-ground);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.a3-prose pre code {
+  padding: 0;
+  background: none;
+}
+.a3-prose blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-stretch: var(--a3-display-stretch);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.16;
+  letter-spacing: calc(var(--a3-display-tracking) * 0.6);
+  text-wrap: balance;
+}
+.a3-prose blockquote em {
+  font-style: normal;
+}
+.a3-prose hr {
+  border: 0;
+  border-top: 2px solid var(--a3-ink);
+}
+
+/* Plain reading column for talks and projects. */
+.a3-measure {
+  max-width: 660px;
+}
+
+/* ---------- ground sections and the margin-column layout ---------- */
+
+.a3-section {
+  padding-top: var(--a3-band-y);
+  padding-bottom: var(--a3-band-y);
+}
+.a3-section--tight {
+  padding-top: 0;
+}
+
+/* Label in a left margin column, content to its right. Stacks on small screens. */
+.a3-two {
+  display: grid;
+  grid-template-columns: var(--a3-margin) minmax(0, 1fr);
+  column-gap: var(--a3-gap);
+  row-gap: 20px;
+  align-items: start;
+}
+.a3-two + .a3-two {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.a3-two > :first-child {
+  position: sticky;
+  top: 24px;
+}
+@media (max-width: 1000px) {
+  .a3-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a3-two > :first-child {
+    position: static;
+  }
+}
+
+.a3-meta {
+  display: grid;
+  gap: 14px;
+  font-size: 16px;
+}
+.a3-meta dt {
+  font-size: var(--a3-size-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.a3-meta dd {
+  margin: 2px 0 0;
+}
+
+/* Subtitle line under a long title. */
+.a3-subtitle {
+  display: block;
+  margin-top: 0.5em;
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-stretch: var(--a3-display-stretch);
+  font-size: var(--a3-size-head);
+  line-height: 1.15;
+  letter-spacing: calc(var(--a3-display-tracking) * 0.6);
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+/* Solid pill button. Used sparingly: filters and the primary action on detail pages. */
+.a3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+a.a3-pill:hover,
+.a3-pill:hover {
+  text-decoration: none;
+  background: var(--a3-ink);
+  border-color: var(--a3-ink);
+  color: var(--a3-white);
+}
+.a3-pill[aria-pressed='true'] {
+  background: var(--a3-ink);
+  border-color: var(--a3-ink);
+  color: var(--a3-white);
+}
+.a3-band--blue .a3-pill:hover {
+  background: var(--a3-white);
+  border-color: var(--a3-white);
+  color: var(--a3-ink);
+}
+.a3-pill .a3-count {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* Picture with a coloured disc tucked behind its top-right corner. */
+.a3-art {
+  position: relative;
+  display: block;
+  padding: 7% 7% 0 0;
+}
+.a3-art > .a3-disc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36%;
+}
+.a3-art > img,
+.a3-art > svg,
+.a3-art > picture > img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--a3-ink);
+}
+.a3-art--contain > img {
+  object-fit: contain;
+}
+
+/* Numbered disc used for steps and section numbers. */
+.a3-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--a3-yellow);
+  color: var(--a3-ink);
+  font-family: var(--a3-display);
+  font-weight: var(--a3-display-weight);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+@media (max-width: 860px) {
+  .a3-step {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+}
+
+/* ---------- the post: margin column, measure, breakouts ---------- */
+
+.a3-post {
+  --a3-step: 56px;
+  display: grid;
+  grid-template-columns:
+    [margin-start] var(--a3-margin) [margin-end body-start] minmax(0, 660px)
+    [body-end] minmax(0, 1fr) [rest-end];
+  column-gap: var(--a3-gap);
+  counter-reset: a3-sec a3-fig;
+}
+.a3-post > * {
+  grid-column: body-start / body-end;
+  min-width: 0;
+}
+.a3-post > h2 {
+  position: relative;
+  counter-increment: a3-sec;
+  scroll-margin-top: 24px;
+}
+.a3-post > h2::before {
+  content: counter(a3-sec, decimal-leading-zero);
+  position: absolute;
+  left: calc((var(--a3-margin) + var(--a3-gap)) * -1);
+  top: -0.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--a3-step);
+  height: var(--a3-step);
+  border-radius: 50%;
+  background: var(--a3-yellow);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+/* Figures: caption in the margin column, picture wider than the measure. */
+.a3-post > figure,
+.a3-post > p:has(> img:only-child) {
+  grid-column: margin-start / rest-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  margin-top: 2em;
+  margin-bottom: 0.9em;
+}
+.a3-post > figure > img,
+.a3-post > p:has(> img:only-child) > img {
+  grid-column: body-start / rest-end;
+  grid-row: 1;
+}
+.a3-post > figure > figcaption {
+  grid-column: margin-start / margin-end;
+  grid-row: 1;
+  padding-top: 10px;
+  border-top: 2px solid var(--a3-ink);
+  font-size: var(--a3-size-small);
+  line-height: 1.4;
+}
+.a3-post > figure > figcaption b {
+  display: block;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Pull quotes: display type, wider than the measure, a red disc in the margin. */
+.a3-post > blockquote {
+  position: relative;
+  grid-column: body-start / rest-end;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  max-width: 24ch;
+}
+.a3-post > blockquote::before {
+  content: '';
+  position: absolute;
+  left: calc((var(--a3-margin) + var(--a3-gap)) * -1);
+  top: 0.1em;
+  width: var(--a3-step);
+  height: var(--a3-step);
+  border-radius: 50%;
+  background: var(--a3-red);
+}
+@media (max-width: 1000px) {
+  .a3-post {
+    --a3-step: 44px;
+    grid-template-columns: [margin-start body-start] minmax(0, 660px) [margin-end body-end rest-end];
+  }
+  .a3-post > h2 {
+    padding-top: calc(var(--a3-step) + 14px);
+  }
+  .a3-post > h2::before,
+  .a3-post > blockquote::before {
+    left: 0;
+    top: 0;
+    font-size: 17px;
+  }
+  .a3-post > blockquote {
+    padding-top: calc(var(--a3-step) + 14px);
+  }
+  .a3-post > figure > img {
+    grid-row: 1;
+  }
+  .a3-post > figure > figcaption {
+    grid-row: 2;
+    margin-top: 10px;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* ---------- review aid: display face switch. Delete this block with FontReview.astro. ---------- */
+
+html[data-a3-font='archivo'] .a3-body {
+  --a3-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --a3-display-weight: 640;
+  --a3-display-tracking: -0.035em;
+  --a3-display-stretch: 108%;
+  --a3-size-name: clamp(44px, 11vw, 140px);
+}
+html[data-a3-font='geist'] .a3-body {
+  --a3-display: 'Geist Sans', 'Helvetica Neue', Arial, sans-serif;
+  --a3-display-weight: 600;
+  --a3-display-tracking: -0.05em;
+  --a3-size-name: clamp(46px, 11.9vw, 152px);
+}
+.a3-review {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  max-width: calc(100vw - 24px);
+  padding: 4px 6px 4px 12px;
+  border-radius: 999px;
+  background: var(--a3-ink);
+  color: var(--a3-white);
+  font-size: 12px;
+  line-height: 1.2;
+}
+.a3-review-label {
+  opacity: 0.75;
+  margin-right: 4px;
+}
+.a3-review a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.a3-review a[aria-current='true'] {
+  background: var(--a3-yellow);
+  color: var(--a3-ink);
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .a3-review-label span {
+    display: none;
+  }
+  .a3-review a {
+    min-height: 44px;
+  }
+}
+@media print {
+  .a3-review {
+    display: none;
+  }
+}

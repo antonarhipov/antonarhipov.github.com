@@ -1,0 +1,20 @@
+---
+import Layout from '@/designs/b4/Layout.astro';
+import Hero from '@/designs/b4/Hero.astro';
+import Code from '@/designs/b4/Code.astro';
+import Vars from '@/designs/b4/Vars.astro';
+import { SITE_LABEL } from '@/designs/b4/config';
+import { musicProgram } from '@/designs/b4/programs';
+import { music, sections } from '@/designs/shared/site';
+
+const { lines, vars } = musicProgram();
+---
+<Layout title={sections.music.label} description={sections.music.lede.slice(0, 155)} file="Music.kt" crumbs={[SITE_LABEL, 'Music.kt', 'main()']} stateful>
+  <Hero title={sections.music.title} lede={sections.music.lede}>
+    <div class="b4-hero-links">
+      <a href={music.soundcloudProfile} target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+    </div>
+  </Hero>
+  <Code file="Music.kt" lines={lines} />
+  <Vars slot="vars" vars={vars} />
+</Layout>

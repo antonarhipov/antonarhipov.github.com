@@ -1,0 +1,109 @@
+---
+import Layout from '@/designs/a3/Layout.astro';
+import Arrow from '@/designs/a3/components/Arrow.astro';
+import { sections, music, soundcloudEmbed, youtubeEmbed } from '@/designs/shared/site';
+
+const gearDiscs = ['yellow', 'blue', 'red', 'ink'];
+---
+<Layout title={sections.music.label} description={sections.music.lede} section="music">
+  <section class="a3-band a3-band--red">
+    <div class="a3-wrap a3-rel a3-has-bleed">
+      <div class="a3-pagehead">
+        <p class="a3-eyebrow">{sections.music.label}</p>
+        <h1 class="a3-display a3-title">{sections.music.title}</h1>
+        <p class="a3-lede a3-musiclede">{sections.music.lede}</p>
+      </div>
+      <div class="a3-bleed a3-bleed--top" aria-hidden="true">
+        <span class="a3-disc a3-disc--yellow a3-multiply"></span>
+        <span class="a3-disc a3-disc--ink"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="a3-wrap a3-section">
+    <section class="a3-two" aria-labelledby="a3-video">
+      <h2 id="a3-video" class="a3-display a3-sub">Video</h2>
+      <iframe
+        class="a3-embed"
+        src={youtubeEmbed(music.videoId)}
+        title="Anton Arhipov playing a hardware synth set, on YouTube"
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </section>
+
+    <section class="a3-two" aria-labelledby="a3-tracks">
+      <h2 id="a3-tracks" class="a3-display a3-sub">Tracks</h2>
+      <ol class="a3-tracks">
+        {music.tracks.map((track, i) => (
+          <li>
+            <p class="a3-trackhead">
+              <span class="a3-step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <a class="a3-display a3-head" href={track.url} target="_blank" rel="noopener noreferrer">{track.title} <Arrow /></a>
+            </p>
+            <iframe
+              class="a3-embed a3-embed--audio"
+              src={soundcloudEmbed(track.id)}
+              title={`${track.title}, SoundCloud player`}
+              loading="lazy"
+              scrolling="no"
+              allow="autoplay"></iframe>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="a3-two" aria-labelledby="a3-gear">
+      <h2 id="a3-gear" class="a3-display a3-sub">Gear</h2>
+      <ul class="a3-gear">
+        {music.gear.map((item, i) => (
+          <li><span class={`a3-dot a3-disc--${gearDiscs[i % gearDiscs.length]}`} aria-hidden="true"></span>{item}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .a3-musiclede {
+    max-width: 62ch;
+  }
+  .a3-tracks {
+    display: grid;
+    gap: 36px;
+  }
+  .a3-trackhead {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .a3-trackhead a {
+    padding: 10px 0;
+  }
+  .a3-trackhead a :global(.a3-arrow) {
+    margin-left: 0.2em;
+  }
+  .a3-gear {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    column-gap: var(--a3-gap);
+    border-top: 2px solid var(--a3-ink);
+  }
+  .a3-gear li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    border-bottom: 2px solid var(--a3-ink);
+    font-family: var(--a3-display);
+    font-weight: var(--a3-display-weight);
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .a3-gear .a3-dot {
+    width: 18px;
+    height: 18px;
+  }
+</style>

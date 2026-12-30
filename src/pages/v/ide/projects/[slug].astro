@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import { hasCover, previewIsCover } from '@/designs/shared/covers';
+import { render } from 'astro:content';
+import { getProjects, sections, type Project } from '@/designs/shared/site';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import Preview from '@/designs/ide/Preview.astro';
+import Prose from '@/designs/ide/Prose.astro';
+import { getModel, slug } from '@/designs/ide/model';
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const model = await getModel();
+const file = model.projectFile(project.id, project.data.category);
+const { Content } = await render(project);
+const siblings = model.projects.filter((p) => p.data.category === project.data.category && p.id !== project.id);
+---
+<IdeLayout
+  title={project.data.title}
+  description={project.data.description}
+  file={file}
+  signature={`projects/${slug(project.data.category)}/${file.name}`}
+>
+  <Preview meta={[project.data.category]} title={project.data.title} lede={project.data.description} tags={project.data.tags}>
+    <Fragment slot="actions">
+      {project.data.url && <a class="ide-btn" href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>}
+    </Fragment>
+    <div class="ide-prose">
+      <figure class="ide-md-shot">
+        {previewIsCover(project) ? (
+          <ProjectCover project={project} theme="ide" alt={project.data.previewAlt} />
+        ) : (
+          <Image src={project.data.preview} alt={project.data.previewAlt} widths={[640, 960, 1280]} sizes="(min-width: 800px) 660px, 100vw" />
+        )}
+      </figure>
+    </div>
+    <Prose><Content /></Prose>
+  </Preview>
+
+  <Fragment slot="docs">
+    {hasCover(project) && !previewIsCover(project) && <ProjectCover project={project} theme="ide" class="ide-doc-img" alt={project.data.cardPreview?.alt ?? ''} />}
+    <p class="ide-doc-title">{project.data.title}</p>
+    <p class="ide-doc-p">{project.data.description}</p>
+    {
+      project.data.url && (
+        <div class="ide-doc-actions">
+          <a class="ide-btn" href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>
+        </div>
+      )
+    }
+    <div class="ide-doc-rows">
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">category</span>
+        <span>{project.data.category}</span>
+      </div>
+      {
+        project.data.tags.length > 0 && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">tags</span>
+            <span>{project.data.tags.join(', ')}</span>
+          </div>
+        )
+      }
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">in</span>
+        <span><a href={model.files.projects.href}>{sections.projects.title}</a></span>
+      </div>
+      {
+        siblings.length > 0 && (
+          <div class="ide-doc-row">
+            <span class="ide-doc-k">more</span>
+            <ul class="ide-doc-list">
+              {siblings.map((p) => <li><a href={model.projectFile(p.id, p.data.category).href}>{p.data.title}</a></li>)}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </Fragment>
+</IdeLayout>

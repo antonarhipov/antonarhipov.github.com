@@ -1,0 +1,62 @@
+---
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import { sections, music, soundcloudEmbed, youtubeEmbed } from '@/designs/shared/site';
+
+const section = sections.music;
+---
+
+<Layout title={section.label} description={section.lede}>
+  <PageHead crumbs={[{ label: section.label }]} title={section.title}>
+    <p slot="lede" class="d1-lede" style="max-width: 68ch">{section.lede}</p>
+  </PageHead>
+
+  <div class="d1-sections">
+    <section class="d1-split" aria-labelledby="d1-video">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-video">Video</h2></div>
+      <div class="d1-split__body">
+        <iframe
+          class="d1-embed"
+          src={youtubeEmbed(music.videoId)}
+          title={`${section.title}: video on YouTube`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="d1-split" aria-labelledby="d1-tracks">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-tracks">Tracks · {music.tracks.length}</h2></div>
+      <div class="d1-split__body">
+        <ul class="d1-rows">
+          {music.tracks.map((track) => (
+            <li class="d1-track">
+              <div class="d1-row">
+                <div class="d1-row__main">
+                  <h3 class="d1-row__title">
+                    <a href={track.url} target="_blank" rel="noopener noreferrer">{track.title} ↗</a>
+                  </h3>
+                  <p class="d1-row__meta">SoundCloud</p>
+                </div>
+              </div>
+              <iframe class="d1-sc" src={soundcloudEmbed(track.id)} title={`${track.title}: SoundCloud player`} loading="lazy" allow="autoplay"></iframe>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="d1-split" aria-labelledby="d1-gear">
+      <div class="d1-split__label"><h2 class="d1-label" id="d1-gear">Gear · {music.gear.length}</h2></div>
+      <div class="d1-split__body">
+        <ul class="d1-rows d1-rows--cols">
+          {music.gear.map((item) => (
+            <li class="d1-row d1-row--sm"><p class="d1-row__title">{item}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Layout>

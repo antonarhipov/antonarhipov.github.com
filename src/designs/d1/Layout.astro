@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import './styles.css';
+import { person, nav, socials } from '@/designs/shared/site';
+import { link } from './config';
+import VersionBar from '@/designs/shared/VersionBar.astro';
+
+interface Props {
+  /** Page name for the tab title. Omit on the home page. */
+  title?: string;
+  description?: string;
+}
+
+const { title, description = `${person.role}. ${person.tagline}` } = Astro.props;
+const pageTitle = title ? `${title} · ${person.name}` : `${person.name} · Developer Advocate`;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isCurrent = (sectionPath: string) => path.startsWith(link(sectionPath));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" class="d1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="d1-skip" href="#content">Skip to content</a>
+    <VersionBar current="d1" />
+    <div class="d1-wrap">
+      <header class="d1-header">
+        <a class="d1-brand" href={link('/')} aria-current={path === link('/') ? 'page' : undefined}>{person.name}</a>
+        <nav class="d1-nav" aria-label="Sections">
+          {nav.map((item) => (
+            <a href={link(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      <main class="d1-main" id="content">
+        <slot />
+      </main>
+
+      <footer class="d1-footer">
+        <span class="d1-footer__note">© {year} {person.name} · {person.footerNote}</span>
+        <nav class="d1-footer__links" aria-label="Elsewhere">
+          {socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+          ))}
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

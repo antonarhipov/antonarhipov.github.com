@@ -1,0 +1,75 @@
+---
+import ProjectCover from '@/designs/shared/ProjectCover.astro';
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Row from '@/designs/d1/components/Row.astro';
+import { link } from '@/designs/d1/config';
+import { sections, getProjects, groupProjects } from '@/designs/shared/site';
+
+const projects = await getProjects();
+const categories = groupProjects(projects);
+const section = sections.projects;
+---
+
+<Layout title={section.label} description={section.lede}>
+  <PageHead crumbs={[{ label: section.label }]} title={section.title}>
+    <p slot="lede" class="d1-lede">
+      {section.lede} Check out my <a href={section.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a> for even more things I’ve built.
+    </p>
+  </PageHead>
+
+  <section class="d1-index" aria-label="Projects">
+    <div data-d1-filters hidden>
+      <div class="d1-chips" role="group" aria-label="Filter projects by category">
+        <button type="button" class="d1-chip" data-d1-filter="" aria-pressed="true" aria-controls="d1-projects">
+          All <span class="d1-chip__n">{projects.length}</span>
+        </button>
+        {categories.map((category) => (
+          <button type="button" class="d1-chip" data-d1-filter={category.name} aria-pressed="false" aria-controls="d1-projects">
+            {category.name} <span class="d1-chip__n">{category.projects.length}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="d1-group">
+      <div class="d1-group__head">
+        <h2 class="d1-label" data-d1-count role="status" aria-live="polite" aria-atomic="true">Projects · {projects.length}</h2>
+      </div>
+      <ul class="d1-rows" id="d1-projects">
+        {projects.map((project) => (
+          <Row href={link(`/projects/${project.id}/`)} title={project.data.title} size="lg" data-d1-category={project.data.category}>
+            <p class="d1-row__sum">{project.data.description}</p>
+            <p class="d1-row__meta">{[project.data.category, project.data.tags.join(', ')].filter(Boolean).join(' · ')}</p>
+            <ProjectCover slot="thumb" class="d1-row__thumb" project={project} theme="d1" variant="art" />
+          </Row>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('[data-d1-filters]');
+  if (controls) {
+    const chips = controls.querySelectorAll<HTMLButtonElement>('[data-d1-filter]');
+    const rows = document.querySelectorAll<HTMLElement>('[data-d1-category]');
+    const count = document.querySelector<HTMLElement>('[data-d1-count]');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const category = chip.dataset.d1Filter ?? '';
+        let visible = 0;
+        rows.forEach((row) => {
+          const match = !category || row.dataset.d1Category === category;
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+        if (count) count.textContent = `${category || 'Projects'} · ${visible}`;
+      });
+    });
+
+    controls.hidden = false;
+  }
+</script>

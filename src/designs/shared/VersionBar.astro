@@ -1,0 +1,139 @@
+---
+/**
+ * Preview bar shown above every page while the design versions are compared: on the current
+ * site (src/layouts/BaseLayout.astro) and on every page under /v/<id>/. It links to the same
+ * page in the other versions. Not part of any design: it uses its own colours and the system
+ * font, and takes --vs-h of height at the top of the page.
+ *
+ * To remove: delete this file and its two lines (import and <VersionBar />) in each layout.
+ */
+import { getPosts, getProjects, getTalks } from './site';
+import { currentSite, versions, type VersionId } from './versions';
+
+interface Props {
+  current: VersionId;
+}
+const { current } = Astro.props;
+const targets = [{ ...currentSite, base: '' }, ...versions.map((v) => ({ ...v, base: `/v/${v.id}` }))];
+const here = targets.find((t) => t.id === current)!;
+
+// The current site and every version have the same pages, so the rest of the path carries
+// over as is. Anything else (the 404 page) falls back to each version's home page.
+let rest = Astro.url.pathname.slice(here.base.length) || '/';
+if (!rest.endsWith('/')) rest += '/';
+const pages = new Set([
+  '/',
+  '/blog/',
+  '/talks/',
+  '/projects/',
+  '/music/',
+  '/art/',
+  ...(await getPosts()).map((p) => `/blog/${p.id}/`),
+  ...(await getTalks()).map((t) => `/talks/${t.id}/`),
+  ...(await getProjects()).map((p) => `/projects/${p.id}/`),
+]);
+if (!pages.has(rest)) rest = '/';
+---
+<nav class="vsw" aria-label="Design versions">
+  <span class="vsw-label">Design preview</span>
+  <ul class="vsw-list">
+    {targets.map((t) => (
+      <li>
+        {/* Full page load: the versions are separate sites as far as scripts and styles go. */}
+        <a href={`${t.base}${rest}`} aria-current={t.id === current ? 'true' : undefined} data-astro-reload>{t.name}</a>
+      </li>
+    ))}
+  </ul>
+  <a class="vsw-all" href="/v/" data-astro-reload>All versions</a>
+</nav>
+{/* On a narrow screen the row scrolls sideways: start it at the current version. */}
+<script is:inline data-astro-rerun>
+  (() => {
+    const bar = document.querySelector('.vsw');
+    const now = bar && bar.querySelector('[aria-current]');
+    if (now && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = now.offsetLeft - 8;
+  })();
+</script>
+
+<style is:global>
+  :root {
+    --vs-h: 36px;
+  }
+  .vsw {
+    box-sizing: border-box;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--vs-h);
+    margin: 0;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: #111113;
+    color: #a9a9b2;
+    font: 500 12px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    letter-spacing: 0;
+    white-space: nowrap;
+    z-index: 40;
+  }
+  .vsw::-webkit-scrollbar {
+    display: none;
+  }
+  .vsw-label {
+    flex: none;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .vsw-list {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vsw a {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 13px;
+    color: #e9e9ee;
+    text-decoration: none;
+  }
+  .vsw a:hover {
+    background: #2a2a30;
+  }
+  .vsw a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+  }
+  .vsw a[aria-current] {
+    background: #f4f4f6;
+    color: #111113;
+  }
+  .vsw-all {
+    flex: none;
+    margin-left: auto;
+    color: #a9a9b2 !important;
+  }
+  @media (max-width: 640px) {
+    .vsw {
+      gap: 6px;
+      padding: 0 6px;
+    }
+    .vsw-label {
+      display: none;
+    }
+    .vsw a {
+      height: 30px;
+      border-radius: 15px;
+    }
+  }
+  @media print {
+    .vsw {
+      display: none;
+    }
+  }
+</style>

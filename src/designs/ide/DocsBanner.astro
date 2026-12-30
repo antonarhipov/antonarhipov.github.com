@@ -1,0 +1,11 @@
+---
+// Editor notification, shown while the Documentation window is not on screen:
+// source files carry the content as code, the Documentation window carries it as plain text.
+import Icon from './Icon.astro';
+---
+<div class="ide-banner" role="note">
+  <Icon name="doc" size={16} />
+  <span class="ide-banner-long">This file is also available as plain text.</span>
+  <span class="ide-banner-short">Plain text version:</span>
+  <a class="ide-link" href="#ide-docs" data-open-docs>Open Documentation</a>
+</div>

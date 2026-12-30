@@ -1,0 +1,160 @@
+---
+import Layout from '@/designs/a3/Layout.astro';
+import Arrow from '@/designs/a3/components/Arrow.astro';
+import Flower from '@/designs/a3/components/Flower.astro';
+import { sections, art, youtubeEmbed } from '@/designs/shared/site';
+
+const toolDiscs = ['ink', 'blue', 'yellow', 'red'];
+---
+<Layout title={sections.art.label} description={sections.art.lede} section="art">
+  <section class="a3-band a3-band--red">
+    <div class="a3-wrap a3-arthead">
+      <div class="a3-pagehead">
+        <p class="a3-eyebrow">{sections.art.label}</p>
+        <h1 class="a3-display a3-title">{sections.art.title}</h1>
+        <p class="a3-lede">
+          {sections.art.lede} You can follow my work on
+          <a class="a3-inline" href={art.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>.
+        </p>
+      </div>
+      <Flower class="a3-artflower" />
+    </div>
+  </section>
+
+  <div class="a3-wrap a3-section">
+    <section class="a3-two" aria-labelledby="a3-made">
+      <h2 id="a3-made" class="a3-display a3-sub">How It’s Made</h2>
+      <div class="a3-stack" style="gap: clamp(32px, 4vw, 48px)">
+        <ol class="a3-steps">
+          {art.howItsMade.map((text, i) => (
+            <li>
+              <span class="a3-step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <iframe
+          class="a3-embed"
+          src={youtubeEmbed(art.videoId)}
+          title="Drawing a compass geometry piece, on YouTube"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="a3-two" aria-labelledby="a3-tools">
+      <h2 id="a3-tools" class="a3-display a3-sub">Tools</h2>
+      <ul class="a3-toollist">
+        {art.tools.map((tool, i) => (
+          <li><span class={`a3-dot a3-disc--${toolDiscs[i % toolDiscs.length]}`} aria-hidden="true"></span>{tool}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="a3-two" aria-labelledby="a3-insta">
+      <h2 id="a3-insta" class="a3-display a3-sub">Instagram</h2>
+      <div class="a3-insta">
+        <span class="a3-insta-discs" aria-hidden="true">
+          <span class="a3-disc a3-disc--yellow a3-multiply"></span>
+          <span class="a3-disc a3-disc--red a3-multiply"></span>
+        </span>
+        <div class="a3-stack" style="gap: 4px">
+          <a class="a3-display a3-sub" href={art.instagramUrl} target="_blank" rel="noopener noreferrer">{art.instagramHandle} <Arrow /></a>
+          <a class="a3-action" href={art.instagramPost} target="_blank" rel="noopener noreferrer">See a finished piece <Arrow /></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .a3-arthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    align-items: center;
+    gap: 32px 48px;
+  }
+  .a3-arthead :global(.a3-artflower) {
+    width: 100%;
+    height: auto;
+    margin-right: -60px;
+    justify-self: end;
+    transform: translateX(60px);
+  }
+  .a3-inline {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .a3-steps {
+    display: grid;
+    gap: 28px;
+    max-width: 720px;
+  }
+  .a3-steps li {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    font-size: clamp(18px, 1.45vw, 19.5px);
+    line-height: 1.62;
+  }
+  .a3-toollist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    column-gap: var(--a3-gap);
+    border-top: 2px solid var(--a3-ink);
+  }
+  .a3-toollist li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    border-bottom: 2px solid var(--a3-ink);
+    font-family: var(--a3-display);
+    font-weight: var(--a3-display-weight);
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .a3-toollist .a3-dot {
+    width: 18px;
+    height: 18px;
+  }
+  .a3-insta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+  }
+  .a3-insta-discs {
+    display: flex;
+  }
+  .a3-insta-discs .a3-disc {
+    width: 88px;
+  }
+  .a3-insta-discs .a3-disc + .a3-disc {
+    margin-left: -32px;
+  }
+  .a3-insta a.a3-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 48px;
+  }
+  @media (max-width: 860px) {
+    .a3-arthead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .a3-arthead :global(.a3-artflower) {
+      width: 240px;
+      margin: 0 0 -120px;
+      transform: translateX(40px);
+    }
+    .a3-steps li {
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/designs/a3/Layout.astro';
+import Arrow from '@/designs/a3/components/Arrow.astro';
+import { link } from '@/designs/a3/config';
+import { sections, getTalks } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const talks = await getTalks();
+  return talks.map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
+}
+
+const { talk } = Astro.props;
+const { Content } = await render(talk);
+const subtitle = talk.data.title.slice(talk.shortTitle.length).replace(/^[\s:–-]+/, '');
+---
+<Layout title={talk.shortTitle} description={talk.data.summary} section="talks">
+  <article>
+    <header class="a3-band a3-band--blue">
+      <div class="a3-wrap">
+        <div class="a3-pagehead a3-pagehead--wide">
+          <p class="a3-eyebrow">
+            <a href={link(sections.talks.path)}>{sections.talks.label}</a>
+            {talk.event && ` · ${talk.event}`}
+          </p>
+          <h1>
+            <span class="a3-display a3-title" style="display: block">{talk.shortTitle}</span>
+            {subtitle && <span class="a3-subtitle">{subtitle}</span>}
+          </h1>
+          {talk.data.summary && <p class="a3-lede">{talk.data.summary}</p>}
+          {(talk.data.videoUrl || talk.data.slidesUrl) && (
+            <p class="a3-headactions">
+              {talk.data.videoUrl && (
+                <a class="a3-pill" href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch <Arrow /></a>
+              )}
+              {talk.data.slidesUrl && (
+                <a class="a3-pill" href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides <Arrow /></a>
+              )}
+            </p>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="a3-wrap a3-section">
+      <div class="a3-two">
+        <dl class="a3-meta">
+          {talk.event && (
+            <div>
+              <dt>Recorded at</dt>
+              <dd>{talk.event}</dd>
+            </div>
+          )}
+          {talk.data.tags.length > 0 && (
+            <div>
+              <dt>Topics</dt>
+              <dd>
+                <ul class="a3-tags" style="display: grid; gap: 2px; font-size: 16px">
+                  {talk.data.tags.map((tag) => <li>#{tag}</li>)}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+        <div class="a3-prose a3-talkbody">
+          <Content />
+        </div>
+      </div>
+      <p class="a3-backrow">
+        <a class="a3-action" href={link(sections.talks.path)}>← All talks</a>
+      </p>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .a3-headactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .a3-talkbody {
+    max-width: 760px;
+  }
+  .a3-talkbody :global(> :first-child) {
+    margin-top: 0;
+  }
+  .a3-backrow {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 8px;
+    border-top: 2px solid var(--a3-ink);
+  }
+</style>

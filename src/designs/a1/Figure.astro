@@ -1,0 +1,177 @@
+---
+/**
+ * The compass figures. One construction (circles of a single radius), shown at different
+ * stages on different pages. Colours and stroke weights come from styles.css (.a1-fig *).
+ */
+import { centres, lens, petals, polar, ring, type Circle, type Pt } from './geometry';
+
+type Variant = 'mark' | 'seed' | 'second' | 'flower' | 'wave' | 'bloom' | 'step1' | 'step2' | 'step3';
+interface Props {
+  variant: Variant;
+  /** Caption shown under the figure. Omit for decorative use. */
+  caption?: string;
+  class?: string;
+}
+const { variant, caption, class: className } = Astro.props;
+
+type Line = { a: Pt; b: Pt; dashed?: boolean };
+type Label = { at: Pt; text: string };
+type Spec = {
+  box: [number, number];
+  alt: string;
+  guides?: Circle[]; // pencil construction lines
+  dashed?: Circle[]; // circles still to be drawn, or the bounding sweep
+  circles?: Circle[]; // inked circles
+  marked?: string[]; // petals filled with the highlight, outlined in ink
+  solid?: string[]; // petals filled with ink
+  open?: string[]; // petals outlined only
+  strokes?: string[]; // open ink paths
+  lines?: Line[];
+  dots?: Pt[];
+  labels?: Label[];
+};
+
+const at = (p: Pt, r: number): Circle => ({ cx: p.x, cy: p.y, r });
+
+function build(v: Variant): Spec {
+  if (v === 'mark') {
+    return { box: [28, 28], alt: '', circles: [{ cx: 10, cy: 14, r: 9 }, { cx: 18, cy: 14, r: 9 }] };
+  }
+
+  if (v === 'seed') {
+    // Seven circles of one radius. One petal inked, the radius marked.
+    const c = { x: 240, y: 240 };
+    const r = 100;
+    const rim = ring(c, r);
+    return {
+      box: [480, 480],
+      alt: 'Compass construction: seven circles of equal radius forming a six-petal rosette, with one petal filled in',
+      dashed: [at(c, 2 * r)],
+      circles: [at(c, r), ...rim.map((p) => at(p, r))],
+      marked: [lens(c, rim[5], r)],
+      lines: [{ a: c, b: rim[3], dashed: true }],
+      dots: [c, rim[3]],
+      labels: [{ at: { x: 186, y: 230 }, text: 'r' }],
+    };
+  }
+
+  if (v === 'second') {
+    // Two circles on a line, the second half hidden behind the first.
+    return {
+      box: [360, 190],
+      alt: 'Two circles standing on a line: one outlined, and a second, filled one half hidden behind it',
+      marked: ['M206 96a44 44 0 1 0 88 0a44 44 0 1 0 -88 0Z'],
+      circles: [{ cx: 170, cy: 86, r: 54 }],
+      lines: [
+        { a: { x: 20, y: 140 }, b: { x: 340, y: 140 } },
+        { a: { x: 170, y: 86 }, b: { x: 170, y: 32 }, dashed: true },
+      ],
+      dots: [{ x: 170, y: 86 }],
+    };
+  }
+
+  if (v === 'flower') {
+    // The six petals inside the first circle, all inked. The outer circles stay in pencil.
+    const c = { x: 240, y: 240 };
+    const r = 112;
+    const rim = ring(c, r);
+    return {
+      box: [480, 480],
+      alt: 'Compass construction: six petals inked inside one circle, with the six construction circles around it left in pencil',
+      guides: rim.map((p) => at(p, r)),
+      circles: [at(c, r)],
+      marked: petals(c, r, 1).map((p) => p.d),
+      dots: [c],
+    };
+  }
+
+  if (v === 'wave') {
+    // A waveform drawn from half circles of one radius.
+    const r = 60;
+    const y = 80;
+    const xs = [60, 180, 300, 420];
+    let d = `M0 ${y}`;
+    xs.forEach((x, i) => { d += `A${r} ${r} 0 0 ${i % 2 ? 0 : 1} ${x + r} ${y}`; });
+    return {
+      box: [480, 160],
+      alt: 'A waveform drawn with a compass: four half circles of equal radius alternating above and below a line',
+      guides: xs.map((x) => ({ cx: x, cy: y, r })),
+      marked: [`M240 ${y}A${r} ${r} 0 0 1 360 ${y}Z`],
+      strokes: [d],
+      lines: [{ a: { x: 0, y }, b: { x: 480, y }, dashed: true }],
+      dots: [0, 120, 240, 360, 480].map((x) => ({ x, y })),
+    };
+  }
+
+  if (v === 'bloom') {
+    // Nineteen circles of one radius inside a bounding sweep of three radii.
+    const c = { x: 260, y: 260 };
+    const r = 82;
+    const all = petals(c, r, 2);
+    return {
+      box: [520, 520],
+      alt: 'Compass construction: nineteen circles of equal radius inside one large circle, with the petals at the centre inked',
+      guides: centres(c, r, 2).map((p) => at(p, r)),
+      circles: [at(c, 3 * r)],
+      marked: all.filter((p) => p.reach < 0.6).map((p) => p.d),
+      solid: all.filter((p) => p.reach > 0.6 && p.reach < 1).map((p) => p.d),
+      open: all.filter((p) => p.reach >= 1 && p.reach < 1.6).map((p) => p.d),
+      dots: [c],
+    };
+  }
+
+  // The three steps of "How it's made", small.
+  const c = { x: 100, y: 100 };
+  const r = 40;
+  const rim = ring(c, r);
+  if (v === 'step1') {
+    return {
+      box: [200, 200],
+      alt: 'Step one: a first circle, then circles of the same radius drawn from points on its rim',
+      circles: [at(c, r), at(rim[5], r), at(rim[0], r)],
+      dashed: [rim[1], rim[2], rim[3], rim[4]].map((p) => at(p, r)),
+      lines: [{ a: c, b: rim[5], dashed: true }],
+      dots: [c, ...rim],
+    };
+  }
+  if (v === 'step2') {
+    return {
+      box: [200, 200],
+      alt: 'Step two: seven circles in pencil, with six petals traced between their intersections',
+      guides: [at(c, r), ...rim.map((p) => at(p, r))],
+      open: petals(c, r, 1).map((p) => p.d),
+      dots: [c, ...rim],
+    };
+  }
+  return {
+    box: [200, 200],
+    alt: 'Step three: the six petals inked inside one circle, the pencil lines erased',
+    circles: [at(c, r)],
+    marked: petals(c, r, 1).map((p) => p.d),
+  };
+}
+
+const spec = build(variant);
+const decorative = !spec.alt;
+---
+<figure class:list={['a1-fig', `a1-fig--${variant}`, className]}>
+  <svg
+    viewBox={`0 0 ${spec.box[0]} ${spec.box[1]}`}
+    role={decorative ? undefined : 'img'}
+    aria-label={decorative ? undefined : spec.alt}
+    aria-hidden={decorative ? 'true' : undefined}
+    fill="none"
+  >
+    {spec.guides?.map((c) => <circle class="a1-fig-guide" cx={c.cx} cy={c.cy} r={c.r} />)}
+    {spec.dashed?.map((c) => <circle class="a1-fig-dashed" cx={c.cx} cy={c.cy} r={c.r} />)}
+    {spec.marked?.map((d) => <path class="a1-fig-marked" d={d} />)}
+    {spec.solid?.map((d) => <path class="a1-fig-solid" d={d} />)}
+    {spec.open?.map((d) => <path class="a1-fig-open" d={d} />)}
+    {spec.circles?.map((c) => <circle class="a1-fig-circle" cx={c.cx} cy={c.cy} r={c.r} />)}
+    {spec.strokes?.map((d) => <path class="a1-fig-circle" d={d} />)}
+    {spec.lines?.map((l) => <line class={l.dashed ? 'a1-fig-dashed' : 'a1-fig-circle'} x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y} />)}
+    {spec.dots?.map((p) => <circle class="a1-fig-dot" cx={p.x} cy={p.y} r="3.5" />)}
+    {spec.labels?.map((l) => <text class="a1-fig-label" x={l.at.x} y={l.at.y}>{l.text}</text>)}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

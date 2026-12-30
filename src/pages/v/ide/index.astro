@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, person, photo, sections, socials, speaking } from '@/designs/shared/site';
+import Code from '@/designs/ide/Code.astro';
+import Icon from '@/designs/ide/Icon.astro';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import SpeakingChart from '@/designs/ide/SpeakingChart.astro';
+import { initialState, lineDecor } from '@/designs/ide/debugger';
+import { getModel } from '@/designs/ide/model';
+
+const model = await getModel();
+const { files, posts, talks, groups, debug, sources } = model;
+const decor = lineDecor(initialState(debug), debug, files.home.name);
+---
+<IdeLayout description={person.tagline} file={files.home} signature="fun main()">
+  <aside class="ide-quick" aria-label="Quick documentation">
+    <div class="ide-quick-top">
+      <Image src={photo} alt="" width={104} height={104} class="ide-quick-photo" />
+      <div class="ide-quick-id">
+        <code>val anton: DeveloperAdvocate</code>
+        <span class="ide-quick-name">{person.name}</span>
+        <span class="ide-quick-role">{person.role}</span>
+      </div>
+      <button type="button" class="ide-ibtn ide-ibtn-s ide-quick-close" data-act="quick-close" aria-label="Close quick documentation">
+        <Icon name="close" size={14} />
+      </button>
+    </div>
+    <p>{person.tagline}</p>
+    <div class="ide-quick-links">
+      <a class="ide-link" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+      <a class="ide-link" href={files.blog.href}>{sections.blog.label}</a>
+      <a class="ide-link" href={files.talks.href}>{sections.talks.label}</a>
+      <a class="ide-link" href={files.projects.href}>{sections.projects.label}</a>
+      <a class="ide-link" href="#ide-docs" data-open-docs>Docs</a>
+    </div>
+  </aside>
+  <Code source={sources.home} decor={decor} breakable={debug.exec} runLine={model.homeRunLine} />
+
+  <Fragment slot="docs">
+    <div class="ide-doc-hero" data-doc-row="anton">
+      <Image src={photo} alt={person.photoAlt} widths={[104, 208, 312]} sizes="104px" width={208} height={208} class="ide-doc-photo" />
+      <div class="ide-doc-id">
+        <h1 class="ide-doc-h1">{person.name}</h1>
+        <span class="ide-doc-role">{person.role}</span>
+        <div class="ide-grow"></div>
+        <a class="ide-btn" data-doc-row="invite" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel}</a>
+      </div>
+    </div>
+    <p class="ide-doc-lede">{person.tagline}</p>
+    <p class="ide-doc-p">{person.intro}</p>
+    <div class="ide-doc-rows">
+      <div class="ide-doc-row" data-doc-row="topics">
+        <span class="ide-doc-k">topics</span>
+        <ul class="ide-doc-list">{person.topics.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="ide-doc-row" data-doc-row="writing">
+        <span class="ide-doc-k">writing</span>
+        <ul class="ide-doc-list">
+          {
+            posts.map((p) => (
+              <li>
+                <a href={model.postFile(p.id).href}>{p.data.title}</a>
+                <span class="ide-doc-sub">{formatDate(p.data.date)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="ide-doc-row" data-doc-row="talks">
+        <span class="ide-doc-k">talks</span>
+        <ul class="ide-doc-list">
+          {
+            talks.map((t) => (
+              <li>
+                <a href={model.talkFile(t.id).href}>{t.shortTitle}</a>
+                {t.event && <span class="ide-doc-sub">{t.event}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="ide-doc-row" data-doc-row="projects">
+        <span class="ide-doc-k">projects</span>
+        <ul class="ide-doc-list is-roomy">
+          {
+            groups.map((g) => (
+              <li>
+                <span class="ide-doc-sub">{g.name}</span>
+                <span class="ide-doc-links">
+                  {g.projects.map((p) => <a href={model.projectFile(p.id, p.data.category).href}>{p.data.title}</a>)}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="ide-doc-row" data-doc-row="stage">
+        <span class="ide-doc-k">stage</span>
+        <div>
+          <a href={files.stage.href}>{speaking.appearances} appearances at {speaking.conferenceCount} conferences</a>
+          <SpeakingChart />
+        </div>
+      </div>
+      <div class="ide-doc-row" data-doc-row="offDuty">
+        <span class="ide-doc-k">offDuty</span>
+        <span class="ide-doc-links">
+          <a href={files.music.href}>{sections.music.title}</a>
+          <a href={files.art.href}>{sections.art.title}</a>
+        </span>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">links</span>
+        <span class="ide-doc-links">
+          {socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+        </span>
+      </div>
+    </div>
+  </Fragment>
+</IdeLayout>

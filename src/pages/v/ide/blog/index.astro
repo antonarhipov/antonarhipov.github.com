@@ -1,0 +1,30 @@
+---
+import { formatDate, sections } from '@/designs/shared/site';
+import Code from '@/designs/ide/Code.astro';
+import DocsBanner from '@/designs/ide/DocsBanner.astro';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import { getModel } from '@/designs/ide/model';
+
+const model = await getModel();
+const { files, posts, sources } = model;
+---
+<IdeLayout title={sections.blog.label} description={sections.blog.lede} file={files.blog} signature="Blog.posts()">
+  <DocsBanner />
+  <Code source={sources.blog} />
+
+  <Fragment slot="docs">
+    <h1 class="ide-doc-h1 ide-doc-pad">{sections.blog.title}</h1>
+    <p class="ide-doc-lede">{sections.blog.lede}</p>
+    <ul class="ide-doc-entries">
+      {
+        posts.map((p) => (
+          <li>
+            <a class="ide-doc-entry-title" href={model.postFile(p.id).href}>{p.data.title}</a>
+            <span class="ide-doc-sub">{[formatDate(p.data.date), ...p.data.tags].join(' · ')}</span>
+            <span class="ide-doc-desc">{p.data.description}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Fragment>
+</IdeLayout>

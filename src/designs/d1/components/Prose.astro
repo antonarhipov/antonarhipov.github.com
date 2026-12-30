@@ -1,0 +1,35 @@
+---
+/**
+ * Rendered markdown in the article grid. Done at build time, so it reads the same without JavaScript:
+ *  - `<p><img></p>` becomes a numbered figure whose caption (the alt text) sits in the margin;
+ *    very wide images break out to the full width.
+ *  - with `numbered`, each h2 gets its "02 / 04" marker for the margin.
+ */
+import { pad2 } from '../config';
+
+interface Props {
+  numbered?: boolean;
+}
+const { numbered = false } = Astro.props;
+
+let html = await Astro.slots.render('default');
+
+let fig = 0;
+html = html.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (_match: string, img: string) => {
+  fig += 1;
+  const alt = img.match(/\balt="([^"]*)"/)?.[1] ?? '';
+  const w = Number(img.match(/\bwidth="(\d+)"/)?.[1]);
+  const h = Number(img.match(/\bheight="(\d+)"/)?.[1]);
+  const wide = w > 0 && h > 0 && w / h > 2.2;
+  const caption = alt ? `<span>${alt}</span>` : '';
+  return `<figure class="d1-fig${wide ? ' d1-fig--wide' : ''}">${img}<figcaption><span class="d1-fig__n">Fig. ${fig}</span>${caption}</figcaption></figure>`;
+});
+
+if (numbered) {
+  const total = (html.match(/<h2\b/g) ?? []).length;
+  let n = 0;
+  html = html.replace(/<h2\b/g, () => `<h2 data-n="${pad2(++n)} / ${pad2(total)}"`);
+}
+---
+
+<div class="d1-prose" set:html={html} />

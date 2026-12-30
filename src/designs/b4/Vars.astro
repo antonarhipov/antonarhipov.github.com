@@ -1,0 +1,21 @@
+---
+/** The Variables panel of a file page. Open by default; the debugger hides what has not run yet. */
+import Kids from './Kids.astro';
+import type { BuiltVar } from './program';
+
+interface Props {
+  vars: BuiltVar[];
+}
+const { vars } = Astro.props;
+---
+<p class="b4-novars" data-novars hidden></p>
+{vars.map((v) => (
+  <details class="b4-var" data-var={v.id} data-after={v.after} open>
+    <summary>
+      <svg class="b4-chev" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 5 7 7-7 7"/></svg>
+      <span class="b4-var-name">{v.name}</span>
+      {v.summaries.map((s, i) => <span class="b4-var-sum" data-after={s.after} hidden={i < v.summaries.length - 1}>{s.text}</span>)}
+    </summary>
+    <Kids kids={v.kids} />
+  </details>
+))}

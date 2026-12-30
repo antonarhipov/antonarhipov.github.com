@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Layout from '@/designs/d1/Layout.astro';
+import PageHead from '@/designs/d1/components/PageHead.astro';
+import Prose from '@/designs/d1/components/Prose.astro';
+import Pager from '@/designs/d1/components/Pager.astro';
+import { link } from '@/designs/d1/config';
+import { sections, getTalks, type Talk } from '@/designs/shared/site';
+
+export async function getStaticPaths() {
+  const talks = await getTalks();
+  return talks.map((talk, i) => ({
+    params: { slug: talk.id },
+    props: { talk, prev: talks[i - 1], next: talks[i + 1] },
+  }));
+}
+
+const { talk, prev, next } = Astro.props as { talk: Talk; prev?: Talk; next?: Talk };
+const { Content } = await render(talk);
+const section = sections.talks;
+const toItem = (t?: Talk) => (t ? { href: link(`/talks/${t.id}/`), title: t.shortTitle } : undefined);
+---
+
+<Layout title={talk.shortTitle} description={talk.data.summary}>
+  <article style="display: contents">
+    <PageHead
+      crumbs={[{ label: section.label, href: link(section.path) }, ...(talk.event ? [{ label: talk.event }] : [])]}
+      title={talk.data.title}
+      long
+    >
+      {talk.data.summary && <p slot="lede" class="d1-lede">{talk.data.summary}</p>}
+      {(talk.data.videoUrl || talk.data.slidesUrl) && (
+        <Fragment slot="actions">
+          {talk.data.slidesUrl && <a class="d1-btn" href={talk.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides ↗</a>}
+          {talk.data.videoUrl && <a class="d1-btn d1-btn--hl" href={talk.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch ↗</a>}
+        </Fragment>
+      )}
+    </PageHead>
+
+    <div class="d1-detail">
+      <dl class="d1-facts">
+        {talk.event && (
+          <div>
+            <dt>Recorded at</dt>
+            <dd>{talk.event}</dd>
+          </div>
+        )}
+        {talk.data.tags.length > 0 && (
+          <div>
+            <dt>Tags</dt>
+            <dd>{talk.data.tags.join(', ')}</dd>
+          </div>
+        )}
+      </dl>
+      <div class="d1-detail__body">
+        <Prose><Content /></Prose>
+      </div>
+    </div>
+  </article>
+
+  <Pager label="More talks" prev={toItem(prev)} next={toItem(next)} />
+</Layout>

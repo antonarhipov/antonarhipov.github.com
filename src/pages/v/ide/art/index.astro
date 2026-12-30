@@ -1,0 +1,60 @@
+---
+import { art, sections, youtubeEmbed } from '@/designs/shared/site';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import Preview from '@/designs/ide/Preview.astro';
+import { getModel } from '@/designs/ide/model';
+
+const model = await getModel();
+const s = sections.art;
+---
+<IdeLayout title={s.label} description={s.title} file={model.files.art} signature="art/README.md">
+  <Preview meta={[s.label]} title={s.title} lede={s.lede}>
+    <Fragment slot="actions">
+      <a class="ide-btn" href={art.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram {art.instagramHandle} ↗</a>
+      <a class="ide-btn-ghost" href={art.instagramPost} target="_blank" rel="noopener noreferrer">View a post ↗</a>
+    </Fragment>
+    <div class="ide-prose">
+      <h2 id="how-its-made">How It's Made</h2>
+      {art.howItsMade.map((p) => <p>{p}</p>)}
+      <div class="ide-md-embed">
+        <iframe
+          src={youtubeEmbed(art.videoId)}
+          title={`${s.title}: video`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <h2 id="tools">Tools</h2>
+      <ul class="ide-md-list">{art.tools.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </Preview>
+
+  <Fragment slot="docs">
+    <p class="ide-doc-title">{s.title}</p>
+    <div class="ide-doc-rows">
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">tools</span>
+        <ul class="ide-doc-list">{art.tools.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">outline</span>
+        <ul class="ide-doc-list">
+          <li><a href="#how-its-made">How It's Made</a></li>
+          <li><a href="#tools">Tools</a></li>
+        </ul>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">links</span>
+        <span class="ide-doc-links">
+          <a href={art.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href={`https://www.youtube.com/watch?v=${art.videoId}`} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </span>
+      </div>
+      <div class="ide-doc-row">
+        <span class="ide-doc-k">see also</span>
+        <span><a href={model.files.music.href}>{sections.music.title}</a></span>
+      </div>
+    </div>
+  </Fragment>
+</IdeLayout>

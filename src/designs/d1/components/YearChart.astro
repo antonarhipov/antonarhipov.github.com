@@ -1,0 +1,16 @@
+---
+/** Appearances per year as a row of bars. The busiest year carries the highlight. */
+import { speaking } from '@/designs/shared/site';
+const { byYear, busiest } = speaking;
+---
+
+<ol class="d1-years" style={`--d1-years: ${byYear.length}`} aria-label="Conference appearances per year">
+  {byYear.map((y) => (
+    <li data-max={y.year === busiest.year ? '' : undefined}>
+      <span class="d1-years__n" aria-hidden="true">{y.count}</span>
+      <span class="d1-years__bar" style={`--n: ${y.count}`} aria-hidden="true"></span>
+      <span class="d1-years__y" aria-hidden="true">{String(y.year).slice(2)}</span>
+      <span class="d1-vh">{y.year}: {y.count}</span>
+    </li>
+  ))}
+</ol>

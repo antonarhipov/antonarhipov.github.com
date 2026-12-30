@@ -1,0 +1,49 @@
+---
+import Layout from '@/designs/a1/Layout.astro';
+import PageHead from '@/designs/a1/PageHead.astro';
+import Figure from '@/designs/a1/Figure.astro';
+import { link } from '@/designs/a1/config';
+import { getPosts, isoDate, sections } from '@/designs/shared/site';
+
+const posts = await getPosts();
+---
+<Layout title={sections.blog.label} description={sections.blog.lede}>
+  <PageHead label={sections.blog.label} title={sections.blog.title} lede={sections.blog.lede}>
+    <Figure slot="figure" variant="second" caption="Fig. 01 · A second circle behind the first" />
+  </PageHead>
+
+  <section class="a1-sec" aria-label="Posts">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">01</span><h2 class="a1-h2">Posts</h2></div>
+      <p class="note">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+    </div>
+    <ol class="posts">
+      {posts.map((post) => (
+        <li>
+          <a href={link(`/blog/${post.id}/`)}>
+            <p class="a1-label"><time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time>{post.data.tags.map((tag) => ` · ${tag}`)}</p>
+            <h3 class="post-title a1-title-link">{post.data.title}</h3>
+            <p class="post-desc">{post.data.description}</p>
+            <span class="a1-more">Read the post <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+
+<style>
+  .note { font-size: 15px; color: var(--a1-muted); }
+  .posts { display: flex; flex-direction: column; }
+  .posts li { border-bottom: 1px solid var(--a1-rule); }
+  .posts a { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 6px 56px; padding: 8px 0 20px; align-items: baseline; }
+  .posts a:hover { text-decoration: none; }
+  .posts .a1-label { grid-row: 1 / span 3; padding-top: 14px; }
+  .post-title { font-family: var(--a1-display); font-weight: 500; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.035em; }
+  .post-desc { max-width: 62ch; color: var(--a1-muted); text-wrap: pretty; }
+  .posts .a1-more { justify-self: start; }
+  @media (max-width: 899px) {
+    .posts a { grid-template-columns: minmax(0, 1fr); }
+    .posts .a1-label { grid-row: auto; padding-top: 8px; }
+  }
+</style>

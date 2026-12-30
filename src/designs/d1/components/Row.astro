@@ -1,0 +1,25 @@
+---
+/**
+ * One index row: a display title that links (the link covers the whole row), then
+ * whatever the page puts under it (summary, meta, secondary links), and an optional thumbnail.
+ */
+interface Props {
+  href: string;
+  title: string;
+  size?: 'md' | 'lg' | 'sm';
+  external?: boolean;
+  /** Heading level for the title; rows under an h2 group use h3. */
+  as?: 'h2' | 'h3' | 'p';
+}
+const { href, title, size = 'md', external = false, as: Tag = 'h3', ...rest } = Astro.props;
+---
+
+<li class:list={['d1-row', size !== 'md' && `d1-row--${size}`]} {...rest}>
+  <div class="d1-row__main">
+    <Tag class="d1-row__title">
+      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{title}{external && ' ↗'}</a>
+    </Tag>
+    <slot />
+  </div>
+  <slot name="thumb" />
+</li>

@@ -1,0 +1,52 @@
+---
+import { person, sections, speaking } from '@/designs/shared/site';
+import Code from '@/designs/ide/Code.astro';
+import DocsBanner from '@/designs/ide/DocsBanner.astro';
+import IdeLayout from '@/designs/ide/IdeLayout.astro';
+import SpeakingChart from '@/designs/ide/SpeakingChart.astro';
+import { getModel } from '@/designs/ide/model';
+
+const model = await getModel();
+const { files, talks, sources } = model;
+const conferences = [...speaking.conferences].sort((a, b) => Math.max(...b.years) - Math.max(...a.years) || b.years.length - a.years.length);
+const years = (ys: number[]) => [...ys].sort((a, b) => a - b).join(', ');
+---
+<IdeLayout title={sections.talks.label} description={sections.talks.lede} file={files.talks} altFile={files.stage} signature="Talks.recent()" altSignature="Stage.history()">
+  <DocsBanner />
+  <Code source={sources.talks} />
+  <Code source={sources.stage} view="alt" id="stage" />
+
+  <Fragment slot="docs">
+    <h1 class="ide-doc-h1 ide-doc-pad">{sections.talks.title}</h1>
+    <p class="ide-doc-lede">{sections.talks.lede}</p>
+    <div class="ide-doc-actions">
+      <a class="ide-btn" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel}</a>
+    </div>
+    <ul class="ide-doc-entries">
+      {
+        talks.map((t) => (
+          <li>
+            <a class="ide-doc-entry-title" href={model.talkFile(t.id).href}>{t.data.title}</a>
+            {t.event && <span class="ide-doc-sub">{t.event}</span>}
+            {t.data.summary && <span class="ide-doc-desc">{t.data.summary}</span>}
+            <span class="ide-doc-links">
+              {t.data.videoUrl && <a href={t.data.videoUrl} target="_blank" rel="noopener noreferrer">Watch ↗</a>}
+              {t.data.slidesUrl && <a href={t.data.slidesUrl} target="_blank" rel="noopener noreferrer">Slides ↗</a>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="ide-doc-h2" id="speaking-history" data-doc-alt>Speaking history</h2>
+    <div class="ide-doc-stats">
+      <span><strong>{speaking.appearances}</strong> appearances</span>
+      <span><strong>{speaking.conferenceCount}</strong> conferences</span>
+      <span><strong>{speaking.firstYear} to {speaking.lastYear}</strong></span>
+    </div>
+    <div class="ide-doc-pad"><SpeakingChart /></div>
+    <ul class="ide-doc-conf">
+      {conferences.map((c) => <li><span>{c.name}</span><span>{years(c.years)}</span></li>)}
+    </ul>
+  </Fragment>
+</IdeLayout>

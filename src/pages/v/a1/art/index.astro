@@ -1,0 +1,78 @@
+---
+import Layout from '@/designs/a1/Layout.astro';
+import PageHead from '@/designs/a1/PageHead.astro';
+import Figure from '@/designs/a1/Figure.astro';
+import { art, sections, youtubeEmbed } from '@/designs/shared/site';
+
+const two = (n: number) => String(n).padStart(2, '0');
+const steps = ['step1', 'step2', 'step3'] as const;
+---
+<Layout title={sections.art.label} description={sections.art.lede}>
+  <PageHead label={sections.art.label} title={sections.art.title}>
+    <p class="a1-lede">
+      {sections.art.lede} You can follow my work on <a href={art.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>.
+    </p>
+    <Figure slot="figure" variant="bloom" caption="Fig. 05 · Nineteen circles, one radius" />
+  </PageHead>
+
+  <section class="a1-sec" aria-labelledby="art-how">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">01</span><h2 class="a1-h2" id="art-how">How It’s Made</h2></div>
+    </div>
+    <ol class="steps">
+      {art.howItsMade.map((text, i) => (
+        <li>
+          <Figure variant={steps[i] ?? 'step3'} class="step-figure" />
+          <p class="a1-label">Step {two(i + 1)}</p>
+          <p class="step-text">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="a1-sec" aria-labelledby="art-video">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">02</span><h2 class="a1-h2" id="art-video">Video</h2></div>
+    </div>
+    <iframe
+      class="a1-video"
+      src={youtubeEmbed(art.videoId)}
+      title="Compass geometry drawing video on YouTube"
+      loading="lazy"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </section>
+
+  <section class="a1-sec" aria-labelledby="art-tools">
+    <div class="a1-sec-head">
+      <div><span class="a1-num">03</span><h2 class="a1-h2" id="art-tools">Tools</h2></div>
+    </div>
+    <ul class="a1-list">
+      {art.tools.map((tool, i) => <li><span>{two(i + 1)}</span><span>{tool}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="follow" aria-label="Instagram">
+    <a href={art.instagramUrl} target="_blank" rel="noopener noreferrer">
+      <span class="a1-label">Instagram</span>
+      <span class="follow-handle a1-title-link">{art.instagramHandle} <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="a1-btn" href={art.instagramPost} target="_blank" rel="noopener noreferrer">See a finished piece <span aria-hidden="true">↗</span></a>
+  </section>
+</Layout>
+
+<style>
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
+  .steps li { display: flex; flex-direction: column; gap: 10px; }
+  .steps :global(.step-figure) { width: 168px; margin-bottom: 14px; }
+  .step-text { color: var(--a1-muted); text-wrap: pretty; }
+
+  .follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px 0; border-top: 2px solid var(--a1-ink); }
+  .follow > a:first-child { display: flex; flex-direction: column; gap: 4px; }
+  .follow > a:first-child:hover { text-decoration: none; }
+  .follow-handle { font-family: var(--a1-display); font-weight: 500; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.035em; }
+
+  @media (max-width: 899px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+</style>

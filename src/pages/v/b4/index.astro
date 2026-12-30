@@ -1,0 +1,22 @@
+---
+import Layout from '@/designs/b4/Layout.astro';
+import Hero from '@/designs/b4/Hero.astro';
+import Code from '@/designs/b4/Code.astro';
+import Vars from '@/designs/b4/Vars.astro';
+import { SITE_LABEL } from '@/designs/b4/config';
+import { homeProgram } from '@/designs/b4/programs';
+import { person, socials } from '@/designs/shared/site';
+
+const { lines, vars } = await homeProgram();
+const quick = socials.filter((s) => ['GitHub', 'YouTube', 'SpeakerDeck'].includes(s.label));
+---
+<Layout description={`${person.role}. ${person.tagline}`} file="Home.kt" crumbs={[SITE_LABEL, 'Home.kt', 'main()']} stateful>
+  <Hero title={person.name} role={person.role} lede={person.tagline} withPhoto>
+    <div class="b4-hero-links">
+      <a class="b4-invite" href={person.inviteUrl} target="_blank" rel="noopener noreferrer">{person.inviteLabel} ↗</a>
+      {quick.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+    </div>
+  </Hero>
+  <Code file="Home.kt" lines={lines} />
+  <Vars slot="vars" vars={vars} />
+</Layout>

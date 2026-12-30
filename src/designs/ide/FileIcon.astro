@@ -1,0 +1,30 @@
+---
+/**
+ * File-type icons from the IntelliJ Platform icon set (the "expui" set of the current UI), so the
+ * project tree, the tabs and Search Everywhere read the way they do in the IDE.
+ *
+ * Source: github.com/JetBrains/intellij-community
+ *   kt: plugins/kotlin/base/resources/resources/org/jetbrains/kotlin/idea/icons/expui/kotlin.svg, kotlin_dark.svg
+ *   md: platform/icons/src/expui/fileTypes/markdown.svg, markdown_dark.svg
+ * Copyright 2000-2024 JetBrains s.r.o. and contributors. Use of that source is governed by the
+ * Apache 2.0 license.
+ *
+ * Each icon's light and dark files have the same paths and differ only in colour, so one drawing
+ * serves both themes: the colours are the --ide-ficon-* variables in styles.css.
+ */
+interface Props {
+  kind: 'kt' | 'md';
+  size?: number;
+  class?: string;
+}
+const icons = {
+  kt:
+    '<path d="M13.3337 12.6314C13.6699 12.9396 13.4519 13.5 12.9958 13.5H3C2.72386 13.5 2.5 13.2761 2.5 13V3C2.5 2.72386 2.72386 2.5 3 2.5H12.9958C13.4519 2.5 13.6699 3.06044 13.3337 3.36858L8.68333 7.63142C8.46715 7.82959 8.46715 8.17041 8.68333 8.36858L13.3337 12.6314Z" fill="var(--ide-ficon-kt-fill)"/>' +
+    '<path fill-rule="evenodd" clip-rule="evenodd" d="M2 3C2 2.44772 2.44771 2 3 2H12.9958C13.9079 2 14.3439 3.12089 13.6716 3.73715L9.0212 8L13.6716 12.2628C14.3439 12.8791 13.9079 14 12.9958 14H3C2.44771 14 2 13.5523 2 13V3ZM12.9958 3L3 3V13H12.9958L8.34547 8.73715C7.91311 8.34082 7.9131 7.65918 8.34547 7.26285L12.9958 3Z" fill="var(--ide-ficon-kt)"/>',
+  md:
+    '<path fill-rule="evenodd" clip-rule="evenodd" d="M12.5929 9.9438L12.5929 4.70001L13.7929 4.70002L13.7929 9.94379L15.0763 8.66037L15.9248 9.5089L13.1929 12.2409L10.4609 9.5089L11.3095 8.66037L12.5929 9.9438Z" fill="var(--ide-ficon-md)"/>' +
+    '<path d="M0.5 4.70001H2.94558L4.65385 9.14463L4.76288 9.60155L4.85635 9.14463L6.51269 4.70001H8.98423V11.9692H7.14096V7.59732L7.17212 7.12482L5.34442 11.9692H4.08269L2.31212 7.17155L2.34327 7.59732V11.9692H0.5V4.70001Z" fill="var(--ide-ficon-md)"/>',
+} as const;
+const { kind, size = 16, class: className } = Astro.props;
+---
+<svg class:list={['ide-ficon', className]} aria-hidden="true" width={size} height={size} viewBox="0 0 16 16" fill="none" set:html={icons[kind]} />

@@ -1,0 +1,79 @@
+---
+import { person, socials } from '@/designs/shared/site';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  /** The home page gets the poster-size invite; inner pages a calmer one. */
+  large?: boolean;
+}
+const { large = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<div class="a3-wrap a3-foot">
+  <a class:list={['a3-display', 'a3-invite', large && 'a3-invite--large']} href={person.inviteUrl} target="_blank" rel="noopener noreferrer">
+    {person.inviteLabel} <Arrow />
+  </a>
+  <footer class="a3-footer">
+    <span>© {year} {person.name} · {person.footerNote}</span>
+    <ul class="a3-socials">
+      {socials.map((s) => (
+        <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+      ))}
+    </ul>
+  </footer>
+</div>
+
+<style>
+  .a3-foot {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 5vw, 56px);
+    padding-top: clamp(56px, 7vw, 88px);
+    padding-bottom: 24px;
+  }
+  .a3-foot .a3-invite {
+    align-self: flex-start;
+    font-size: var(--a3-size-title);
+    line-height: 0.95;
+    color: var(--a3-blue);
+    text-wrap: balance;
+  }
+  .a3-foot .a3-invite--large {
+    font-size: clamp(40px, 8.4vw, 112px);
+  }
+  .a3-foot .a3-invite :global(.a3-arrow) {
+    width: 0.56em;
+    height: 0.56em;
+  }
+  .a3-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 32px;
+    border-top: 2px solid var(--a3-ink);
+    padding-top: 8px;
+    font-size: 15px;
+  }
+  .a3-footer > span {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .a3-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    font-weight: 600;
+  }
+  .a3-socials a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 600px) {
+    .a3-footer {
+      padding-bottom: 56px; /* clears the review chip */
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+// REVIEW AID, not part of the design. Lets Anton compare display faces in place:
+// ?font=space-grotesk | archivo | geist. The choice sticks for the tab (sessionStorage).
+// To remove: delete this file, its use in Layout.astro, the head script there,
+// the two extra font imports, and the "review aid" block at the end of styles.css.
+const faces = [
+  ['space-grotesk', 'Space Grotesk'],
+  ['archivo', 'Archivo'],
+  ['geist', 'Geist'],
+];
+---
+<aside class="a3-review" aria-label="Review aid: display typeface">
+  <span class="a3-review-label">Review aid<span> · display face</span></span>
+  {faces.map(([id, label]) => <a href={`?font=${id}`} data-a3-face={id}>{label}</a>)}
+</aside>
+<script is:inline>
+  (function () {
+    var now = document.documentElement.dataset.a3Font || 'space-grotesk';
+    document.querySelectorAll('[data-a3-face]').forEach(function (a) {
+      if (a.dataset.a3Face === now) a.setAttribute('aria-current', 'true');
+    });
+  })();
+</script>

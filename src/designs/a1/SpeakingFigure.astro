@@ -1,0 +1,43 @@
+---
+/**
+ * Speaking history as a unit chart: one small circle per conference appearance,
+ * stacked by year. The busiest year is filled with the highlight.
+ */
+import { speaking } from '@/designs/shared/site';
+
+interface Props { caption?: string; class?: string }
+const { caption, class: className } = Astro.props;
+
+const pitchX = 22;
+const pitchY = 11.6;
+const r = 4.8;
+const left = 14;
+const floor = 224;
+const width = left * 2 + pitchX * (speaking.byYear.length - 1);
+
+const years = speaking.byYear.map((y, i) => {
+  const x = left + i * pitchX;
+  return {
+    ...y,
+    x,
+    dots: Array.from({ length: y.count }, (_, k) => +(floor - k * pitchY).toFixed(1)),
+    top: +(floor - Math.max(y.count - 1, 0) * pitchY - 11).toFixed(1),
+    short: `’${String(y.year).slice(2)}`,
+    busiest: y.year === speaking.busiest.year,
+  };
+});
+const alt = `Speaking history, one circle per conference appearance, stacked by year from ${speaking.firstYear} to ${speaking.lastYear}. ${speaking.byYear.map((y) => `${y.year}: ${y.count}`).join(', ')}.`;
+---
+<figure class:list={['a1-fig', 'a1-fig--speaking', className]}>
+  <svg viewBox={`0 0 ${width} 258`} role="img" aria-label={alt} fill="none">
+    <line class="a1-fig-circle" x1="0" y1={floor + 10} x2={width} y2={floor + 10} />
+    {years.map((y) => (
+      <g>
+        {y.dots.map((cy) => <circle class={y.busiest ? 'a1-fig-marked' : 'a1-fig-open'} cx={y.x} cy={cy} r={r} />)}
+        <text class:list={['a1-fig-label', 'a1-fig-count', { 'a1-fig-label--strong': y.busiest }]} x={y.x} y={y.top} text-anchor="middle">{y.count}</text>
+        <text class:list={['a1-fig-label', 'a1-fig-year', { 'a1-fig-label--strong': y.busiest }]} x={y.x} y={floor + 27} text-anchor="middle">{y.short}</text>
+      </g>
+    ))}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
