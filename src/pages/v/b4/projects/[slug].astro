@@ -20,7 +20,8 @@ const parts = headings.filter((h) => h.depth === 2);
 const fileName = `${project.id}.md`;
 const siblings = projects.filter((p) => p.data.category === project.data.category);
 const next = projects[(i + 1) % projects.length];
-const host = project.data.url ? new URL(project.data.url).hostname.replace(/^www\./, '') : '';
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const urls = [project.data.liveUrl, project.data.url].filter((url) => url !== undefined);
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Layout title={project.data.title} description={project.data.description} file="Projects.kt" doc={fileName} crumbs={[SITE_LABEL, 'projects', fileName]} out={{ href: link('/projects/'), file: 'Projects.kt' }}>
@@ -34,9 +35,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="b4-doc-title">
         <h1>{project.data.title}</h1>
         <p class="b4-doc-lede">{project.data.description}</p>
-        {project.data.url && (
+        {(project.data.liveUrl || project.data.url) && (
           <div class="b4-doc-links">
-            <a href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>
+            {project.data.liveUrl && <a class="b4-live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>}
+            {project.data.url && <a href={project.data.url} target="_blank" rel="noopener noreferrer">{project.data.liveUrl ? 'GitHub' : 'View project'} ↗</a>}
           </div>
         )}
       </div>
@@ -70,7 +72,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       kids={[
         { k: 'category', v: project.data.category },
         ...(project.data.tags.length ? [{ k: 'tags', v: project.data.tags.join(', ') }] : []),
-        ...(project.data.url ? [{ k: 'links', items: [{ t: `${host} ↗`, href: project.data.url, ext: true }] }] : []),
+        ...(urls.length ? [{ k: 'links', items: urls.map((url) => ({ t: `${host(url)} ↗`, href: url, ext: true })) }] : []),
       ]}
     />
     <StaticVar

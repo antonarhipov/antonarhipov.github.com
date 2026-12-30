@@ -9,11 +9,10 @@ cardPreview:
 order: 2
 tags: ["react", "typescript", "geography"]
 url: "https://github.com/antonarhipov/geoquest"
+liveUrl: "https://geomillionaire-quiz.fly.dev/en"
 category: "Web projects"
 ---
 
 A geography quiz for curious kids and adults, available in English, Russian, and Estonian. Questions cover countries, capitals, flags, country shapes, landmarks, and more.
 
 Choose a difficulty, use a lifeline when you get stuck, and collect badges in your Explorer Passport. A World Atlas lets you explore all 195 countries between quizzes.
-
-[Play GeoQuest in English](https://geomillionaire-quiz.fly.dev/en).

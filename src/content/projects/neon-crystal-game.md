@@ -9,6 +9,7 @@ cardPreview:
 order: 4
 tags: ["javascript", "threejs", "webgl"]
 url: "https://github.com/antonarhipov/neon-crystal-game"
+liveUrl: "https://antonarhipov.com/neon-crystal-game/"
 category: "Web projects"
 ---
 

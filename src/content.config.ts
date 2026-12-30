@@ -28,6 +28,8 @@ const projects = defineCollection({
     order: z.number().int().default(100),
     tags: z.array(z.string()).default([]),
     url: z.string().url().optional(),
+    /** Where visitors can use the project right away. Shown first, with `url` (the source) next to it. */
+    liveUrl: z.string().url().optional(),
     category: z.string().default('code'),
   }),
 });

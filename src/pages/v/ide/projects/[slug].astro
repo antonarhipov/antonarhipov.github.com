@@ -19,6 +19,8 @@ const { project } = Astro.props;
 const model = await getModel();
 const file = model.projectFile(project.id, project.data.category);
 const { Content } = await render(project);
+const sourceClass = project.data.liveUrl ? 'ide-btn-ghost' : 'ide-btn';
+const sourceLabel = project.data.liveUrl ? 'GitHub' : 'View project';
 const siblings = model.projects.filter((p) => p.data.category === project.data.category && p.id !== project.id);
 ---
 <IdeLayout
@@ -29,7 +31,8 @@ const siblings = model.projects.filter((p) => p.data.category === project.data.c
 >
   <Preview meta={[project.data.category]} title={project.data.title} lede={project.data.description} tags={project.data.tags}>
     <Fragment slot="actions">
-      {project.data.url && <a class="ide-btn" href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>}
+      {project.data.liveUrl && <a class="ide-btn ide-btn--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>}
+      {project.data.url && <a class={sourceClass} href={project.data.url} target="_blank" rel="noopener noreferrer">{sourceLabel} ↗</a>}
     </Fragment>
     <div class="ide-prose">
       <figure class="ide-md-shot">
@@ -50,7 +53,8 @@ const siblings = model.projects.filter((p) => p.data.category === project.data.c
     {
       project.data.url && (
         <div class="ide-doc-actions">
-          <a class="ide-btn" href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>
+          {project.data.liveUrl && <a class="ide-btn ide-btn--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>}
+          <a class={sourceClass} href={project.data.url} target="_blank" rel="noopener noreferrer">{sourceLabel} ↗</a>
         </div>
       )
     }

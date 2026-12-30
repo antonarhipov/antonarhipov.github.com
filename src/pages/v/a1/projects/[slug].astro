@@ -25,6 +25,12 @@ const host = project.data.url ? new URL(project.data.url).hostname.replace(/^www
       <p class="a1-label"><a href={link(sections.projects.path)}>{sections.projects.label}</a> · {project.data.category}</p>
       <h1 class="title">{project.data.title}</h1>
       <p class="a1-lede">{project.data.description}</p>
+      {project.data.liveUrl && (
+        <div class="a1-actions">
+          <a class="a1-btn a1-btn--hl" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true">↗</span></a>
+          {project.data.url && <a class="a1-btn" href={project.data.url} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+        </div>
+      )}
     </header>
 
     <div class="shot a1-frame">
@@ -41,7 +47,7 @@ const host = project.data.url ? new URL(project.data.url).hostname.replace(/^www
           <div><dt>Category</dt><dd>{project.data.category}</dd></div>
           {project.data.tags.length > 0 && <div><dt>Built with</dt><dd class="a1-tags">{project.data.tags.map((tag) => <span>#{tag}</span>)}</dd></div>}
         </dl>
-        {project.data.url && (
+        {project.data.url && !project.data.liveUrl && (
           <div><a class="a1-btn a1-btn--solid" href={project.data.url} target="_blank" rel="noopener noreferrer">{host === 'github.com' ? 'View on GitHub' : 'View project'} <span aria-hidden="true">↗</span></a></div>
         )}
       </aside>

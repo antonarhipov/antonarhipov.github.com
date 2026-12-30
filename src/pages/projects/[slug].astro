@@ -2,7 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 
@@ -31,12 +32,15 @@ const { Content } = await render(project);
           {project.data.tags.map(tag => <Badge variant="secondary">{tag}</Badge>)}
         </div>
         <div class="flex flex-wrap gap-4">
+          {project.data.liveUrl && (
+            <a href={project.data.liveUrl} target="_blank" rel="noopener" class={cn(buttonVariants({ size: 'sm' }), 'border border-transparent bg-[#ffe14a] text-zinc-950 hover:bg-[#f5d52e]')}>
+              Open live app ↗
+            </a>
+          )}
           {project.data.url && (
-            <Button variant="outline" size="sm" asChild>
-              <a href={project.data.url} target="_blank" rel="noopener">
-                View project ↗
-              </a>
-            </Button>
+            <a href={project.data.url} target="_blank" rel="noopener" class={buttonVariants({ variant: 'outline', size: 'sm' })}>
+              {project.data.liveUrl ? 'GitHub' : 'View project'} ↗
+            </a>
           )}
         </div>
       </header>

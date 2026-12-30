@@ -552,6 +552,7 @@ html.b4.b4-js:not([data-b4-ready]) [data-b4-vars][data-stateful] .b4-vars-body {
 .b4-doc-lede { margin: 14px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.55; color: var(--ink2); }
 .b4-doc-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 15px; }
 .b4 .b4-doc-links a { font-weight: 700; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.b4 .b4-doc-links a.b4-live { padding: 0 8px; background: #ffe14a; color: var(--ink); }
 
 .b4-prose {
   display: grid;

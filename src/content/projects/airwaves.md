@@ -9,11 +9,10 @@ cardPreview:
 order: 3
 tags: ["react", "typescript", "threejs"]
 url: "https://github.com/antonarhipov/airwaves"
+liveUrl: "https://antonarhipov.com/airwaves/"
 category: "Web projects"
 ---
 
 An interactive particle-art generator inspired by IntelliJ IDEA splash screens and acoustic airwaves. Seeded mathematical simulations and WebGL shaders create reproducible compositions.
 
 Start with a preset, adjust the particles, flow fields, colors, and typography, then export a high-resolution PNG.
-
-[Open Airwaves Studio](https://antonarhipov.com/airwaves/).

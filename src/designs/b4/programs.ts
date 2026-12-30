@@ -266,6 +266,7 @@ export async function projectsProgram() {
                 k: 'links',
                 items: [
                   { t: `${p.id}.md`, href: projectDoc(p.id) },
+                  ...(p.data.liveUrl ? [{ t: `${host(p.data.liveUrl)} ↗`, href: p.data.liveUrl, ext: true }] : []),
                   ...(p.data.url ? [{ t: `${host(p.data.url)} ↗`, href: p.data.url, ext: true }] : []),
                 ],
               },

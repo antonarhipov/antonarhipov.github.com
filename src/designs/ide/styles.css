@@ -1038,6 +1038,13 @@ html:not(.ide-js) .ide-docs-sig[data-view='alt'] {
 .ide a.ide-btn:hover {
   background: #2757bd;
 }
+.ide a.ide-btn--live {
+  background: #ffe14a;
+  color: #1e1f22;
+}
+.ide a.ide-btn--live:hover {
+  background: #f5d52e;
+}
 .ide a.ide-btn-ghost {
   border: 1px solid var(--ide-line-strong);
   background: var(--ide-chip);

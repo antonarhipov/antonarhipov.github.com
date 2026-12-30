@@ -30,9 +30,10 @@ const disc = discFor(categories, project.data.category);
         </p>
         <h1 class="a3-display a3-title">{project.data.title}</h1>
         <p class="a3-lede">{project.data.description}</p>
-        {project.data.url && (
-          <p style="margin-top: 8px">
-            <a class="a3-pill" href={project.data.url} target="_blank" rel="noopener noreferrer">View project <Arrow /></a>
+        {(project.data.liveUrl || project.data.url) && (
+          <p class="a3-prjlinks">
+            {project.data.liveUrl && <a class="a3-pill a3-pill--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app <Arrow /></a>}
+            {project.data.url && <a class:list={['a3-pill', project.data.liveUrl && 'a3-pill--source']} href={project.data.url} target="_blank" rel="noopener noreferrer">{project.data.liveUrl ? 'GitHub' : 'View project'} <Arrow /></a>}
           </p>
         )}
       </div>
@@ -84,6 +85,18 @@ const disc = discFor(categories, project.data.category);
 </Layout>
 
 <style>
+  .a3-prjlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .a3-pill--live:not(:hover) {
+    background: var(--a3-yellow);
+  }
+  .a3-pill--source:not(:hover) {
+    background: var(--a3-white);
+  }
   .a3-prjhead {
     padding-bottom: clamp(36px, 4.5vw, 56px);
   }

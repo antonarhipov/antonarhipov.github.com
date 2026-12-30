@@ -23,9 +23,7 @@ const { Content } = await render(project);
 const section = sections.projects;
 const hasBody = Boolean(project.body?.trim());
 const toItem = (p?: Project) => (p ? { href: link(`/projects/${p.id}/`), title: p.data.title } : undefined);
-const shortUrl = project.data.url
-  ? project.data.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
-  : undefined;
+const shorten = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
 <Layout title={project.data.title} description={project.data.description}>
@@ -35,8 +33,11 @@ const shortUrl = project.data.url
       title={project.data.title}
     >
       <p slot="lede" class="d1-lede">{project.data.description}</p>
+      {project.data.liveUrl && (
+        <a slot="actions" class="d1-btn d1-btn--hl" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>
+      )}
       {project.data.url && (
-        <a slot="actions" class="d1-btn d1-btn--hl" href={project.data.url} target="_blank" rel="noopener noreferrer">View project ↗</a>
+        <a slot="actions" class:list={['d1-btn', !project.data.liveUrl && 'd1-btn--hl']} href={project.data.url} target="_blank" rel="noopener noreferrer">{project.data.liveUrl ? 'GitHub' : 'View project'} ↗</a>
       )}
     </PageHead>
 
@@ -52,10 +53,16 @@ const shortUrl = project.data.url
             <dd>{project.data.tags.join(', ')}</dd>
           </div>
         )}
+        {project.data.liveUrl && (
+          <div>
+            <dt>Live app</dt>
+            <dd><a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{shorten(project.data.liveUrl)}</a></dd>
+          </div>
+        )}
         {project.data.url && (
           <div>
-            <dt>Link</dt>
-            <dd><a href={project.data.url} target="_blank" rel="noopener noreferrer">{shortUrl}</a></dd>
+            <dt>{project.data.liveUrl ? 'Source' : 'Link'}</dt>
+            <dd><a href={project.data.url} target="_blank" rel="noopener noreferrer">{shorten(project.data.url)}</a></dd>
           </div>
         )}
       </dl>
