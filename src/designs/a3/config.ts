@@ -16,6 +16,9 @@ export const sectionColour = {
   art: 'red',
 } as const;
 
+/** The six projects on the home page, by content id, in the order they are shown. */
+export const homeProjects = ['geoquest', 'airwaves', 'plasma', 'frex', 'kaoss-effect', 'window-resizer'];
+
 /** Disc styles handed to project categories, in first-appearance order. */
 export const categoryDiscs = ['blue', 'red', 'yellow', 'ink', 'ring'] as const;
 export const discFor = (categories: string[], name: string) =>

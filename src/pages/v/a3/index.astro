@@ -5,7 +5,7 @@ import Layout from '@/designs/a3/Layout.astro';
 import Arrow from '@/designs/a3/components/Arrow.astro';
 import Flower from '@/designs/a3/components/Flower.astro';
 import YearDiscs from '@/designs/a3/components/YearDiscs.astro';
-import { link, discFor } from '@/designs/a3/config';
+import { link, discFor, homeProjects } from '@/designs/a3/config';
 import { person, photo, sections, getPosts, getTalks, getProjects, groupProjects, isoDate } from '@/designs/shared/site';
 
 const posts = await getPosts();
@@ -15,9 +15,12 @@ const projects = await getProjects();
 const groups = groupProjects(projects);
 const categories = groups.map((g) => g.name);
 
-// Six for the home page: the first project of every category, then the next ones in site order.
-const firsts = groups.map((g) => g.projects[0]);
-const featured = [...firsts, ...projects.filter((p) => !firsts.includes(p))].slice(0, 6);
+// The home page shows a hand-picked short list. A missing id stops the build instead of leaving a gap.
+const featured = homeProjects.map((id) => {
+  const project = projects.find((p) => p.id === id);
+  if (!project) throw new Error(`homeProjects names "${id}", which is not a project`);
+  return project;
+});
 
 const firstSentence = (text: string) => text.split(/(?<=\.)\s+/)[0];
 const topicDiscs = ['yellow', 'blue', 'red'];
