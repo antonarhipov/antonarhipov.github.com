@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import ProjectCover from '@/designs/shared/ProjectCover.astro';
 import { previewIsCover } from '@/designs/shared/covers';
+import { liveLinkText } from '@/lib/projects';
 import Layout from '@/designs/b4/Layout.astro';
 import StaticVar from '@/designs/b4/StaticVar.astro';
 import { SITE_LABEL, link } from '@/designs/b4/config';
@@ -37,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="b4-doc-lede">{project.data.description}</p>
         {(project.data.liveUrl || project.data.url) && (
           <div class="b4-doc-links">
-            {project.data.liveUrl && <a class="b4-live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>}
+            {project.data.liveUrl && <a class="b4-live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{liveLinkText[project.data.liveKind].action} ↗</a>}
             {project.data.url && <a href={project.data.url} target="_blank" rel="noopener noreferrer">{project.data.liveUrl ? 'GitHub' : 'View project'} ↗</a>}
           </div>
         )}

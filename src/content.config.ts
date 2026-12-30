@@ -30,6 +30,8 @@ const projects = defineCollection({
     url: z.string().url().optional(),
     /** Where visitors can use the project right away. Shown first, with `url` (the source) next to it. */
     liveUrl: z.string().url().optional(),
+    /** What `liveUrl` leads to: an app to use (the default) or the project's own website. Sets the button's wording. */
+    liveKind: z.enum(['app', 'website']).default('app'),
     category: z.string().default('code'),
   }),
 });

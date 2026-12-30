@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import ProjectCover from '@/designs/shared/ProjectCover.astro';
 import { previewIsCover } from '@/designs/shared/covers';
+import { liveLinkText } from '@/lib/projects';
 import { render } from 'astro:content';
 import Layout from '@/designs/a3/Layout.astro';
 import Arrow from '@/designs/a3/components/Arrow.astro';
@@ -32,7 +33,7 @@ const disc = discFor(categories, project.data.category);
         <p class="a3-lede">{project.data.description}</p>
         {(project.data.liveUrl || project.data.url) && (
           <p class="a3-prjlinks">
-            {project.data.liveUrl && <a class="a3-pill a3-pill--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app <Arrow /></a>}
+            {project.data.liveUrl && <a class="a3-pill a3-pill--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{liveLinkText[project.data.liveKind].action} <Arrow /></a>}
             {project.data.url && <a class:list={['a3-pill', project.data.liveUrl && 'a3-pill--source']} href={project.data.url} target="_blank" rel="noopener noreferrer">{project.data.liveUrl ? 'GitHub' : 'View project'} <Arrow /></a>}
           </p>
         )}

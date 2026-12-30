@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import ProjectCover from '@/designs/shared/ProjectCover.astro';
 import { previewIsCover } from '@/designs/shared/covers';
+import { liveLinkText } from '@/lib/projects';
 import Layout from '@/designs/d1/Layout.astro';
 import PageHead from '@/designs/d1/components/PageHead.astro';
 import Prose from '@/designs/d1/components/Prose.astro';
@@ -34,7 +35,7 @@ const shorten = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
     >
       <p slot="lede" class="d1-lede">{project.data.description}</p>
       {project.data.liveUrl && (
-        <a slot="actions" class="d1-btn d1-btn--hl" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>
+        <a slot="actions" class="d1-btn d1-btn--hl" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{liveLinkText[project.data.liveKind].action} ↗</a>
       )}
       {project.data.url && (
         <a slot="actions" class:list={['d1-btn', !project.data.liveUrl && 'd1-btn--hl']} href={project.data.url} target="_blank" rel="noopener noreferrer">{project.data.liveUrl ? 'GitHub' : 'View project'} ↗</a>
@@ -55,7 +56,7 @@ const shorten = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
         )}
         {project.data.liveUrl && (
           <div>
-            <dt>Live app</dt>
+            <dt>{liveLinkText[project.data.liveKind].name}</dt>
             <dd><a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{shorten(project.data.liveUrl)}</a></dd>
           </div>
         )}

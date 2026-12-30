@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import ProjectCover from '@/designs/shared/ProjectCover.astro';
 import { previewIsCover } from '@/designs/shared/covers';
+import { liveLinkText } from '@/lib/projects';
 import { render } from 'astro:content';
 import Layout from '@/designs/a1/Layout.astro';
 import { link } from '@/designs/a1/config';
@@ -27,7 +28,7 @@ const host = project.data.url ? new URL(project.data.url).hostname.replace(/^www
       <p class="a1-lede">{project.data.description}</p>
       {project.data.liveUrl && (
         <div class="a1-actions">
-          <a class="a1-btn a1-btn--hl" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true">↗</span></a>
+          <a class="a1-btn a1-btn--hl" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{liveLinkText[project.data.liveKind].action} <span aria-hidden="true">↗</span></a>
           {project.data.url && <a class="a1-btn" href={project.data.url} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
         </div>
       )}

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import ProjectCover from '@/designs/shared/ProjectCover.astro';
 import { hasCover, previewIsCover } from '@/designs/shared/covers';
+import { liveLinkText } from '@/lib/projects';
 import { render } from 'astro:content';
 import { getProjects, sections, type Project } from '@/designs/shared/site';
 import IdeLayout from '@/designs/ide/IdeLayout.astro';
@@ -31,7 +32,7 @@ const siblings = model.projects.filter((p) => p.data.category === project.data.c
 >
   <Preview meta={[project.data.category]} title={project.data.title} lede={project.data.description} tags={project.data.tags}>
     <Fragment slot="actions">
-      {project.data.liveUrl && <a class="ide-btn ide-btn--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>}
+      {project.data.liveUrl && <a class="ide-btn ide-btn--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{liveLinkText[project.data.liveKind].action} ↗</a>}
       {project.data.url && <a class={sourceClass} href={project.data.url} target="_blank" rel="noopener noreferrer">{sourceLabel} ↗</a>}
     </Fragment>
     <div class="ide-prose">
@@ -53,7 +54,7 @@ const siblings = model.projects.filter((p) => p.data.category === project.data.c
     {
       project.data.url && (
         <div class="ide-doc-actions">
-          {project.data.liveUrl && <a class="ide-btn ide-btn--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Open live app ↗</a>}
+          {project.data.liveUrl && <a class="ide-btn ide-btn--live" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">{liveLinkText[project.data.liveKind].action} ↗</a>}
           <a class={sourceClass} href={project.data.url} target="_blank" rel="noopener noreferrer">{sourceLabel} ↗</a>
         </div>
       )
